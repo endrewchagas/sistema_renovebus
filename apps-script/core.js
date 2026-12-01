@@ -16,7 +16,7 @@ export const clone = value => JSON.parse(JSON.stringify(value));
 export const round = x => Math.round((Number(x)+Number.EPSILON)*100)/100;
 export const sum = (rows,key) => round(rows.reduce((s,r)=>s+Number(r[key]||0),0));
 export const addDays = (date,n) => new Date(new Date(date+'T12:00:00Z').getTime()+n*86400000).toISOString().slice(0,10);
-export const sha = value => Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,String(value)).map(b=>(b+256).toString(16).slice(-2)).join('');
+export const sha = value => Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,String(value),Utilities.Charset.UTF_8).map(b=>(b+256).toString(16).slice(-2)).join('');
 export const active = c => !['CONCLUIDO','CANCELADO'].includes(c.status);
 export function defaultValue(expr){
  if(!expr) return null;

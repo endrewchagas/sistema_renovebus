@@ -32,7 +32,7 @@ function processarRotinasRenoveBus() {
 function carregarSistemaRenoveBus_() {
   const p = PropertiesService.getScriptProperties();
   const fonte = DriveApp.getFileById(p.getProperty('RB_RUNTIME_FILE')).getBlob().getDataAsString();
-  const digest = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, fonte)
+  const digest = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, fonte, Utilities.Charset.UTF_8)
     .map(b => (b + 256).toString(16).slice(-2)).join('');
   if (digest !== p.getProperty('RB_RUNTIME_SHA256')) throw new Error('A integridade do código não corresponde à versão instalada.');
   return eval(fonte + '\n;RenoveBus;');
