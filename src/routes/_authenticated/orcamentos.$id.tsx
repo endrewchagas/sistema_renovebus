@@ -333,7 +333,12 @@ function OrcamentoEditor() {
       const atualizados = normalizados.map(i => ({...i,novo:false,valor:i.valor.toLocaleString('pt-BR',{useGrouping:false,maximumFractionDigits:2})}));
       setItens(atualizados);
       qc.setQueryData(['orcamento',id,'itens'],atualizados);
-      qc.setQueryData(['orcamento',id],(prev:any)=>({...prev,updated_at:data.updated_at}));
+      qc.setQueryData(['orcamento',id],(prev:any)=>({
+        ...prev, updated_at:data.updated_at,
+        data_orcamento:cab.data_orcamento || null,
+        parecer_tecnico:cab.parecer || null,
+        responsavel_id:cab.responsavel_id || null,
+      }));
       limparForm();
       carregado.current = true;
       if (!silencioso) toast.success("Orçamento salvo.");
