@@ -53,20 +53,30 @@ export function normalize(table,input,insert=false){
 }
 
 export class Database{
- constructor(){this.tables={};this.dirty=new Set();this.profile=null;this.internal=false;}
+ constructor(options={}){this.tables={};this.dirty=new Set();this.profile=null;this.internal=false;this.readCache=!!options.readCache;}
+ properties(){return this.config??=PropertiesService.getScriptProperties().getProperties();}
+ cacheKey(table){const p=this.properties(),versions=JSON.parse(p.RB_TABLE_VERSIONS||'{}');return 'rb-table-v1:'+String(p.RB_RUNTIME_SHA256||'').slice(0,16)+':'+table+':'+(versions[table]||'0');}
+ cache(){try{return typeof CacheService==='undefined'?null:CacheService.getUserCache();}catch{return null;}}
+ cacheTable(table,rows){try{const text=JSON.stringify(rows);if(text.length<24000)this.cache()?.put(this.cacheKey(table),text,30);}catch{/* Cache is optional; Sheets is authoritative. */}}
+ static invalidate(tables){
+  const p=PropertiesService.getScriptProperties(),versions=JSON.parse(p.getProperty('RB_TABLE_VERSIONS')||'{}'),revision=uuid();
+  for(const t of tables)versions[t]=revision;
+  p.setProperties({RB_DATA_REV:revision,RB_TABLE_VERSIONS:JSON.stringify(versions)},false);
+ }
  sheet(table){
   const entry=Object.entries(structure.modules).find(([,m])=>m.tabelas.includes(table));
   check(entry,'Tabela não registrada: '+table);
-  const id=PropertiesService.getScriptProperties().getProperty('RB_DB_'+entry[0]);
+  const id=this.properties()['RB_DB_'+entry[0]];
   check(id,'Banco não configurado: '+entry[0]);
   this.books??={};this.books[id]??=SpreadsheetApp.openById(id);
   const sheet=this.books[id].getSheetByName(table);check(sheet,'Aba ausente: '+table);return sheet;
  }
  all(table){
   if(!this.tables[table]){
-   const sh=this.sheet(table),cols=Object.keys(model[table]),n=sh.getLastRow();
-   check(sh.getRange(1,1,1,cols.length).getValues()[0].every((v,i)=>v===cols[i]),'Cabeçalho incompatível: '+table);
-   this.tables[table]=n<2?[]:sh.getRange(2,1,n-1,cols.length).getValues().filter(row=>row.some(v=>v!==''))
+   if(this.readCache&&table!=='profiles')try{const hit=this.cache()?.get(this.cacheKey(table));if(hit){this.tables[table]=JSON.parse(hit);return this.tables[table];}}catch{/* A miss or eviction simply rereads Sheets. */}
+   const sh=this.sheet(table),cols=Object.keys(model[table]),values=sh.getDataRange().getValues();
+   check(values[0]?.length>=cols.length&&cols.every((v,i)=>values[0][i]===v),'Cabeçalho incompatível: '+table);
+   this.tables[table]=values.slice(1).filter(row=>row.some(v=>v!==''))
     .map(row=>Object.fromEntries(cols.map((k,i)=>{
      const d=model[table][k];let v=row[i];
      if(v==='')v=null;
@@ -77,6 +87,7 @@ export class Database{
      if(v!=null&&d.type==='boolean'&&typeof v!=='boolean')v=String(v).toLowerCase()==='true';
      return[k,v];
     })));
+   if(this.readCache&&table!=='profiles')this.cacheTable(table,this.tables[table]);
   }
   return this.tables[table];
  }
@@ -112,6 +123,7 @@ export class Database{
   const folder=DriveApp.getFolderById(PropertiesService.getScriptProperties().getProperty('RB_SYSTEM_FOLDER'));
   const file=folder.createFile('transacao-'+requestId+'.json',JSON.stringify({after,requestId,result,userId:this.profile?.id}),MimeType.PLAIN_TEXT);
   const props=PropertiesService.getScriptProperties();props.setProperty('RB_PENDING',file.getId());
+  Database.invalidate(Object.keys(after));
   Database.apply(after,this);
   Database.receipt(requestId,this.profile?.id,result);
   props.deleteProperty('RB_PENDING');file.setContent('{\"committed\":true}');file.setTrashed(true);
@@ -123,7 +135,7 @@ export class Database{
   for(let i=arr.length-1;i>=0;i--)if(arr[i].id===id&&arr[i].userId===userId)arr.splice(i,1);
   arr.push(item);while(bytes(JSON.stringify(arr))>8000)arr.shift();props.setProperty('RB_RECEIPTS',JSON.stringify(arr));
  }
- static recover(){const p=PropertiesService.getScriptProperties(),id=p.getProperty('RB_PENDING');if(!id)return;const f=DriveApp.getFileById(id),j=JSON.parse(f.getBlob().getDataAsString());Database.apply(j.after,new Database());Database.receipt(j.requestId,j.userId,j.result);p.deleteProperty('RB_PENDING');f.setContent('{\"committed\":true}');f.setTrashed(true);}
+ static recover(){const p=PropertiesService.getScriptProperties(),id=p.getProperty('RB_PENDING');if(!id)return;const f=DriveApp.getFileById(id),j=JSON.parse(f.getBlob().getDataAsString());Database.invalidate(Object.keys(j.after));Database.apply(j.after,new Database());Database.receipt(j.requestId,j.userId,j.result);p.deleteProperty('RB_PENDING');f.setContent('{\"committed\":true}');f.setTrashed(true);}
  static apply(after,db){
   for(const [t,rows]of Object.entries(after)){
    const sh=db.sheet(t),cols=Object.keys(model[t]),last=sh.getLastRow();

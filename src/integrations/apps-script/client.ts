@@ -1,11 +1,13 @@
 import { modoVisualizacaoAtivo } from '@/lib/modo-visualizacao';
+import READ_OPERATIONS from '../../../apps-script/read-operations.json';
 
 declare global { interface Window {google?:any} }
 type Result = {data:any;error:any;count?:number|null};
 const listeners = new Set<(event:string,session:any)=>void>();
 let sessionPromise:Promise<any>|null=null;
 let signedOut=false;
-const readRpc=/^(pode_|has_|tem_|is_|get_|perfil_|previa_|total_|valor_|chamado_tipo_perfis|cliente_gestao|oportunidade_do_veiculo|distancia_entrega|meu_telefone)/;
+let sessionAt=0;
+const readRpc=new Set(READ_OPERATIONS);
 let queue:Array<{request:any;resolve:(r:Result)=>void;reject:(e:Error)=>void}>=[];
 let timer:ReturnType<typeof setTimeout>|undefined;
 function flush(){
@@ -23,9 +25,9 @@ function enqueue(request:any):Promise<Result>{return new Promise((resolve,reject
 });}
 export function call(request:any):Promise<Result>{
  const id=crypto.randomUUID();
- const writing=request.op==='query'?request.query.action!=='select':request.op==='rpc'?!readRpc.test(request.name):request.op==='storage'?['upload','remove'].includes(request.action):request.op==='admin'?request.action!=='list':['import','cleanup'].includes(request.op);
+ const writing=request.op==='query'?request.query.action!=='select':request.op==='rpc'?!readRpc.has(request.name):request.op==='storage'?['upload','remove'].includes(request.action):request.op==='admin'?request.action!=='list':['import','cleanup'].includes(request.op);
  if(writing&&modoVisualizacaoAtivo())return Promise.resolve({data:null,error:{message:'Modo de visualização: ações de escrita estão bloqueadas.'}});
- if(request.op==='session'||request.op==='query'&&request.query.action==='select'||request.op==='storage'&&request.action==='read')return enqueue({...request,requestId:id});
+ if(request.op==='session'||request.op==='query'&&request.query.action==='select'||request.op==='storage'&&request.action==='read'||request.op==='rpc'&&readRpc.has(request.name))return enqueue({...request,requestId:id});
  return new Promise((resolve,reject)=>{
   const run=window.google?.script?.run;
   if(!run){reject(new Error('Abra este sistema pelo endereço da implantação do Apps Script.'));return;}
@@ -59,7 +61,7 @@ class Query implements PromiseLike<Result>{
 }
 async function session(){
  if(signedOut)return null;
- sessionPromise??=call({op:'session'}).then(r=>{if(r.error)throw new Error(r.error.message);return r.data;}).catch(e=>{sessionPromise=null;throw e;});
+ sessionPromise??=call({op:'session'}).then(r=>{if(r.error)throw new Error(r.error.message);sessionAt=Date.now();return r.data;}).catch(e=>{sessionPromise=null;throw e;});
  return sessionPromise;
 }
 async function dataUrl(file:Blob){return new Promise<string>((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=reject;reader.readAsDataURL(file);});}
@@ -70,7 +72,9 @@ class Storage{
   return call({op:'storage',action:'upload',bucket:this.bucket,path,name:'name' in file?file.name:path.split('/').pop(),contentType:options.contentType||file.type,bytes:(await dataUrl(file)).split(',')[1],upsert:options.upsert||false});
  }
  async createSignedUrls(paths:string[]){
-  const data:any[]=[];for(const path of paths){const r=await call({op:'storage',action:'read',bucket:this.bucket,path});if(r.error)return r;data.push({path,signedUrl:objectUrl(r.data.url)});}return {data,error:null};
+  const results=await Promise.all(paths.map(path=>call({op:'storage',action:'read',bucket:this.bucket,path})));
+  const failed=results.find(r=>r.error);if(failed)return failed;
+  return {data:results.map((r,i)=>({path:paths[i],signedUrl:objectUrl(r.data.url)})),error:null};
  }
  async createSignedUrl(path:string){const r=await this.createSignedUrls([path]);return {data:r.data?.[0]||null,error:r.error};}
  getPublicUrl(path:string){return {data:{publicUrl:path}};}
@@ -84,6 +88,7 @@ export const supabase:any={
  storage:{from:(bucket:string)=>new Storage(bucket)},
  auth:{
   getSession:async()=>({data:{session:await session()},error:null}),
+  getCurrentProfile:async()=>{if(Date.now()-sessionAt>5*60_000&&sessionAt)sessionPromise=null;return {data:(await session())?.profile||null,error:null};},
   getUser:async()=>({data:{user:(await session())?.user||null},error:null}),
   refreshSession:async()=>{sessionPromise=null;return {data:{session:await session()},error:null};},
   onAuthStateChange:(fn:any)=>{listeners.add(fn);return {data:{subscription:{unsubscribe:()=>listeners.delete(fn)}}};},

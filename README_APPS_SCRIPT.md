@@ -66,3 +66,17 @@ As verificações de papéis exercitam as regras do servidor com atores em memó
 `scripts/build-live-validation.mjs` compila a rotina técnica `scripts/live-validation.js`. Ela não integra a aplicação web nem o acionador horário. Só deve ser executada deliberadamente pelo proprietário, com os IDs privados do ambiente, pois cria dados de demonstração. Os documentos produzidos são marcados como fictícios e sem validade comercial, fiscal ou contratual.
 
 `prepararEncerramentoRenoveBus`, em `apps-script/Encerramento.gs`, cria um backup JSON privado dos cinco módulos e calcula a prévia da limpeza. Essa rotina não exclui dados. Confira os veículos marcados e obtenha a decisão do proprietário antes de usar a limpeza irreversível existente na interface.
+
+## Desempenho das consultas
+
+A distribuição Google agrupa consultas, RPCs de leitura explicitamente permitidas e fotos solicitadas juntas. O perfil retornado pela sessão evita uma segunda consulta na abertura. O perfil é renovado no cliente após cinco minutos, e cada operação no servidor continua verificando o perfil ativo diretamente na planilha.
+
+Consultas usam cache privado por usuário por até 30 segundos; as gravações sempre leem as planilhas. Antes de aplicar uma transação, as versões das tabelas alteradas são invalidadas. A versão do runtime também compõe a chave, e falha, expulsão ou excesso de tamanho do cache apenas provocam uma leitura normal. Edições diretas em Sheets podem levar até 30 segundos para aparecer nas consultas.
+
+Leitores podem executar em paralelo. A versão global e o indicador de transação são conferidos antes e depois da consulta: se houver mudança concorrente, a leitura é repetida sob o bloqueio que protege as gravações e a recuperação do diário. Nenhuma gravação foi colocada na fila de leitura. O conjunto de RPCs permitido é compartilhado pelo cliente e pelo servidor em `apps-script/read-operations.json`.
+
+`apps-script/Desempenho.gs` permite ativar uma versão candidata e registrar uma comparação no próprio Google. Configure as propriedades `RB_NEXT_RUNTIME_FILE`, `RB_NEXT_RUNTIME_SHA256` e `RB_NEXT_HTML_FILE` antes da execução pelo proprietário. A rotina confere a assinatura, mantém a versão anterior para recuperação e valida uma gravação com o mesmo nome do administrador, sem criar novos registros de demonstração. Não integra a implantação web nem o acionador.
+
+Além das 40 verificações de regras e do diário, os testes cobrem cache e invalidação, leitores concorrentes, autorização fresca, recuperação de cache indisponível, agrupamento de fotos e RPCs e renovação de perfil. O relatório de tempos do ambiente fica privado no Drive.
+
+Medição no Google em 01/12/2026, no mesmo lote de sete consultas e com os mesmos totais de registros: 4.513 ms antes, 3.543 ms na primeira leitura otimizada e 388 ms na repetição com cache. É uma amostra de processamento no servidor, sem o tempo de carregamento do código, rede, transferência da interface e renderização; não representa todas as operações. A gravação e releitura também foram conferidas no Google.

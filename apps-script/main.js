@@ -4,6 +4,7 @@ import {rpc,alerts,slaAlerts} from './workflow.js';
 import {admin,importVehicles,cleanup,previewCleanup,demo} from './admin.js';
 import {storage,renameQuotePhotos} from './storage.js';
 import SEEDS from './seeds.json';
+import READ_OPERATIONS from './read-operations.json';
 
 export function dispatch(request){
  const lock=LockService.getScriptLock();lock.waitLock(30000);
@@ -12,7 +13,7 @@ export function dispatch(request){
   check(typeof req.op==='string','Requisição inválida.');check(typeof req.requestId==='string'&&/^[0-9a-f-]{36}$/i.test(req.requestId),'Identificador de requisição inválido.');
   const previous=JSON.parse(PropertiesService.getScriptProperties().getProperty('RB_RECEIPTS')||'[]').find(r=>r.id===req.requestId&&r.userId===profile.id);if(previous)return previous.result;
   let result;
-  if(req.op==='session')result={data:{user:{id:profile.id,email:profile.email,user_metadata:{nome_completo:profile.nome_completo||profile.nome},app_metadata:{perfil:profile.perfil,ativo:profile.ativo,unidade:profile.unidade}},access_token:'google-session',token_type:'google'},error:null};
+  if(req.op==='session')result={data:{user:{id:profile.id,email:profile.email,user_metadata:{nome_completo:profile.nome_completo||profile.nome},app_metadata:{perfil:profile.perfil,ativo:profile.ativo,unidade:profile.unidade}},access_token:'google-session',token_type:'google',profile:mask(db,'profiles',profile)},error:null};
   else if(req.op==='query')result=query(db,req.query);
   else{
    let data;
@@ -42,17 +43,30 @@ export function dispatch(request){
 }
 export function readBatch(requests){
  check(Array.isArray(requests)&&requests.length<=80,'Lote de consultas inválido.');
- const lock=LockService.getScriptLock();lock.waitLock(30000);
- try{
-  Database.recover();const db=new Database(),profile=identify(db);
-  return requests.map(req=>{try{
+ const started=Date.now(),props=PropertiesService.getScriptProperties();
+ const read=(config)=>{
+  const db=new Database({readCache:true});db.config=config;const profile=identify(db);
+  const results=requests.map(req=>{try{
    if(req.op==='query'){check(req.query.action==='select','Este lote aceita apenas consultas.');return clone(query(db,req.query));}
    if(req.op==='storage'&&req.action==='read')return {data:storage(db,req),error:null};
-   if(req.op==='session')return {data:{user:{id:profile.id,email:profile.email,user_metadata:{nome_completo:profile.nome_completo||profile.nome}},access_token:'google-session',token_type:'google'},error:null};
+   if(req.op==='session')return {data:{user:{id:profile.id,email:profile.email,user_metadata:{nome_completo:profile.nome_completo||profile.nome}},access_token:'google-session',token_type:'google',profile:mask(db,'profiles',profile)},error:null};
+   if(req.op==='rpc'&&READ_OPERATIONS.includes(req.name))return {data:req.name==='previa_reset_demonstracao'?previewCleanup(db):rpc(db,req.name,req.args||{}),error:null};
    throw new Error('Consulta inválida.');
   }catch(e){return {data:null,error:{message:e.message}};}});
+  check(!db.dirty.size,'Uma consulta tentou alterar dados.');
+  return results;
+ };
+ try{
+  // Readers can run together. A version check prevents exposing a partial write.
+  const before=props.getProperties();
+  if(!before.RB_PENDING){
+   const result=read(before),after=props.getProperties();
+   if(!after.RB_PENDING&&before.RB_DATA_REV===after.RB_DATA_REV){console.log(JSON.stringify({tipo:'consultas',pedidos:requests.length,ms:Date.now()-started,repetida:false}));return result;}
+  }
+  // A concurrent/interrupted commit requires the same recovery barrier as writes.
+  const lock=LockService.getScriptLock();lock.waitLock(30000);
+  try{Database.recover();const result=read(props.getProperties());console.log(JSON.stringify({tipo:'consultas',pedidos:requests.length,ms:Date.now()-started,repetida:true}));return result;}finally{lock.releaseLock();}
  }catch(e){return requests.map(()=>({data:null,error:{message:e.message}}));}
- finally{lock.releaseLock();}
 }
 export function install(){
  const lock=LockService.getScriptLock();lock.waitLock(30000);

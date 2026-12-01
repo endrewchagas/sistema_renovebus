@@ -159,6 +159,16 @@ export function profileQueryOptions() {
   return {
     queryKey: ["profile"] as const,
     queryFn: async (): Promise<Profile | null> => {
+      if (import.meta.env.VITE_APPS_SCRIPT && (supabase.auth as any).getCurrentProfile) {
+        const { data, error } = await (supabase.auth as any).getCurrentProfile();
+        if (error) throw error;
+        const profile: Profile | null = data ? {
+          id: data.id, nome: data.nome, perfil: data.perfil,
+          area: perfilToLegacyArea(data.perfil), unidade: data.unidade, ativo: data.ativo,
+        } : null;
+        writeCachedProfile(profile);
+        return profile;
+      }
       // getSession() é leitura local (sem ida ao servidor).
       const { data: sessionRes } = await supabase.auth.getSession();
       const session = sessionRes.session;
