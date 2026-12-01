@@ -1,0 +1,2615 @@
+{
+  "schema": {
+    "anexos": [
+      [
+        "id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nDEFAULT gen_random_uuid()",
+        1
+      ],
+      [
+        "entidade_tipo",
+        "PostgreSQL: text\nNOT NULL",
+        1
+      ],
+      [
+        "entidade_id",
+        "PostgreSQL: uuid\nNOT NULL",
+        1
+      ],
+      [
+        "arquivo_url",
+        "PostgreSQL: text\nNOT NULL",
+        1
+      ],
+      [
+        "tipo",
+        "PostgreSQL: public.anexo_tipo\nNOT NULL\nValores: FOTO, DOCUMENTO, COMPROVANTE",
+        1
+      ],
+      [
+        "legenda",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "data_captura",
+        "PostgreSQL: timestamptz\nAceita NULL",
+        1
+      ],
+      [
+        "enviado_por",
+        "PostgreSQL: uuid\nAceita NULL\nFK auth.users(id)",
+        1
+      ],
+      [
+        "criado_em",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ],
+      [
+        "nome_arquivo",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "tamanho_bytes",
+        "PostgreSQL: bigint\nAceita NULL",
+        1
+      ],
+      [
+        "origem",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "bucket",
+        "PostgreSQL: text\nNOT NULL\nDEFAULT 'laudo-fotos'",
+        1
+      ]
+    ],
+    "aprovacoes": [
+      [
+        "id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nDEFAULT gen_random_uuid()",
+        1
+      ],
+      [
+        "oportunidade_id",
+        "PostgreSQL: uuid\nAceita NULL\nFK public.oportunidades(id)",
+        1
+      ],
+      [
+        "nivel",
+        "PostgreSQL: public.aprovacao_nivel\nNOT NULL\nValores: GERENTE, DIRETORIA",
+        1
+      ],
+      [
+        "aprovador_id",
+        "PostgreSQL: uuid\nAceita NULL\nFK auth.users(id)",
+        1
+      ],
+      [
+        "decisao",
+        "PostgreSQL: public.aprovacao_decisao\nNOT NULL\nDEFAULT 'PENDENTE'\nValores: PENDENTE, APROVADO, REPROVADO",
+        1
+      ],
+      [
+        "justificativa",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "solicitado_em",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ],
+      [
+        "decidido_em",
+        "PostgreSQL: timestamptz\nAceita NULL",
+        1
+      ],
+      [
+        "veiculo_id",
+        "PostgreSQL: uuid\nAceita NULL\nFK public.veiculos(id)",
+        1
+      ],
+      [
+        "solicitante_id",
+        "PostgreSQL: uuid\nAceita NULL\nFK public.profiles(id)",
+        1
+      ],
+      [
+        "cliente_nome",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "preco_ata",
+        "PostgreSQL: numeric\nAceita NULL"
+      ],
+      [
+        "custo_preparacao",
+        "PostgreSQL: numeric\nAceita NULL"
+      ],
+      [
+        "preco_sugerido",
+        "PostgreSQL: numeric\nAceita NULL"
+      ],
+      [
+        "valor_proposto",
+        "PostgreSQL: numeric\nAceita NULL"
+      ],
+      [
+        "desconto_percentual",
+        "PostgreSQL: numeric\nAceita NULL"
+      ],
+      [
+        "margem_valor",
+        "PostgreSQL: numeric\nAceita NULL"
+      ],
+      [
+        "margem_percentual",
+        "PostgreSQL: numeric\nAceita NULL"
+      ],
+      [
+        "comentario_decisao",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "orcamento_id",
+        "PostgreSQL: uuid\nAceita NULL\nFK public.orcamentos(id)",
+        1
+      ],
+      [
+        "invalidada_em",
+        "PostgreSQL: timestamptz\nAceita NULL",
+        1
+      ],
+      [
+        "invalidada_motivo",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ]
+    ],
+    "capitais": [
+      [
+        "uf",
+        "PostgreSQL: text\nNOT NULL\nPK",
+        1
+      ],
+      [
+        "cidade",
+        "PostgreSQL: text\nNOT NULL",
+        1
+      ],
+      [
+        "latitude",
+        "PostgreSQL: numeric\nAceita NULL"
+      ],
+      [
+        "longitude",
+        "PostgreSQL: numeric\nAceita NULL"
+      ]
+    ],
+    "chamado_contrato_info": [
+      [
+        "chamado_id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nFK public.chamados(id)",
+        1
+      ],
+      [
+        "oportunidade_id",
+        "PostgreSQL: uuid\nNOT NULL\nFK public.oportunidades(id)",
+        1
+      ],
+      [
+        "quantidade_veiculos",
+        "PostgreSQL: int\nNOT NULL\nDEFAULT 1"
+      ],
+      [
+        "valor_total",
+        "PostgreSQL: numeric\nAceita NULL"
+      ],
+      [
+        "forma_pagamento",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "prazo_entrega",
+        "PostgreSQL: date\nAceita NULL",
+        1
+      ],
+      [
+        "foro",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "minuta_url",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "contrato_assinado_url",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "enviado_assinatura_em",
+        "PostgreSQL: date\nAceita NULL",
+        1
+      ],
+      [
+        "assinatura_vendedora_em",
+        "PostgreSQL: date\nAceita NULL",
+        1
+      ],
+      [
+        "assinatura_compradora_em",
+        "PostgreSQL: date\nAceita NULL",
+        1
+      ],
+      [
+        "observacoes",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "updated_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ]
+    ],
+    "chamado_embarcados_info": [
+      [
+        "chamado_id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nFK public.chamados(id)",
+        1
+      ],
+      [
+        "data_retirada",
+        "PostgreSQL: date\nAceita NULL",
+        1
+      ],
+      [
+        "responsavel_tecnico_id",
+        "PostgreSQL: uuid\nAceita NULL\nFK public.profiles(id)",
+        1
+      ],
+      [
+        "sem_equipamento_embarcado",
+        "PostgreSQL: boolean\nNOT NULL\nDEFAULT false"
+      ],
+      [
+        "justificativa_sem_equipamento",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "criado_em",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ],
+      [
+        "atualizado_em",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ]
+    ],
+    "chamado_entrega_info": [
+      [
+        "chamado_id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nFK public.chamados(id)",
+        1
+      ],
+      [
+        "veiculo_id",
+        "PostgreSQL: uuid\nNOT NULL\nFK public.veiculos(id)",
+        1
+      ],
+      [
+        "data_entrega",
+        "PostgreSQL: date\nAceita NULL",
+        1
+      ],
+      [
+        "hora_entrega",
+        "PostgreSQL: time\nAceita NULL",
+        1
+      ],
+      [
+        "km_entrega",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "recebedor_nome",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "recebedor_cpf",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "aceite_comprador",
+        "PostgreSQL: boolean\nNOT NULL\nDEFAULT false"
+      ],
+      [
+        "aceite_em",
+        "PostgreSQL: timestamptz\nAceita NULL",
+        1
+      ],
+      [
+        "assinatura_url",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "termo_entrega_url",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "observacoes",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "updated_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ]
+    ],
+    "chamado_multas_info": [
+      [
+        "chamado_id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nFK public.chamados(id)",
+        1
+      ],
+      [
+        "bloqueio_impeditivo",
+        "PostgreSQL: boolean\nNOT NULL\nDEFAULT false"
+      ],
+      [
+        "bloqueio_descricao",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "observacoes",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "updated_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ]
+    ],
+    "chamado_nf_info": [
+      [
+        "chamado_id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nFK public.chamados(id)",
+        1
+      ],
+      [
+        "veiculo_id",
+        "PostgreSQL: uuid\nNOT NULL\nFK public.veiculos(id)",
+        1
+      ],
+      [
+        "data_entrega_agendada",
+        "PostgreSQL: date\nAceita NULL",
+        1
+      ],
+      [
+        "hora_entrega_agendada",
+        "PostgreSQL: time\nAceita NULL",
+        1
+      ],
+      [
+        "local_entrega",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "recebedor_nome",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "recebedor_cpf",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "confirmacao_cliente",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "numero_nf",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "serie_nf",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "data_emissao_nf",
+        "PostgreSQL: date\nAceita NULL",
+        1
+      ],
+      [
+        "valor_nf",
+        "PostgreSQL: numeric\nAceita NULL"
+      ],
+      [
+        "arquivo_nf_url",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "updated_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ]
+    ],
+    "chamado_preparacao_info": [
+      [
+        "chamado_id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nFK public.chamados(id)",
+        1
+      ],
+      [
+        "data_inicio",
+        "PostgreSQL: date\nAceita NULL",
+        1
+      ],
+      [
+        "data_prevista_entrega",
+        "PostgreSQL: date\nAceita NULL",
+        1
+      ],
+      [
+        "data_conclusao_real",
+        "PostgreSQL: date\nAceita NULL",
+        1
+      ],
+      [
+        "oficina",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "observacoes",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "updated_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ]
+    ],
+    "chamado_transferencia_info": [
+      [
+        "chamado_id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nFK public.chamados(id)",
+        1
+      ],
+      [
+        "veiculo_id",
+        "PostgreSQL: uuid\nNOT NULL\nFK public.veiculos(id)",
+        1
+      ],
+      [
+        "oportunidade_id",
+        "PostgreSQL: uuid\nAceita NULL\nFK public.oportunidades(id)",
+        1
+      ],
+      [
+        "data_entrega",
+        "PostgreSQL: date\nNOT NULL",
+        1
+      ],
+      [
+        "prazo_limite",
+        "PostgreSQL: date\nNOT NULL",
+        1
+      ],
+      [
+        "situacao",
+        "PostgreSQL: text\nNOT NULL\nDEFAULT 'EM_ACOMPANHAMENTO'",
+        1
+      ],
+      [
+        "data_transferencia",
+        "PostgreSQL: date\nAceita NULL",
+        1
+      ],
+      [
+        "evidencia_url",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "responsavel_transferencia",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "observacoes",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "nps_enviado_em",
+        "PostgreSQL: date\nAceita NULL",
+        1
+      ],
+      [
+        "nps_nota",
+        "PostgreSQL: int\nAceita NULL"
+      ],
+      [
+        "nps_comentario",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "updated_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ]
+    ],
+    "chamados": [
+      [
+        "id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nDEFAULT gen_random_uuid()",
+        1
+      ],
+      [
+        "codigo",
+        "PostgreSQL: text\nNOT NULL\nUNIQUE\nDEFAULT public.proximo_codigo('CH')",
+        1
+      ],
+      [
+        "veiculo_id",
+        "PostgreSQL: uuid\nNOT NULL\nFK public.veiculos(id)",
+        1
+      ],
+      [
+        "oportunidade_id",
+        "PostgreSQL: uuid\nAceita NULL\nFK public.oportunidades(id)",
+        1
+      ],
+      [
+        "tipo",
+        "PostgreSQL: public.chamado_tipo\nNOT NULL\nValores: ORCAMENTO, PREPARACAO, DOCUMENTACAO, MULTAS_DEBITOS, FINANCEIRO, CONTRATO, NOTA_FISCAL, ENTREGA, ENTREGA_POSVENDA, RETIRADA_EMBARCADOS, ORCAMENTO_REVISAO",
+        1
+      ],
+      [
+        "solicitante_id",
+        "PostgreSQL: uuid\nAceita NULL\nFK auth.users(id), public.profiles(id)",
+        1
+      ],
+      [
+        "responsavel_id",
+        "PostgreSQL: uuid\nAceita NULL\nFK auth.users(id), public.profiles(id)",
+        1
+      ],
+      [
+        "status",
+        "PostgreSQL: public.chamado_status\nNOT NULL\nDEFAULT 'ABERTO'\nValores: ABERTO, EM_ANDAMENTO, PENDENTE_TERCEIRO, CONCLUIDO, CANCELADO",
+        1
+      ],
+      [
+        "aberto_em",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ],
+      [
+        "prazo_sla",
+        "PostgreSQL: timestamptz\nAceita NULL",
+        1
+      ],
+      [
+        "concluido_em",
+        "PostgreSQL: timestamptz\nAceita NULL",
+        1
+      ],
+      [
+        "observacoes",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "escopo",
+        "PostgreSQL: public.chamado_escopo\nNOT NULL\nDEFAULT 'VEICULO'\nValores: VEICULO, OPORTUNIDADE",
+        1
+      ]
+    ],
+    "cliente_interacoes": [
+      [
+        "id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nDEFAULT gen_random_uuid()",
+        1
+      ],
+      [
+        "cliente_id",
+        "PostgreSQL: uuid\nNOT NULL\nFK public.clientes(id)",
+        1
+      ],
+      [
+        "autor_id",
+        "PostgreSQL: uuid\nAceita NULL",
+        1
+      ],
+      [
+        "tipo",
+        "PostgreSQL: public.cliente_interacao_tipo\nNOT NULL\nDEFAULT 'NOTA'\nValores: NOTA, CONTATO, MUDANCA_ETAPA",
+        1
+      ],
+      [
+        "texto",
+        "PostgreSQL: text\nNOT NULL",
+        1
+      ],
+      [
+        "created_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ]
+    ],
+    "cliente_interesses": [
+      [
+        "id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nDEFAULT gen_random_uuid()",
+        1
+      ],
+      [
+        "cliente_id",
+        "PostgreSQL: uuid\nNOT NULL\nFK public.clientes(id)",
+        1
+      ],
+      [
+        "veiculo_id",
+        "PostgreSQL: uuid\nNOT NULL\nFK public.veiculos(id)",
+        1
+      ],
+      [
+        "custo",
+        "PostgreSQL: numeric\nAceita NULL"
+      ],
+      [
+        "situacao",
+        "PostgreSQL: public.cliente_interesse_situacao\nNOT NULL\nDEFAULT 'INTERESSE'\nValores: INTERESSE, PROPOSTA, FECHADO, DESCARTADO",
+        1
+      ],
+      [
+        "observacao",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "created_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ],
+      [
+        "updated_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ]
+    ],
+    "clientes": [
+      [
+        "id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nDEFAULT gen_random_uuid()",
+        1
+      ],
+      [
+        "nome",
+        "PostgreSQL: text\nNOT NULL",
+        1
+      ],
+      [
+        "tipo_cliente",
+        "PostgreSQL: public.tipo_cliente\nNOT NULL\nDEFAULT 'PF'\nValores: PF, PJ",
+        1
+      ],
+      [
+        "documento",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "telefone",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "email",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "uf",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "vendedor_id",
+        "PostgreSQL: uuid\nAceita NULL\nFK public.profiles(id)",
+        1
+      ],
+      [
+        "etapa",
+        "PostgreSQL: public.cliente_etapa\nNOT NULL\nDEFAULT 'NOVO'\nValores: NOVO, EM_CONTATO, PROPOSTA_ENVIADA, NEGOCIACAO, GANHO, PERDIDO",
+        1
+      ],
+      [
+        "origem",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "motivo_perda",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "observacoes",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "criado_por",
+        "PostgreSQL: uuid\nAceita NULL",
+        1
+      ],
+      [
+        "created_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ],
+      [
+        "updated_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ]
+    ],
+    "codigo_sequencia": [
+      [
+        "prefixo",
+        "PostgreSQL: text\nNOT NULL\nPK composta (prefixo, ano)",
+        1
+      ],
+      [
+        "ano",
+        "PostgreSQL: int\nNOT NULL\nPK composta (prefixo, ano)"
+      ],
+      [
+        "ultimo",
+        "PostgreSQL: int\nNOT NULL\nDEFAULT 0"
+      ]
+    ],
+    "comentarios": [
+      [
+        "id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nDEFAULT gen_random_uuid()",
+        1
+      ],
+      [
+        "chamado_id",
+        "PostgreSQL: uuid\nNOT NULL\nFK public.chamados(id)",
+        1
+      ],
+      [
+        "autor_id",
+        "PostgreSQL: uuid\nAceita NULL\nFK auth.users(id), public.profiles(id)",
+        1
+      ],
+      [
+        "texto",
+        "PostgreSQL: text\nNOT NULL",
+        1
+      ],
+      [
+        "criado_em",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ]
+    ],
+    "config_alcadas": [
+      [
+        "id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nDEFAULT gen_random_uuid()",
+        1
+      ],
+      [
+        "nivel",
+        "PostgreSQL: text\nNOT NULL\nUNIQUE",
+        1
+      ],
+      [
+        "desconto_maximo_percentual",
+        "PostgreSQL: numeric\nNOT NULL\nDEFAULT 0"
+      ],
+      [
+        "created_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ],
+      [
+        "updated_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ]
+    ],
+    "config_logistica": [
+      [
+        "id",
+        "PostgreSQL: boolean\nNOT NULL\nPK\nDEFAULT true"
+      ],
+      [
+        "preco_diesel_litro",
+        "PostgreSQL: numeric\nAceita NULL"
+      ],
+      [
+        "consumo_km_litro",
+        "PostgreSQL: numeric\nAceita NULL"
+      ],
+      [
+        "fator_rodoviario",
+        "PostgreSQL: numeric\nAceita NULL"
+      ],
+      [
+        "created_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ],
+      [
+        "updated_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ]
+    ],
+    "config_sla": [
+      [
+        "id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nDEFAULT gen_random_uuid()",
+        1
+      ],
+      [
+        "tipo_chamado",
+        "PostgreSQL: public.chamado_tipo\nNOT NULL\nUNIQUE\nValores: ORCAMENTO, PREPARACAO, DOCUMENTACAO, MULTAS_DEBITOS, FINANCEIRO, CONTRATO, NOTA_FISCAL, ENTREGA, ENTREGA_POSVENDA, RETIRADA_EMBARCADOS, ORCAMENTO_REVISAO",
+        1
+      ],
+      [
+        "prazo_horas",
+        "PostgreSQL: int\nNOT NULL"
+      ],
+      [
+        "created_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ],
+      [
+        "updated_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ]
+    ],
+    "contrato_docs_itens": [
+      [
+        "id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nDEFAULT gen_random_uuid()",
+        1
+      ],
+      [
+        "chamado_id",
+        "PostgreSQL: uuid\nNOT NULL\nFK public.chamados(id)",
+        1
+      ],
+      [
+        "documento",
+        "PostgreSQL: text\nNOT NULL",
+        1
+      ],
+      [
+        "aplicavel_a",
+        "PostgreSQL: text\nNOT NULL\nDEFAULT 'AMBOS'",
+        1
+      ],
+      [
+        "status",
+        "PostgreSQL: public.doc_item_status\nNOT NULL\nDEFAULT 'PENDENTE'\nValores: PENDENTE, EM_ANDAMENTO, CONCLUIDO",
+        1
+      ],
+      [
+        "arquivo_url",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "observacao",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "ordem",
+        "PostgreSQL: int\nNOT NULL\nDEFAULT 0"
+      ],
+      [
+        "updated_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ]
+    ],
+    "debitos_itens": [
+      [
+        "id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nDEFAULT gen_random_uuid()",
+        1
+      ],
+      [
+        "chamado_id",
+        "PostgreSQL: uuid\nNOT NULL\nFK public.chamados(id)",
+        1
+      ],
+      [
+        "tipo",
+        "PostgreSQL: public.debito_tipo\nNOT NULL\nValores: MULTA, IPVA, LICENCIAMENTO, SEGURO, BLOQUEIO",
+        1
+      ],
+      [
+        "orgao",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "uf",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "valor",
+        "PostgreSQL: numeric\nNOT NULL\nDEFAULT 0"
+      ],
+      [
+        "forma_pagamento",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "status",
+        "PostgreSQL: public.doc_item_status\nNOT NULL\nDEFAULT 'PENDENTE'\nValores: PENDENTE, EM_ANDAMENTO, CONCLUIDO",
+        1
+      ],
+      [
+        "comprovante_url",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "observacao",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "ordem",
+        "PostgreSQL: int\nNOT NULL\nDEFAULT 0"
+      ],
+      [
+        "created_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ],
+      [
+        "updated_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ]
+    ],
+    "distancias_override": [
+      [
+        "uf_origem",
+        "PostgreSQL: text\nNOT NULL\nPK composta (uf_origem, uf_destino)",
+        1
+      ],
+      [
+        "uf_destino",
+        "PostgreSQL: text\nNOT NULL\nPK composta (uf_origem, uf_destino)",
+        1
+      ],
+      [
+        "km_rodoviario",
+        "PostgreSQL: numeric\nNOT NULL"
+      ],
+      [
+        "observacao",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "atualizado_por",
+        "PostgreSQL: uuid\nAceita NULL\nFK auth.users(id)",
+        1
+      ],
+      [
+        "atualizado_em",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ]
+    ],
+    "documentacao_itens": [
+      [
+        "id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nDEFAULT gen_random_uuid()",
+        1
+      ],
+      [
+        "chamado_id",
+        "PostgreSQL: uuid\nNOT NULL\nFK public.chamados(id)",
+        1
+      ],
+      [
+        "orgao",
+        "PostgreSQL: text\nNOT NULL",
+        1
+      ],
+      [
+        "uf",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "status",
+        "PostgreSQL: public.doc_item_status\nNOT NULL\nDEFAULT 'PENDENTE'\nValores: PENDENTE, EM_ANDAMENTO, CONCLUIDO",
+        1
+      ],
+      [
+        "concluido_em",
+        "PostgreSQL: date\nAceita NULL",
+        1
+      ],
+      [
+        "observacao",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "ordem",
+        "PostgreSQL: int\nNOT NULL\nDEFAULT 0"
+      ],
+      [
+        "created_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ],
+      [
+        "updated_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ]
+    ],
+    "embarcado_item_anexos": [
+      [
+        "id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nDEFAULT gen_random_uuid()",
+        1
+      ],
+      [
+        "embarcado_item_id",
+        "PostgreSQL: uuid\nNOT NULL\nFK public.embarcado_itens(id)",
+        1
+      ],
+      [
+        "anexo_id",
+        "PostgreSQL: uuid\nNOT NULL\nFK public.anexos(id)",
+        1
+      ],
+      [
+        "created_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ]
+    ],
+    "embarcado_itens": [
+      [
+        "id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nDEFAULT gen_random_uuid()",
+        1
+      ],
+      [
+        "chamado_id",
+        "PostgreSQL: uuid\nNOT NULL\nFK public.chamado_embarcados_info(chamado_id)",
+        1
+      ],
+      [
+        "tipo_equipamento_id",
+        "PostgreSQL: uuid\nAceita NULL\nFK public.tipos_equipamento_embarcado(id)",
+        1
+      ],
+      [
+        "retirado",
+        "PostgreSQL: boolean\nNOT NULL\nDEFAULT false"
+      ],
+      [
+        "identificacao",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "destino",
+        "PostgreSQL: destino_embarcado\nAceita NULL\nValores: DEVOLVIDO_ESTOQUE, REINSTALADO_OUTRO_VEICULO, DESCARTADO_POR_AVARIA",
+        1
+      ],
+      [
+        "justificativa_nao_retirado",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "observacao",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "criado_em",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ],
+      [
+        "atualizado_em",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ]
+    ],
+    "entrega_checklist_itens": [
+      [
+        "id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nDEFAULT gen_random_uuid()",
+        1
+      ],
+      [
+        "chamado_id",
+        "PostgreSQL: uuid\nNOT NULL\nFK public.chamados(id)",
+        1
+      ],
+      [
+        "origem",
+        "PostgreSQL: text\nNOT NULL",
+        1
+      ],
+      [
+        "descricao",
+        "PostgreSQL: text\nNOT NULL",
+        1
+      ],
+      [
+        "conferido",
+        "PostgreSQL: boolean\nNOT NULL\nDEFAULT false"
+      ],
+      [
+        "divergencia",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "foto_url",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "ordem",
+        "PostgreSQL: int\nNOT NULL\nDEFAULT 0"
+      ],
+      [
+        "updated_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ]
+    ],
+    "historico_auditoria": [
+      [
+        "id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nDEFAULT gen_random_uuid()",
+        1
+      ],
+      [
+        "entidade_tipo",
+        "PostgreSQL: text\nNOT NULL",
+        1
+      ],
+      [
+        "entidade_id",
+        "PostgreSQL: uuid\nNOT NULL",
+        1
+      ],
+      [
+        "usuario_id",
+        "PostgreSQL: uuid\nAceita NULL\nFK auth.users(id), public.profiles(id)",
+        1
+      ],
+      [
+        "acao",
+        "PostgreSQL: text\nNOT NULL",
+        1
+      ],
+      [
+        "campo_alterado",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "valor_anterior",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "valor_novo",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "criado_em",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ]
+    ],
+    "notificacoes": [
+      [
+        "id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nDEFAULT gen_random_uuid()",
+        1
+      ],
+      [
+        "destinatario_id",
+        "PostgreSQL: uuid\nNOT NULL",
+        1
+      ],
+      [
+        "tipo",
+        "PostgreSQL: text\nNOT NULL",
+        1
+      ],
+      [
+        "titulo",
+        "PostgreSQL: text\nNOT NULL",
+        1
+      ],
+      [
+        "mensagem",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "entidade_tipo",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "entidade_id",
+        "PostgreSQL: uuid\nAceita NULL",
+        1
+      ],
+      [
+        "link",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "lida",
+        "PostgreSQL: boolean\nNOT NULL\nDEFAULT false"
+      ],
+      [
+        "lida_em",
+        "PostgreSQL: timestamptz\nAceita NULL",
+        1
+      ],
+      [
+        "criado_em",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ]
+    ],
+    "oportunidade_veiculos": [
+      [
+        "id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nDEFAULT gen_random_uuid()",
+        1
+      ],
+      [
+        "oportunidade_id",
+        "PostgreSQL: uuid\nNOT NULL\nFK public.oportunidades(id)",
+        1
+      ],
+      [
+        "veiculo_id",
+        "PostgreSQL: uuid\nNOT NULL\nFK public.veiculos(id)",
+        1
+      ],
+      [
+        "valor_individual",
+        "PostgreSQL: numeric\nAceita NULL"
+      ]
+    ],
+    "oportunidades": [
+      [
+        "id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nDEFAULT gen_random_uuid()",
+        1
+      ],
+      [
+        "codigo",
+        "PostgreSQL: text\nNOT NULL\nUNIQUE\nDEFAULT public.proximo_codigo('OP')",
+        1
+      ],
+      [
+        "cliente_nome",
+        "PostgreSQL: text\nNOT NULL",
+        1
+      ],
+      [
+        "cliente_documento",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "tipo_cliente",
+        "PostgreSQL: public.tipo_cliente\nNOT NULL\nDEFAULT 'PJ'\nValores: PF, PJ",
+        1
+      ],
+      [
+        "responsavel_comercial_id",
+        "PostgreSQL: uuid\nAceita NULL\nFK auth.users(id)",
+        1
+      ],
+      [
+        "status_oportunidade",
+        "PostgreSQL: public.oportunidade_status\nNOT NULL\nDEFAULT 'ABERTA'\nValores: ABERTA, EM_APROVACAO, GANHA, PERDIDA, CANCELADA, VENDA_CONFIRMADA, EM_EXECUCAO, ENTREGA_PARCIAL, CONCLUIDA",
+        1
+      ],
+      [
+        "valor_proposto",
+        "PostgreSQL: numeric\nAceita NULL"
+      ],
+      [
+        "desconto_percentual",
+        "PostgreSQL: numeric\nAceita NULL"
+      ],
+      [
+        "prazo_entrega_prometido",
+        "PostgreSQL: date\nAceita NULL",
+        1
+      ],
+      [
+        "criado_em",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ],
+      [
+        "criado_por",
+        "PostgreSQL: uuid\nAceita NULL\nFK auth.users(id)",
+        1
+      ],
+      [
+        "valor_total_proposto",
+        "PostgreSQL: numeric\nAceita NULL"
+      ],
+      [
+        "cliente_id",
+        "PostgreSQL: uuid\nAceita NULL\nFK public.clientes(id)",
+        1
+      ]
+    ],
+    "orcamento_item_anexos": [
+      [
+        "id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nDEFAULT gen_random_uuid()",
+        1
+      ],
+      [
+        "orcamento_item_id",
+        "PostgreSQL: uuid\nNOT NULL\nFK public.orcamento_itens(id)",
+        1
+      ],
+      [
+        "anexo_id",
+        "PostgreSQL: uuid\nNOT NULL\nFK public.anexos(id)",
+        1
+      ],
+      [
+        "created_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ]
+    ],
+    "orcamento_itens": [
+      [
+        "id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nDEFAULT gen_random_uuid()",
+        1
+      ],
+      [
+        "orcamento_id",
+        "PostgreSQL: uuid\nNOT NULL\nFK public.orcamentos(id)",
+        1
+      ],
+      [
+        "observacao",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "created_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ],
+      [
+        "tipo_servico",
+        "PostgreSQL: text\nNOT NULL",
+        1
+      ],
+      [
+        "classificacao_custo",
+        "PostgreSQL: public.classificacao_custo\nNOT NULL\nDEFAULT 'CUSTO_MANUTENCAO'\nValores: CUSTO_COMERCIAL, CUSTO_MANUTENCAO",
+        1
+      ],
+      [
+        "valor",
+        "PostgreSQL: numeric\nNOT NULL\nDEFAULT 0"
+      ]
+    ],
+    "orcamentos": [
+      [
+        "id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nDEFAULT gen_random_uuid()",
+        1
+      ],
+      [
+        "data_orcamento",
+        "PostgreSQL: date\nAceita NULL\nDEFAULT current_date",
+        1
+      ],
+      [
+        "status",
+        "PostgreSQL: text\nNOT NULL\nDEFAULT 'RASCUNHO'",
+        1
+      ],
+      [
+        "created_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ],
+      [
+        "updated_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ],
+      [
+        "chamado_id",
+        "PostgreSQL: uuid\nAceita NULL\nFK public.chamados(id)",
+        1
+      ],
+      [
+        "veiculo_id",
+        "PostgreSQL: uuid\nAceita NULL\nFK public.veiculos(id)",
+        1
+      ],
+      [
+        "responsavel_id",
+        "PostgreSQL: uuid\nAceita NULL\nFK auth.users(id)",
+        1
+      ],
+      [
+        "parecer_tecnico",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "valor_total",
+        "PostgreSQL: numeric\nNOT NULL\nDEFAULT 0"
+      ],
+      [
+        "subtotal_custo_comercial",
+        "PostgreSQL: numeric\nNOT NULL\nDEFAULT 0"
+      ],
+      [
+        "subtotal_custo_manutencao",
+        "PostgreSQL: numeric\nNOT NULL\nDEFAULT 0"
+      ],
+      [
+        "concluido_por",
+        "PostgreSQL: uuid\nAceita NULL\nFK auth.users(id)",
+        1
+      ],
+      [
+        "concluido_em",
+        "PostgreSQL: timestamptz\nAceita NULL",
+        1
+      ],
+      [
+        "versao",
+        "PostgreSQL: integer\nNOT NULL\nDEFAULT 1"
+      ],
+      [
+        "situacao_versao",
+        "PostgreSQL: text\nNOT NULL\nDEFAULT 'VIGENTE'",
+        1
+      ],
+      [
+        "orcamento_anterior_id",
+        "PostgreSQL: uuid\nAceita NULL\nFK public.orcamentos(id)",
+        1
+      ],
+      [
+        "motivo_revisao",
+        "PostgreSQL: motivo_revisao_orcamento\nAceita NULL\nValores: MUDANCA_ESCOPO, AVARIA_POSTERIOR, RENEGOCIACAO, DIVERGENCIA, OUTRO",
+        1
+      ],
+      [
+        "descricao_motivo",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "solicitado_por_id",
+        "PostgreSQL: uuid\nAceita NULL\nFK public.profiles(id)",
+        1
+      ],
+      [
+        "solicitado_em",
+        "PostgreSQL: timestamptz\nAceita NULL",
+        1
+      ]
+    ],
+    "pedido_eventos": [
+      [
+        "id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nDEFAULT gen_random_uuid()",
+        1
+      ],
+      [
+        "pedido_id",
+        "PostgreSQL: uuid\nNOT NULL\nFK public.pedidos(id)",
+        1
+      ],
+      [
+        "de_status",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "para_status",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "autor_id",
+        "PostgreSQL: uuid\nAceita NULL\nFK auth.users(id)",
+        1
+      ],
+      [
+        "comentario",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "created_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ]
+    ],
+    "pedidos": [
+      [
+        "id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nDEFAULT gen_random_uuid()",
+        1
+      ],
+      [
+        "numero",
+        "PostgreSQL: serial\nNOT NULL\nUNIQUE\nSequência PostgreSQL"
+      ],
+      [
+        "prefixo",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "placa",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "modelo_chassi",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "quilometragem",
+        "PostgreSQL: integer\nAceita NULL"
+      ],
+      [
+        "motivo",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "prazo_desejado",
+        "PostgreSQL: date\nAceita NULL",
+        1
+      ],
+      [
+        "prioridade",
+        "PostgreSQL: text\nAceita NULL\nDEFAULT 'normal'",
+        1
+      ],
+      [
+        "solicitante_id",
+        "PostgreSQL: uuid\nAceita NULL\nFK auth.users(id)",
+        1
+      ],
+      [
+        "responsavel_id",
+        "PostgreSQL: uuid\nAceita NULL\nFK auth.users(id)",
+        1
+      ],
+      [
+        "unidade",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "status",
+        "PostgreSQL: text\nNOT NULL\nDEFAULT 'RASCUNHO'",
+        1
+      ],
+      [
+        "created_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ],
+      [
+        "updated_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ]
+    ],
+    "prep_data_prevista_historico": [
+      [
+        "id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nDEFAULT gen_random_uuid()",
+        1
+      ],
+      [
+        "chamado_id",
+        "PostgreSQL: uuid\nNOT NULL\nFK public.chamados(id)",
+        1
+      ],
+      [
+        "data_anterior",
+        "PostgreSQL: date\nAceita NULL",
+        1
+      ],
+      [
+        "data_nova",
+        "PostgreSQL: date\nNOT NULL",
+        1
+      ],
+      [
+        "motivo",
+        "PostgreSQL: text\nNOT NULL",
+        1
+      ],
+      [
+        "autor_id",
+        "PostgreSQL: uuid\nAceita NULL\nFK public.profiles(id)",
+        1
+      ],
+      [
+        "created_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ]
+    ],
+    "preparacao_itens": [
+      [
+        "id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nDEFAULT gen_random_uuid()",
+        1
+      ],
+      [
+        "chamado_id",
+        "PostgreSQL: uuid\nNOT NULL\nFK public.chamados(id)",
+        1
+      ],
+      [
+        "laudo_item_id",
+        "PostgreSQL: uuid\nAceita NULL",
+        1
+      ],
+      [
+        "codigo",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "titulo",
+        "PostgreSQL: text\nNOT NULL",
+        1
+      ],
+      [
+        "severidade",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "servico",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "custo_estimado",
+        "PostgreSQL: numeric\nAceita NULL\nDEFAULT 0"
+      ],
+      [
+        "custo_realizado",
+        "PostgreSQL: numeric\nAceita NULL"
+      ],
+      [
+        "executado",
+        "PostgreSQL: boolean\nNOT NULL\nDEFAULT false"
+      ],
+      [
+        "observacao",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "ordem",
+        "PostgreSQL: int\nNOT NULL\nDEFAULT 0"
+      ],
+      [
+        "created_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ],
+      [
+        "updated_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ]
+    ],
+    "profiles": [
+      [
+        "id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nFK auth.users(id)",
+        1
+      ],
+      [
+        "nome",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "area",
+        "PostgreSQL: public.app_area\nNOT NULL\nDEFAULT 'comercial'\nValores: comercial, manutencao, admin, diretoria, documentacao, multas_debitos, financeiro, consulta",
+        1
+      ],
+      [
+        "unidade",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "ativo",
+        "PostgreSQL: boolean\nNOT NULL\nDEFAULT true"
+      ],
+      [
+        "created_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ],
+      [
+        "updated_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ],
+      [
+        "perfil",
+        "PostgreSQL: public.app_perfil\nNOT NULL\nDEFAULT 'consulta'\nValores: administrador, comercial, gerente_comercial, diretoria, manutencao, documentacao, multas_debitos, financeiro, consulta",
+        1
+      ],
+      [
+        "nome_completo",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "email",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "role",
+        "PostgreSQL: public.user_role\nNOT NULL\nDEFAULT 'CONSULTA'\nValores: ADMIN, COMERCIAL, GERENTE_COMERCIAL, DIRETORIA, MANUTENCAO, DOCUMENTACAO, MULTAS_DEBITOS, FINANCEIRO, CONSULTA",
+        1
+      ],
+      [
+        "telefone",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "avatar_url",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ]
+    ],
+    "recebimentos": [
+      [
+        "id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nDEFAULT gen_random_uuid()",
+        1
+      ],
+      [
+        "chamado_id",
+        "PostgreSQL: uuid\nNOT NULL\nFK public.chamados(id)",
+        1
+      ],
+      [
+        "veiculo_id",
+        "PostgreSQL: uuid\nNOT NULL\nFK public.veiculos(id)",
+        1
+      ],
+      [
+        "tipo",
+        "PostgreSQL: public.recebimento_tipo\nNOT NULL\nValores: SINAL, QUITACAO",
+        1
+      ],
+      [
+        "valor",
+        "PostgreSQL: numeric\nNOT NULL"
+      ],
+      [
+        "data_recebimento",
+        "PostgreSQL: date\nNOT NULL\nDEFAULT current_date",
+        1
+      ],
+      [
+        "comprovante_url",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "observacao",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "registrado_por",
+        "PostgreSQL: uuid\nAceita NULL",
+        1
+      ],
+      [
+        "created_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ],
+      [
+        "oportunidade_id",
+        "PostgreSQL: uuid\nAceita NULL\nFK public.oportunidades(id)",
+        1
+      ],
+      [
+        "forma_recebimento",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ]
+    ],
+    "tipos_equipamento_embarcado": [
+      [
+        "id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nDEFAULT gen_random_uuid()",
+        1
+      ],
+      [
+        "nome",
+        "PostgreSQL: text\nNOT NULL\nUNIQUE",
+        1
+      ],
+      [
+        "descricao",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "ativo",
+        "PostgreSQL: boolean\nNOT NULL\nDEFAULT true"
+      ],
+      [
+        "ordem",
+        "PostgreSQL: integer\nNOT NULL\nDEFAULT 0"
+      ],
+      [
+        "criado_em",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ],
+      [
+        "atualizado_em",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ]
+    ],
+    "transferencia_alertas": [
+      [
+        "id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nDEFAULT gen_random_uuid()",
+        1
+      ],
+      [
+        "chamado_id",
+        "PostgreSQL: uuid\nNOT NULL\nFK public.chamados(id)",
+        1
+      ],
+      [
+        "marco",
+        "PostgreSQL: text\nNOT NULL",
+        1
+      ],
+      [
+        "data_prevista",
+        "PostgreSQL: date\nNOT NULL",
+        1
+      ],
+      [
+        "enviado_em",
+        "PostgreSQL: timestamptz\nAceita NULL",
+        1
+      ],
+      [
+        "destinatarios",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ]
+    ],
+    "unidades_operacionais": [
+      [
+        "id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nDEFAULT gen_random_uuid()",
+        1
+      ],
+      [
+        "nome",
+        "PostgreSQL: text\nNOT NULL\nUNIQUE",
+        1
+      ],
+      [
+        "cidade",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "uf",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "ativo",
+        "PostgreSQL: boolean\nNOT NULL\nDEFAULT true"
+      ],
+      [
+        "created_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ],
+      [
+        "updated_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ]
+    ],
+    "user_roles": [
+      [
+        "id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nDEFAULT gen_random_uuid()",
+        1
+      ],
+      [
+        "user_id",
+        "PostgreSQL: uuid\nNOT NULL\nFK auth.users(id)",
+        1
+      ],
+      [
+        "role",
+        "PostgreSQL: public.app_role\nNOT NULL\nValores: admin, user",
+        1
+      ],
+      [
+        "created_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ]
+    ],
+    "veiculo_comercial": [
+      [
+        "veiculo_id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nFK public.veiculos(id)",
+        1
+      ],
+      [
+        "valor_esperado",
+        "PostgreSQL: numeric(12,2)\nAceita NULL"
+      ],
+      [
+        "valor_minimo",
+        "PostgreSQL: numeric(12,2)\nAceita NULL"
+      ],
+      [
+        "valor_proposta",
+        "PostgreSQL: numeric(12,2)\nAceita NULL"
+      ],
+      [
+        "interessado_nome",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "interessado_contato",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "observacoes",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "updated_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ]
+    ],
+    "veiculo_diretoria": [
+      [
+        "veiculo_id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nFK public.veiculos(id)",
+        1
+      ],
+      [
+        "aprovado",
+        "PostgreSQL: boolean\nAceita NULL"
+      ],
+      [
+        "parecer",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "aprovado_por",
+        "PostgreSQL: uuid\nAceita NULL\nFK auth.users(id)",
+        1
+      ],
+      [
+        "aprovado_em",
+        "PostgreSQL: timestamptz\nAceita NULL",
+        1
+      ],
+      [
+        "updated_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ]
+    ],
+    "veiculo_documentacao": [
+      [
+        "veiculo_id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nFK public.veiculos(id)",
+        1
+      ],
+      [
+        "renavam",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "crlv_ok",
+        "PostgreSQL: boolean\nAceita NULL\nDEFAULT false"
+      ],
+      [
+        "documentos_pendentes",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "observacoes",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "updated_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ]
+    ],
+    "veiculo_financeiro": [
+      [
+        "veiculo_id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nFK public.veiculos(id)",
+        1
+      ],
+      [
+        "valor_venda",
+        "PostgreSQL: numeric(12,2)\nAceita NULL"
+      ],
+      [
+        "forma_pagamento",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "comissao",
+        "PostgreSQL: numeric(12,2)\nAceita NULL"
+      ],
+      [
+        "data_recebimento",
+        "PostgreSQL: date\nAceita NULL",
+        1
+      ],
+      [
+        "observacoes",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "updated_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ]
+    ],
+    "veiculo_manutencao": [
+      [
+        "veiculo_id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nFK public.veiculos(id)",
+        1
+      ],
+      [
+        "quilometragem",
+        "PostgreSQL: numeric(12,0)\nAceita NULL"
+      ],
+      [
+        "laudo_previo",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "itens_avaliados",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "custo_reparo_estimado",
+        "PostgreSQL: numeric(12,2)\nAceita NULL"
+      ],
+      [
+        "observacoes",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "updated_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ]
+    ],
+    "veiculo_multas_debitos": [
+      [
+        "veiculo_id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nFK public.veiculos(id)",
+        1
+      ],
+      [
+        "valor_multas",
+        "PostgreSQL: numeric(12,2)\nAceita NULL\nDEFAULT 0"
+      ],
+      [
+        "valor_ipva",
+        "PostgreSQL: numeric(12,2)\nAceita NULL\nDEFAULT 0"
+      ],
+      [
+        "valor_licenciamento",
+        "PostgreSQL: numeric(12,2)\nAceita NULL\nDEFAULT 0"
+      ],
+      [
+        "outros_debitos",
+        "PostgreSQL: numeric(12,2)\nAceita NULL\nDEFAULT 0"
+      ],
+      [
+        "observacoes",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "updated_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ]
+    ],
+    "veiculos": [
+      [
+        "id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nDEFAULT gen_random_uuid()",
+        1
+      ],
+      [
+        "prefixo",
+        "PostgreSQL: text\nNOT NULL",
+        1
+      ],
+      [
+        "placa",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "modelo",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "ano_fabricacao",
+        "PostgreSQL: int\nAceita NULL"
+      ],
+      [
+        "ano_modelo",
+        "PostgreSQL: int\nAceita NULL"
+      ],
+      [
+        "unidade",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "status",
+        "PostgreSQL: public.status_veiculo\nNOT NULL\nDEFAULT 'CADASTRADO'\nValores: CADASTRADO, EM_AVALIACAO_COMERCIAL, EM_AVALIACAO_MANUTENCAO, PENDENTE_DOCUMENTACAO, PENDENTE_MULTAS_DEBITOS, EM_APROVACAO_DIRETORIA, EM_NEGOCIACAO, VENDIDO, CANCELADO",
+        1
+      ],
+      [
+        "prioridade",
+        "PostgreSQL: text\nAceita NULL\nDEFAULT 'normal'",
+        1
+      ],
+      [
+        "prazo_desejado",
+        "PostgreSQL: date\nAceita NULL",
+        1
+      ],
+      [
+        "responsavel_id",
+        "PostgreSQL: uuid\nAceita NULL\nFK auth.users(id), public.profiles(id)",
+        1
+      ],
+      [
+        "solicitante_id",
+        "PostgreSQL: uuid\nAceita NULL\nFK auth.users(id)",
+        1
+      ],
+      [
+        "criado_por",
+        "PostgreSQL: uuid\nAceita NULL\nFK auth.users(id)",
+        1
+      ],
+      [
+        "observacao_geral",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "created_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ],
+      [
+        "updated_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ],
+      [
+        "prefixo_frota",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "renavam",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "marca",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "quilometragem",
+        "PostgreSQL: numeric\nAceita NULL"
+      ],
+      [
+        "filial",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "status_veiculo",
+        "PostgreSQL: public.veiculo_status\nNOT NULL\nDEFAULT 'DISPONIVEL'\nValores: DISPONIVEL, EM_NEGOCIACAO, EM_ORCAMENTO, ORCAMENTO_CONCLUIDO, AGUARDANDO_APROVACAO, AGUARDANDO_PAGAMENTO, EM_PREPARACAO, EM_REGULARIZACAO, PRONTO_PARA_ENTREGA, ENTREGUE, CANCELADO, EM_CONTRATACAO, ENTREGA_AGENDADA",
+        1
+      ],
+      [
+        "preco_ata",
+        "PostgreSQL: numeric\nAceita NULL"
+      ],
+      [
+        "custo_preparacao_orcado",
+        "PostgreSQL: numeric\nAceita NULL"
+      ],
+      [
+        "custo_preparacao_realizado",
+        "PostgreSQL: numeric\nAceita NULL"
+      ],
+      [
+        "preco_sugerido_venda",
+        "PostgreSQL: numeric\nAceita NULL"
+      ],
+      [
+        "observ_veiculo",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "modelo_chassi",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "config_eixos",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "marca_carroceria",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "modelo_carroceria",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "acessorios",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "capacidade",
+        "PostgreSQL: integer\nAceita NULL"
+      ],
+      [
+        "operacao",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "tipo",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "empresa",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "ata_validacao",
+        "PostgreSQL: integer\nAceita NULL"
+      ],
+      [
+        "sugerido_para_venda",
+        "PostgreSQL: numeric\nAceita NULL"
+      ],
+      [
+        "deposito_em_conta",
+        "PostgreSQL: numeric\nAceita NULL"
+      ],
+      [
+        "valor_a_receber",
+        "PostgreSQL: numeric\nAceita NULL"
+      ],
+      [
+        "valor_de_venda",
+        "PostgreSQL: numeric\nAceita NULL"
+      ],
+      [
+        "desconto_pct",
+        "PostgreSQL: numeric\nAceita NULL"
+      ],
+      [
+        "pagamento_via",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "custo_comercial_orcado",
+        "PostgreSQL: numeric\nNOT NULL\nDEFAULT 0"
+      ],
+      [
+        "custo_manutencao_orcado",
+        "PostgreSQL: numeric\nNOT NULL\nDEFAULT 0"
+      ],
+      [
+        "demonstracao",
+        "PostgreSQL: boolean\nNOT NULL\nDEFAULT false"
+      ],
+      [
+        "regional",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "uf",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "preco_orcamento_id",
+        "PostgreSQL: uuid\nAceita NULL\nFK public.orcamentos(id)",
+        1
+      ]
+    ],
+    "venda_eventos": [
+      [
+        "id",
+        "PostgreSQL: uuid\nNOT NULL\nPK\nDEFAULT gen_random_uuid()",
+        1
+      ],
+      [
+        "veiculo_id",
+        "PostgreSQL: uuid\nNOT NULL\nFK public.veiculos(id)",
+        1
+      ],
+      [
+        "autor_id",
+        "PostgreSQL: uuid\nAceita NULL\nFK auth.users(id)",
+        1
+      ],
+      [
+        "tipo",
+        "PostgreSQL: text\nNOT NULL",
+        1
+      ],
+      [
+        "de_status",
+        "PostgreSQL: public.status_veiculo\nAceita NULL\nValores: CADASTRADO, EM_AVALIACAO_COMERCIAL, EM_AVALIACAO_MANUTENCAO, PENDENTE_DOCUMENTACAO, PENDENTE_MULTAS_DEBITOS, EM_APROVACAO_DIRETORIA, EM_NEGOCIACAO, VENDIDO, CANCELADO",
+        1
+      ],
+      [
+        "para_status",
+        "PostgreSQL: public.status_veiculo\nAceita NULL\nValores: CADASTRADO, EM_AVALIACAO_COMERCIAL, EM_AVALIACAO_MANUTENCAO, PENDENTE_DOCUMENTACAO, PENDENTE_MULTAS_DEBITOS, EM_APROVACAO_DIRETORIA, EM_NEGOCIACAO, VENDIDO, CANCELADO",
+        1
+      ],
+      [
+        "campo_alterado",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "valor_anterior",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "valor_novo",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "comentario",
+        "PostgreSQL: text\nAceita NULL",
+        1
+      ],
+      [
+        "created_at",
+        "PostgreSQL: timestamptz\nNOT NULL\nDEFAULT now()",
+        1
+      ]
+    ]
+  },
+  "modules": {
+    "operacao": {
+      "nome": "01 - Operação de Venda",
+      "tabelas": [
+        "veiculos",
+        "veiculo_comercial",
+        "veiculo_diretoria",
+        "veiculo_documentacao",
+        "veiculo_financeiro",
+        "veiculo_manutencao",
+        "veiculo_multas_debitos",
+        "oportunidades",
+        "oportunidade_veiculos",
+        "pedidos",
+        "pedido_eventos",
+        "chamados",
+        "codigo_sequencia",
+        "comentarios",
+        "orcamentos",
+        "orcamento_itens",
+        "orcamento_item_anexos",
+        "aprovacoes",
+        "chamado_contrato_info",
+        "chamado_embarcados_info",
+        "chamado_entrega_info",
+        "chamado_multas_info",
+        "chamado_nf_info",
+        "chamado_preparacao_info",
+        "chamado_transferencia_info",
+        "contrato_docs_itens",
+        "debitos_itens",
+        "documentacao_itens",
+        "embarcado_item_anexos",
+        "embarcado_itens",
+        "entrega_checklist_itens",
+        "preparacao_itens",
+        "prep_data_prevista_historico",
+        "recebimentos",
+        "transferencia_alertas"
+      ]
+    },
+    "clientes": {
+      "nome": "02 - Clientes e Relacionamento",
+      "tabelas": [
+        "clientes",
+        "cliente_interacoes",
+        "cliente_interesses"
+      ]
+    },
+    "acessos": {
+      "nome": "03 - Usuários e Acessos",
+      "tabelas": [
+        "profiles",
+        "user_roles"
+      ]
+    },
+    "parametros": {
+      "nome": "04 - Parâmetros e Logística",
+      "tabelas": [
+        "unidades_operacionais",
+        "config_alcadas",
+        "config_sla",
+        "config_logistica",
+        "capitais",
+        "distancias_override",
+        "tipos_equipamento_embarcado"
+      ]
+    },
+    "historico": {
+      "nome": "05 - Histórico e Evidências",
+      "tabelas": [
+        "historico_auditoria",
+        "venda_eventos",
+        "notificacoes",
+        "anexos"
+      ]
+    }
+  }
+}

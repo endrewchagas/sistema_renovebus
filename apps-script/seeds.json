@@ -1,0 +1,257 @@
+{
+  "config_alcadas": [
+    {
+      "nivel": "COMERCIAL",
+      "desconto_maximo_percentual": 5
+    },
+    {
+      "nivel": "GERENTE_COMERCIAL",
+      "desconto_maximo_percentual": 12
+    },
+    {
+      "nivel": "DIRETORIA",
+      "desconto_maximo_percentual": 100
+    }
+  ],
+  "config_sla": [
+    {
+      "tipo_chamado": "ENTREGA_POSVENDA",
+      "prazo_horas": 720
+    },
+    {
+      "tipo_chamado": "CONTRATO",
+      "prazo_horas": 72
+    },
+    {
+      "tipo_chamado": "NOTA_FISCAL",
+      "prazo_horas": 24
+    },
+    {
+      "tipo_chamado": "ENTREGA",
+      "prazo_horas": 48
+    },
+    {
+      "tipo_chamado": "ORCAMENTO",
+      "prazo_horas": 48
+    },
+    {
+      "tipo_chamado": "DOCUMENTACAO",
+      "prazo_horas": 72
+    },
+    {
+      "tipo_chamado": "MULTAS_DEBITOS",
+      "prazo_horas": 72
+    },
+    {
+      "tipo_chamado": "FINANCEIRO",
+      "prazo_horas": 72
+    },
+    {
+      "tipo_chamado": "PREPARACAO",
+      "prazo_horas": 72
+    },
+    {
+      "tipo_chamado": "RETIRADA_EMBARCADOS",
+      "prazo_horas": 72
+    },
+    {
+      "tipo_chamado": "ORCAMENTO_REVISAO",
+      "prazo_horas": 48
+    }
+  ],
+  "capitais": [
+    {
+      "uf": "AC",
+      "cidade": "Rio Branco",
+      "latitude": -9.97499,
+      "longitude": -67.8243
+    },
+    {
+      "uf": "AL",
+      "cidade": "Maceió",
+      "latitude": -9.66599,
+      "longitude": -35.735
+    },
+    {
+      "uf": "AP",
+      "cidade": "Macapá",
+      "latitude": 0.03889,
+      "longitude": -51.0664
+    },
+    {
+      "uf": "AM",
+      "cidade": "Manaus",
+      "latitude": -3.11903,
+      "longitude": -60.0217
+    },
+    {
+      "uf": "BA",
+      "cidade": "Salvador",
+      "latitude": -12.9777,
+      "longitude": -38.5016
+    },
+    {
+      "uf": "CE",
+      "cidade": "Fortaleza",
+      "latitude": -3.71722,
+      "longitude": -38.5433
+    },
+    {
+      "uf": "DF",
+      "cidade": "Brasília",
+      "latitude": -15.7939,
+      "longitude": -47.8828
+    },
+    {
+      "uf": "ES",
+      "cidade": "Vitória",
+      "latitude": -20.3155,
+      "longitude": -40.3128
+    },
+    {
+      "uf": "GO",
+      "cidade": "Goiânia",
+      "latitude": -16.6869,
+      "longitude": -49.2648
+    },
+    {
+      "uf": "MA",
+      "cidade": "São Luís",
+      "latitude": -2.53874,
+      "longitude": -44.2825
+    },
+    {
+      "uf": "MT",
+      "cidade": "Cuiabá",
+      "latitude": -15.6014,
+      "longitude": -56.0979
+    },
+    {
+      "uf": "MS",
+      "cidade": "Campo Grande",
+      "latitude": -20.4697,
+      "longitude": -54.6201
+    },
+    {
+      "uf": "MG",
+      "cidade": "Belo Horizonte",
+      "latitude": -19.9167,
+      "longitude": -43.9345
+    },
+    {
+      "uf": "PA",
+      "cidade": "Belém",
+      "latitude": -1.45502,
+      "longitude": -48.5024
+    },
+    {
+      "uf": "PB",
+      "cidade": "João Pessoa",
+      "latitude": -7.11509,
+      "longitude": -34.8641
+    },
+    {
+      "uf": "PR",
+      "cidade": "Curitiba",
+      "latitude": -25.4284,
+      "longitude": -49.2733
+    },
+    {
+      "uf": "PE",
+      "cidade": "Recife",
+      "latitude": -8.04756,
+      "longitude": -34.877
+    },
+    {
+      "uf": "PI",
+      "cidade": "Teresina",
+      "latitude": -5.08921,
+      "longitude": -42.8016
+    },
+    {
+      "uf": "RJ",
+      "cidade": "Rio de Janeiro",
+      "latitude": -22.9068,
+      "longitude": -43.1729
+    },
+    {
+      "uf": "RN",
+      "cidade": "Natal",
+      "latitude": -5.79448,
+      "longitude": -35.211
+    },
+    {
+      "uf": "RS",
+      "cidade": "Porto Alegre",
+      "latitude": -30.0346,
+      "longitude": -51.2177
+    },
+    {
+      "uf": "RO",
+      "cidade": "Porto Velho",
+      "latitude": -8.76194,
+      "longitude": -63.9004
+    },
+    {
+      "uf": "RR",
+      "cidade": "Boa Vista",
+      "latitude": 2.81972,
+      "longitude": -60.6733
+    },
+    {
+      "uf": "SC",
+      "cidade": "Florianópolis",
+      "latitude": -27.5954,
+      "longitude": -48.548
+    },
+    {
+      "uf": "SP",
+      "cidade": "São Paulo",
+      "latitude": -23.5505,
+      "longitude": -46.6333
+    },
+    {
+      "uf": "SE",
+      "cidade": "Aracaju",
+      "latitude": -10.9472,
+      "longitude": -37.0731
+    },
+    {
+      "uf": "TO",
+      "cidade": "Palmas",
+      "latitude": -10.1849,
+      "longitude": -48.3336
+    }
+  ],
+  "config_logistica": [
+    {
+      "id": true
+    }
+  ],
+  "tipos_equipamento_embarcado": [
+    {
+      "nome": "Rastreamento e telemetria",
+      "ordem": 1
+    },
+    {
+      "nome": "Câmera de monitoramento",
+      "ordem": 2
+    },
+    {
+      "nome": "Roteador de conectividade",
+      "ordem": 3
+    },
+    {
+      "nome": "Validador de passagem",
+      "ordem": 4
+    },
+    {
+      "nome": "Painel de itinerário",
+      "ordem": 5
+    },
+    {
+      "nome": "Outro equipamento embarcado",
+      "ordem": 6
+    }
+  ]
+}

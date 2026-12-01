@@ -1,0 +1,1 @@
+GRANT SELECT (id, nome, nome_completo) ON TABLE public.profiles TO authenticated;

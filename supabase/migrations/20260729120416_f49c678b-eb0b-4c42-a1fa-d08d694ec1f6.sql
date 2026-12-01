@@ -1,0 +1,1 @@
+REVOKE ALL ON FUNCTION public.tg_cliente_etapa_historico() FROM PUBLIC, anon, authenticated;

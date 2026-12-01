@@ -1,0 +1,1 @@
+REVOKE TRUNCATE, REFERENCES, TRIGGER ON public.veiculos FROM authenticated;

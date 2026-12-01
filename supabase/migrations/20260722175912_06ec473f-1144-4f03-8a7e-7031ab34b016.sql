@@ -1,0 +1,2 @@
+ALTER TABLE public.laudo_custos ADD COLUMN IF NOT EXISTS foto_id uuid REFERENCES public.laudo_fotos(id) ON DELETE CASCADE;
+CREATE INDEX IF NOT EXISTS laudo_custos_foto_id_idx ON public.laudo_custos(foto_id);

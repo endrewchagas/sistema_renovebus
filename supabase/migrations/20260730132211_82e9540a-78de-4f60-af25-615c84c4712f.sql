@@ -1,0 +1,1 @@
+REVOKE EXECUTE ON FUNCTION public.tg_veiculo_entregue_posvenda() FROM PUBLIC, anon, authenticated;

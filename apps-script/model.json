@@ -1,0 +1,3814 @@
+{
+  "anexos": {
+    "id": {
+      "type": "uuid",
+      "text": true,
+      "default": "gen_random_uuid()",
+      "required": true,
+      "pk": true
+    },
+    "entidade_tipo": {
+      "type": "text",
+      "text": true,
+      "required": true,
+      "pk": false
+    },
+    "entidade_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": false
+    },
+    "arquivo_url": {
+      "type": "text",
+      "text": true,
+      "required": true,
+      "pk": false
+    },
+    "tipo": {
+      "type": "public.anexo_tipo",
+      "text": true,
+      "required": true,
+      "pk": false,
+      "enum": [
+        "FOTO",
+        "DOCUMENTO",
+        "COMPROVANTE"
+      ]
+    },
+    "legenda": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "data_captura": {
+      "type": "timestamptz",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "enviado_por": {
+      "type": "uuid",
+      "text": true,
+      "required": false,
+      "pk": false,
+      "ref": [
+        "profiles",
+        "id"
+      ]
+    },
+    "criado_em": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    },
+    "nome_arquivo": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "tamanho_bytes": {
+      "type": "bigint",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "origem": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "bucket": {
+      "type": "text",
+      "text": true,
+      "default": "'laudo-fotos'",
+      "required": true,
+      "pk": false
+    }
+  },
+  "aprovacoes": {
+    "id": {
+      "type": "uuid",
+      "text": true,
+      "default": "gen_random_uuid()",
+      "required": true,
+      "pk": true
+    },
+    "oportunidade_id": {
+      "type": "uuid",
+      "text": true,
+      "required": false,
+      "pk": false,
+      "ref": [
+        "oportunidades",
+        "id"
+      ]
+    },
+    "nivel": {
+      "type": "public.aprovacao_nivel",
+      "text": true,
+      "required": true,
+      "pk": false,
+      "enum": [
+        "GERENTE",
+        "DIRETORIA"
+      ]
+    },
+    "aprovador_id": {
+      "type": "uuid",
+      "text": true,
+      "required": false,
+      "pk": false,
+      "ref": [
+        "profiles",
+        "id"
+      ]
+    },
+    "decisao": {
+      "type": "public.aprovacao_decisao",
+      "text": true,
+      "default": "'PENDENTE'",
+      "required": true,
+      "pk": false,
+      "enum": [
+        "PENDENTE",
+        "APROVADO",
+        "REPROVADO"
+      ]
+    },
+    "justificativa": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "solicitado_em": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    },
+    "decidido_em": {
+      "type": "timestamptz",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "veiculo_id": {
+      "type": "uuid",
+      "text": true,
+      "required": false,
+      "pk": false,
+      "ref": [
+        "veiculos",
+        "id"
+      ]
+    },
+    "solicitante_id": {
+      "type": "uuid",
+      "text": true,
+      "required": false,
+      "pk": false,
+      "ref": [
+        "profiles",
+        "id"
+      ]
+    },
+    "cliente_nome": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "preco_ata": {
+      "type": "numeric",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "custo_preparacao": {
+      "type": "numeric",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "preco_sugerido": {
+      "type": "numeric",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "valor_proposto": {
+      "type": "numeric",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "desconto_percentual": {
+      "type": "numeric",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "margem_valor": {
+      "type": "numeric",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "margem_percentual": {
+      "type": "numeric",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "comentario_decisao": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "orcamento_id": {
+      "type": "uuid",
+      "text": true,
+      "required": false,
+      "pk": false,
+      "ref": [
+        "orcamentos",
+        "id"
+      ]
+    },
+    "invalidada_em": {
+      "type": "timestamptz",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "invalidada_motivo": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    }
+  },
+  "capitais": {
+    "uf": {
+      "type": "text",
+      "text": true,
+      "required": true,
+      "pk": true
+    },
+    "cidade": {
+      "type": "text",
+      "text": true,
+      "required": true,
+      "pk": false
+    },
+    "latitude": {
+      "type": "numeric",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "longitude": {
+      "type": "numeric",
+      "text": false,
+      "required": false,
+      "pk": false
+    }
+  },
+  "chamado_contrato_info": {
+    "chamado_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": true,
+      "ref": [
+        "chamados",
+        "id"
+      ]
+    },
+    "oportunidade_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": false,
+      "ref": [
+        "oportunidades",
+        "id"
+      ]
+    },
+    "quantidade_veiculos": {
+      "type": "int",
+      "text": false,
+      "default": "1",
+      "required": true,
+      "pk": false
+    },
+    "valor_total": {
+      "type": "numeric",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "forma_pagamento": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "prazo_entrega": {
+      "type": "date",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "foro": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "minuta_url": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "contrato_assinado_url": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "enviado_assinatura_em": {
+      "type": "date",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "assinatura_vendedora_em": {
+      "type": "date",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "assinatura_compradora_em": {
+      "type": "date",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "observacoes": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "updated_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    }
+  },
+  "chamado_embarcados_info": {
+    "chamado_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": true,
+      "ref": [
+        "chamados",
+        "id"
+      ]
+    },
+    "data_retirada": {
+      "type": "date",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "responsavel_tecnico_id": {
+      "type": "uuid",
+      "text": true,
+      "required": false,
+      "pk": false,
+      "ref": [
+        "profiles",
+        "id"
+      ]
+    },
+    "sem_equipamento_embarcado": {
+      "type": "boolean",
+      "text": false,
+      "default": "FALSE",
+      "required": true,
+      "pk": false
+    },
+    "justificativa_sem_equipamento": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "criado_em": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    },
+    "atualizado_em": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    }
+  },
+  "chamado_entrega_info": {
+    "chamado_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": true,
+      "ref": [
+        "chamados",
+        "id"
+      ]
+    },
+    "veiculo_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": false,
+      "ref": [
+        "veiculos",
+        "id"
+      ]
+    },
+    "data_entrega": {
+      "type": "date",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "hora_entrega": {
+      "type": "time",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "km_entrega": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "recebedor_nome": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "recebedor_cpf": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "aceite_comprador": {
+      "type": "boolean",
+      "text": false,
+      "default": "FALSE",
+      "required": true,
+      "pk": false
+    },
+    "aceite_em": {
+      "type": "timestamptz",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "assinatura_url": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "termo_entrega_url": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "observacoes": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "updated_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    }
+  },
+  "chamado_multas_info": {
+    "chamado_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": true,
+      "ref": [
+        "chamados",
+        "id"
+      ]
+    },
+    "bloqueio_impeditivo": {
+      "type": "boolean",
+      "text": false,
+      "default": "FALSE",
+      "required": true,
+      "pk": false
+    },
+    "bloqueio_descricao": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "observacoes": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "updated_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    }
+  },
+  "chamado_nf_info": {
+    "chamado_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": true,
+      "ref": [
+        "chamados",
+        "id"
+      ]
+    },
+    "veiculo_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": false,
+      "ref": [
+        "veiculos",
+        "id"
+      ]
+    },
+    "data_entrega_agendada": {
+      "type": "date",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "hora_entrega_agendada": {
+      "type": "time",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "local_entrega": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "recebedor_nome": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "recebedor_cpf": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "confirmacao_cliente": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "numero_nf": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "serie_nf": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "data_emissao_nf": {
+      "type": "date",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "valor_nf": {
+      "type": "numeric",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "arquivo_nf_url": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "updated_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    }
+  },
+  "chamado_preparacao_info": {
+    "chamado_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": true,
+      "ref": [
+        "chamados",
+        "id"
+      ]
+    },
+    "data_inicio": {
+      "type": "date",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "data_prevista_entrega": {
+      "type": "date",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "data_conclusao_real": {
+      "type": "date",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "oficina": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "observacoes": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "updated_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    }
+  },
+  "chamado_transferencia_info": {
+    "chamado_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": true,
+      "ref": [
+        "chamados",
+        "id"
+      ]
+    },
+    "veiculo_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": false,
+      "ref": [
+        "veiculos",
+        "id"
+      ]
+    },
+    "oportunidade_id": {
+      "type": "uuid",
+      "text": true,
+      "required": false,
+      "pk": false,
+      "ref": [
+        "oportunidades",
+        "id"
+      ]
+    },
+    "data_entrega": {
+      "type": "date",
+      "text": true,
+      "required": true,
+      "pk": false
+    },
+    "prazo_limite": {
+      "type": "date",
+      "text": true,
+      "required": true,
+      "pk": false
+    },
+    "situacao": {
+      "type": "text",
+      "text": true,
+      "default": "'EM_ACOMPANHAMENTO'",
+      "required": true,
+      "pk": false
+    },
+    "data_transferencia": {
+      "type": "date",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "evidencia_url": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "responsavel_transferencia": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "observacoes": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "nps_enviado_em": {
+      "type": "date",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "nps_nota": {
+      "type": "int",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "nps_comentario": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "updated_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    }
+  },
+  "chamados": {
+    "id": {
+      "type": "uuid",
+      "text": true,
+      "default": "gen_random_uuid()",
+      "required": true,
+      "pk": true
+    },
+    "codigo": {
+      "type": "text",
+      "text": true,
+      "default": "public.proximo_codigo('CH')",
+      "required": true,
+      "pk": false
+    },
+    "veiculo_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": false,
+      "ref": [
+        "veiculos",
+        "id"
+      ]
+    },
+    "oportunidade_id": {
+      "type": "uuid",
+      "text": true,
+      "required": false,
+      "pk": false,
+      "ref": [
+        "oportunidades",
+        "id"
+      ]
+    },
+    "tipo": {
+      "type": "public.chamado_tipo",
+      "text": true,
+      "required": true,
+      "pk": false,
+      "enum": [
+        "ORCAMENTO",
+        "PREPARACAO",
+        "DOCUMENTACAO",
+        "MULTAS_DEBITOS",
+        "FINANCEIRO",
+        "CONTRATO",
+        "NOTA_FISCAL",
+        "ENTREGA",
+        "ENTREGA_POSVENDA",
+        "RETIRADA_EMBARCADOS",
+        "ORCAMENTO_REVISAO"
+      ]
+    },
+    "solicitante_id": {
+      "type": "uuid",
+      "text": true,
+      "required": false,
+      "pk": false,
+      "ref": [
+        "profiles",
+        "id"
+      ]
+    },
+    "responsavel_id": {
+      "type": "uuid",
+      "text": true,
+      "required": false,
+      "pk": false,
+      "ref": [
+        "profiles",
+        "id"
+      ]
+    },
+    "status": {
+      "type": "public.chamado_status",
+      "text": true,
+      "default": "'ABERTO'",
+      "required": true,
+      "pk": false,
+      "enum": [
+        "ABERTO",
+        "EM_ANDAMENTO",
+        "PENDENTE_TERCEIRO",
+        "CONCLUIDO",
+        "CANCELADO"
+      ]
+    },
+    "aberto_em": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    },
+    "prazo_sla": {
+      "type": "timestamptz",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "concluido_em": {
+      "type": "timestamptz",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "observacoes": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "escopo": {
+      "type": "public.chamado_escopo",
+      "text": true,
+      "default": "'VEICULO'",
+      "required": true,
+      "pk": false,
+      "enum": [
+        "VEICULO",
+        "OPORTUNIDADE"
+      ]
+    }
+  },
+  "cliente_interacoes": {
+    "id": {
+      "type": "uuid",
+      "text": true,
+      "default": "gen_random_uuid()",
+      "required": true,
+      "pk": true
+    },
+    "cliente_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": false,
+      "ref": [
+        "clientes",
+        "id"
+      ]
+    },
+    "autor_id": {
+      "type": "uuid",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "tipo": {
+      "type": "public.cliente_interacao_tipo",
+      "text": true,
+      "default": "'NOTA'",
+      "required": true,
+      "pk": false,
+      "enum": [
+        "NOTA",
+        "CONTATO",
+        "MUDANCA_ETAPA"
+      ]
+    },
+    "texto": {
+      "type": "text",
+      "text": true,
+      "required": true,
+      "pk": false
+    },
+    "created_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    }
+  },
+  "cliente_interesses": {
+    "id": {
+      "type": "uuid",
+      "text": true,
+      "default": "gen_random_uuid()",
+      "required": true,
+      "pk": true
+    },
+    "cliente_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": false,
+      "ref": [
+        "clientes",
+        "id"
+      ]
+    },
+    "veiculo_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": false,
+      "ref": [
+        "veiculos",
+        "id"
+      ]
+    },
+    "custo": {
+      "type": "numeric",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "situacao": {
+      "type": "public.cliente_interesse_situacao",
+      "text": true,
+      "default": "'INTERESSE'",
+      "required": true,
+      "pk": false,
+      "enum": [
+        "INTERESSE",
+        "PROPOSTA",
+        "FECHADO",
+        "DESCARTADO"
+      ]
+    },
+    "observacao": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "created_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    },
+    "updated_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    }
+  },
+  "clientes": {
+    "id": {
+      "type": "uuid",
+      "text": true,
+      "default": "gen_random_uuid()",
+      "required": true,
+      "pk": true
+    },
+    "nome": {
+      "type": "text",
+      "text": true,
+      "required": true,
+      "pk": false
+    },
+    "tipo_cliente": {
+      "type": "public.tipo_cliente",
+      "text": true,
+      "default": "'PF'",
+      "required": true,
+      "pk": false,
+      "enum": [
+        "PF",
+        "PJ"
+      ]
+    },
+    "documento": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "telefone": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "email": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "uf": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "vendedor_id": {
+      "type": "uuid",
+      "text": true,
+      "required": false,
+      "pk": false,
+      "ref": [
+        "profiles",
+        "id"
+      ]
+    },
+    "etapa": {
+      "type": "public.cliente_etapa",
+      "text": true,
+      "default": "'NOVO'",
+      "required": true,
+      "pk": false,
+      "enum": [
+        "NOVO",
+        "EM_CONTATO",
+        "PROPOSTA_ENVIADA",
+        "NEGOCIACAO",
+        "GANHO",
+        "PERDIDO"
+      ]
+    },
+    "origem": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "motivo_perda": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "observacoes": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "criado_por": {
+      "type": "uuid",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "created_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    },
+    "updated_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    }
+  },
+  "codigo_sequencia": {
+    "prefixo": {
+      "type": "text",
+      "text": true,
+      "required": true,
+      "pk": true
+    },
+    "ano": {
+      "type": "int",
+      "text": false,
+      "required": true,
+      "pk": true
+    },
+    "ultimo": {
+      "type": "int",
+      "text": false,
+      "default": "0",
+      "required": true,
+      "pk": false
+    }
+  },
+  "comentarios": {
+    "id": {
+      "type": "uuid",
+      "text": true,
+      "default": "gen_random_uuid()",
+      "required": true,
+      "pk": true
+    },
+    "chamado_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": false,
+      "ref": [
+        "chamados",
+        "id"
+      ]
+    },
+    "autor_id": {
+      "type": "uuid",
+      "text": true,
+      "required": false,
+      "pk": false,
+      "ref": [
+        "profiles",
+        "id"
+      ]
+    },
+    "texto": {
+      "type": "text",
+      "text": true,
+      "required": true,
+      "pk": false
+    },
+    "criado_em": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    }
+  },
+  "config_alcadas": {
+    "id": {
+      "type": "uuid",
+      "text": true,
+      "default": "gen_random_uuid()",
+      "required": true,
+      "pk": true
+    },
+    "nivel": {
+      "type": "text",
+      "text": true,
+      "required": true,
+      "pk": false
+    },
+    "desconto_maximo_percentual": {
+      "type": "numeric",
+      "text": false,
+      "default": "0",
+      "required": true,
+      "pk": false
+    },
+    "created_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    },
+    "updated_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    }
+  },
+  "config_logistica": {
+    "id": {
+      "type": "boolean",
+      "text": false,
+      "default": "TRUE",
+      "required": true,
+      "pk": true
+    },
+    "preco_diesel_litro": {
+      "type": "numeric",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "consumo_km_litro": {
+      "type": "numeric",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "fator_rodoviario": {
+      "type": "numeric",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "created_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    },
+    "updated_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    }
+  },
+  "config_sla": {
+    "id": {
+      "type": "uuid",
+      "text": true,
+      "default": "gen_random_uuid()",
+      "required": true,
+      "pk": true
+    },
+    "tipo_chamado": {
+      "type": "public.chamado_tipo",
+      "text": true,
+      "required": true,
+      "pk": false,
+      "enum": [
+        "ORCAMENTO",
+        "PREPARACAO",
+        "DOCUMENTACAO",
+        "MULTAS_DEBITOS",
+        "FINANCEIRO",
+        "CONTRATO",
+        "NOTA_FISCAL",
+        "ENTREGA",
+        "ENTREGA_POSVENDA",
+        "RETIRADA_EMBARCADOS",
+        "ORCAMENTO_REVISAO"
+      ]
+    },
+    "prazo_horas": {
+      "type": "int",
+      "text": false,
+      "required": true,
+      "pk": false
+    },
+    "created_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    },
+    "updated_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    }
+  },
+  "contrato_docs_itens": {
+    "id": {
+      "type": "uuid",
+      "text": true,
+      "default": "gen_random_uuid()",
+      "required": true,
+      "pk": true
+    },
+    "chamado_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": false,
+      "ref": [
+        "chamados",
+        "id"
+      ]
+    },
+    "documento": {
+      "type": "text",
+      "text": true,
+      "required": true,
+      "pk": false
+    },
+    "aplicavel_a": {
+      "type": "text",
+      "text": true,
+      "default": "'AMBOS'",
+      "required": true,
+      "pk": false
+    },
+    "status": {
+      "type": "public.doc_item_status",
+      "text": true,
+      "default": "'PENDENTE'",
+      "required": true,
+      "pk": false,
+      "enum": [
+        "PENDENTE",
+        "EM_ANDAMENTO",
+        "CONCLUIDO"
+      ]
+    },
+    "arquivo_url": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "observacao": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "ordem": {
+      "type": "int",
+      "text": false,
+      "default": "0",
+      "required": true,
+      "pk": false
+    },
+    "updated_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    }
+  },
+  "debitos_itens": {
+    "id": {
+      "type": "uuid",
+      "text": true,
+      "default": "gen_random_uuid()",
+      "required": true,
+      "pk": true
+    },
+    "chamado_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": false,
+      "ref": [
+        "chamados",
+        "id"
+      ]
+    },
+    "tipo": {
+      "type": "public.debito_tipo",
+      "text": true,
+      "required": true,
+      "pk": false,
+      "enum": [
+        "MULTA",
+        "IPVA",
+        "LICENCIAMENTO",
+        "SEGURO",
+        "BLOQUEIO"
+      ]
+    },
+    "orgao": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "uf": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "valor": {
+      "type": "numeric",
+      "text": false,
+      "default": "0",
+      "required": true,
+      "pk": false
+    },
+    "forma_pagamento": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "status": {
+      "type": "public.doc_item_status",
+      "text": true,
+      "default": "'PENDENTE'",
+      "required": true,
+      "pk": false,
+      "enum": [
+        "PENDENTE",
+        "EM_ANDAMENTO",
+        "CONCLUIDO"
+      ]
+    },
+    "comprovante_url": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "observacao": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "ordem": {
+      "type": "int",
+      "text": false,
+      "default": "0",
+      "required": true,
+      "pk": false
+    },
+    "created_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    },
+    "updated_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    }
+  },
+  "distancias_override": {
+    "uf_origem": {
+      "type": "text",
+      "text": true,
+      "required": true,
+      "pk": true
+    },
+    "uf_destino": {
+      "type": "text",
+      "text": true,
+      "required": true,
+      "pk": true
+    },
+    "km_rodoviario": {
+      "type": "numeric",
+      "text": false,
+      "required": true,
+      "pk": false
+    },
+    "observacao": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "atualizado_por": {
+      "type": "uuid",
+      "text": true,
+      "required": false,
+      "pk": false,
+      "ref": [
+        "profiles",
+        "id"
+      ]
+    },
+    "atualizado_em": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    }
+  },
+  "documentacao_itens": {
+    "id": {
+      "type": "uuid",
+      "text": true,
+      "default": "gen_random_uuid()",
+      "required": true,
+      "pk": true
+    },
+    "chamado_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": false,
+      "ref": [
+        "chamados",
+        "id"
+      ]
+    },
+    "orgao": {
+      "type": "text",
+      "text": true,
+      "required": true,
+      "pk": false
+    },
+    "uf": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "status": {
+      "type": "public.doc_item_status",
+      "text": true,
+      "default": "'PENDENTE'",
+      "required": true,
+      "pk": false,
+      "enum": [
+        "PENDENTE",
+        "EM_ANDAMENTO",
+        "CONCLUIDO"
+      ]
+    },
+    "concluido_em": {
+      "type": "date",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "observacao": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "ordem": {
+      "type": "int",
+      "text": false,
+      "default": "0",
+      "required": true,
+      "pk": false
+    },
+    "created_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    },
+    "updated_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    }
+  },
+  "embarcado_item_anexos": {
+    "id": {
+      "type": "uuid",
+      "text": true,
+      "default": "gen_random_uuid()",
+      "required": true,
+      "pk": true
+    },
+    "embarcado_item_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": false,
+      "ref": [
+        "embarcado_itens",
+        "id"
+      ]
+    },
+    "anexo_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": false,
+      "ref": [
+        "anexos",
+        "id"
+      ]
+    },
+    "created_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    }
+  },
+  "embarcado_itens": {
+    "id": {
+      "type": "uuid",
+      "text": true,
+      "default": "gen_random_uuid()",
+      "required": true,
+      "pk": true
+    },
+    "chamado_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": false,
+      "ref": [
+        "chamado_embarcados_info",
+        "chamado_id"
+      ]
+    },
+    "tipo_equipamento_id": {
+      "type": "uuid",
+      "text": true,
+      "required": false,
+      "pk": false,
+      "ref": [
+        "tipos_equipamento_embarcado",
+        "id"
+      ]
+    },
+    "retirado": {
+      "type": "boolean",
+      "text": false,
+      "default": "FALSE",
+      "required": true,
+      "pk": false
+    },
+    "identificacao": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "destino": {
+      "type": "destino_embarcado",
+      "text": true,
+      "required": false,
+      "pk": false,
+      "enum": [
+        "DEVOLVIDO_ESTOQUE",
+        "REINSTALADO_OUTRO_VEICULO",
+        "DESCARTADO_POR_AVARIA"
+      ]
+    },
+    "justificativa_nao_retirado": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "observacao": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "criado_em": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    },
+    "atualizado_em": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    }
+  },
+  "entrega_checklist_itens": {
+    "id": {
+      "type": "uuid",
+      "text": true,
+      "default": "gen_random_uuid()",
+      "required": true,
+      "pk": true
+    },
+    "chamado_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": false,
+      "ref": [
+        "chamados",
+        "id"
+      ]
+    },
+    "origem": {
+      "type": "text",
+      "text": true,
+      "required": true,
+      "pk": false
+    },
+    "descricao": {
+      "type": "text",
+      "text": true,
+      "required": true,
+      "pk": false
+    },
+    "conferido": {
+      "type": "boolean",
+      "text": false,
+      "default": "FALSE",
+      "required": true,
+      "pk": false
+    },
+    "divergencia": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "foto_url": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "ordem": {
+      "type": "int",
+      "text": false,
+      "default": "0",
+      "required": true,
+      "pk": false
+    },
+    "updated_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    }
+  },
+  "historico_auditoria": {
+    "id": {
+      "type": "uuid",
+      "text": true,
+      "default": "gen_random_uuid()",
+      "required": true,
+      "pk": true
+    },
+    "entidade_tipo": {
+      "type": "text",
+      "text": true,
+      "required": true,
+      "pk": false
+    },
+    "entidade_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": false
+    },
+    "usuario_id": {
+      "type": "uuid",
+      "text": true,
+      "required": false,
+      "pk": false,
+      "ref": [
+        "profiles",
+        "id"
+      ]
+    },
+    "acao": {
+      "type": "text",
+      "text": true,
+      "required": true,
+      "pk": false
+    },
+    "campo_alterado": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "valor_anterior": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "valor_novo": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "criado_em": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    }
+  },
+  "notificacoes": {
+    "id": {
+      "type": "uuid",
+      "text": true,
+      "default": "gen_random_uuid()",
+      "required": true,
+      "pk": true
+    },
+    "destinatario_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": false
+    },
+    "tipo": {
+      "type": "text",
+      "text": true,
+      "required": true,
+      "pk": false
+    },
+    "titulo": {
+      "type": "text",
+      "text": true,
+      "required": true,
+      "pk": false
+    },
+    "mensagem": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "entidade_tipo": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "entidade_id": {
+      "type": "uuid",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "link": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "lida": {
+      "type": "boolean",
+      "text": false,
+      "default": "FALSE",
+      "required": true,
+      "pk": false
+    },
+    "lida_em": {
+      "type": "timestamptz",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "criado_em": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    }
+  },
+  "oportunidade_veiculos": {
+    "id": {
+      "type": "uuid",
+      "text": true,
+      "default": "gen_random_uuid()",
+      "required": true,
+      "pk": true
+    },
+    "oportunidade_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": false,
+      "ref": [
+        "oportunidades",
+        "id"
+      ]
+    },
+    "veiculo_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": false,
+      "ref": [
+        "veiculos",
+        "id"
+      ]
+    },
+    "valor_individual": {
+      "type": "numeric",
+      "text": false,
+      "required": false,
+      "pk": false
+    }
+  },
+  "oportunidades": {
+    "id": {
+      "type": "uuid",
+      "text": true,
+      "default": "gen_random_uuid()",
+      "required": true,
+      "pk": true
+    },
+    "codigo": {
+      "type": "text",
+      "text": true,
+      "default": "public.proximo_codigo('OP')",
+      "required": true,
+      "pk": false
+    },
+    "cliente_nome": {
+      "type": "text",
+      "text": true,
+      "required": true,
+      "pk": false
+    },
+    "cliente_documento": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "tipo_cliente": {
+      "type": "public.tipo_cliente",
+      "text": true,
+      "default": "'PJ'",
+      "required": true,
+      "pk": false,
+      "enum": [
+        "PF",
+        "PJ"
+      ]
+    },
+    "responsavel_comercial_id": {
+      "type": "uuid",
+      "text": true,
+      "required": false,
+      "pk": false,
+      "ref": [
+        "profiles",
+        "id"
+      ]
+    },
+    "status_oportunidade": {
+      "type": "public.oportunidade_status",
+      "text": true,
+      "default": "'ABERTA'",
+      "required": true,
+      "pk": false,
+      "enum": [
+        "ABERTA",
+        "EM_APROVACAO",
+        "GANHA",
+        "PERDIDA",
+        "CANCELADA",
+        "VENDA_CONFIRMADA",
+        "EM_EXECUCAO",
+        "ENTREGA_PARCIAL",
+        "CONCLUIDA"
+      ]
+    },
+    "valor_proposto": {
+      "type": "numeric",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "desconto_percentual": {
+      "type": "numeric",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "prazo_entrega_prometido": {
+      "type": "date",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "criado_em": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    },
+    "criado_por": {
+      "type": "uuid",
+      "text": true,
+      "required": false,
+      "pk": false,
+      "ref": [
+        "profiles",
+        "id"
+      ]
+    },
+    "valor_total_proposto": {
+      "type": "numeric",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "cliente_id": {
+      "type": "uuid",
+      "text": true,
+      "required": false,
+      "pk": false,
+      "ref": [
+        "clientes",
+        "id"
+      ]
+    }
+  },
+  "orcamento_item_anexos": {
+    "id": {
+      "type": "uuid",
+      "text": true,
+      "default": "gen_random_uuid()",
+      "required": true,
+      "pk": true
+    },
+    "orcamento_item_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": false,
+      "ref": [
+        "orcamento_itens",
+        "id"
+      ]
+    },
+    "anexo_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": false,
+      "ref": [
+        "anexos",
+        "id"
+      ]
+    },
+    "created_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    }
+  },
+  "orcamento_itens": {
+    "id": {
+      "type": "uuid",
+      "text": true,
+      "default": "gen_random_uuid()",
+      "required": true,
+      "pk": true
+    },
+    "orcamento_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": false,
+      "ref": [
+        "orcamentos",
+        "id"
+      ]
+    },
+    "observacao": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "created_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    },
+    "tipo_servico": {
+      "type": "text",
+      "text": true,
+      "required": true,
+      "pk": false
+    },
+    "classificacao_custo": {
+      "type": "public.classificacao_custo",
+      "text": true,
+      "default": "'CUSTO_MANUTENCAO'",
+      "required": true,
+      "pk": false,
+      "enum": [
+        "CUSTO_COMERCIAL",
+        "CUSTO_MANUTENCAO"
+      ]
+    },
+    "valor": {
+      "type": "numeric",
+      "text": false,
+      "default": "0",
+      "required": true,
+      "pk": false
+    }
+  },
+  "orcamentos": {
+    "id": {
+      "type": "uuid",
+      "text": true,
+      "default": "gen_random_uuid()",
+      "required": true,
+      "pk": true
+    },
+    "data_orcamento": {
+      "type": "date",
+      "text": true,
+      "default": "CURRENT_DATE",
+      "required": false,
+      "pk": false
+    },
+    "status": {
+      "type": "text",
+      "text": true,
+      "default": "'RASCUNHO'",
+      "required": true,
+      "pk": false
+    },
+    "created_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    },
+    "updated_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    },
+    "chamado_id": {
+      "type": "uuid",
+      "text": true,
+      "required": false,
+      "pk": false,
+      "ref": [
+        "chamados",
+        "id"
+      ]
+    },
+    "veiculo_id": {
+      "type": "uuid",
+      "text": true,
+      "required": false,
+      "pk": false,
+      "ref": [
+        "veiculos",
+        "id"
+      ]
+    },
+    "responsavel_id": {
+      "type": "uuid",
+      "text": true,
+      "required": false,
+      "pk": false,
+      "ref": [
+        "profiles",
+        "id"
+      ]
+    },
+    "parecer_tecnico": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "valor_total": {
+      "type": "numeric",
+      "text": false,
+      "default": "0",
+      "required": true,
+      "pk": false
+    },
+    "subtotal_custo_comercial": {
+      "type": "numeric",
+      "text": false,
+      "default": "0",
+      "required": true,
+      "pk": false
+    },
+    "subtotal_custo_manutencao": {
+      "type": "numeric",
+      "text": false,
+      "default": "0",
+      "required": true,
+      "pk": false
+    },
+    "concluido_por": {
+      "type": "uuid",
+      "text": true,
+      "required": false,
+      "pk": false,
+      "ref": [
+        "profiles",
+        "id"
+      ]
+    },
+    "concluido_em": {
+      "type": "timestamptz",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "versao": {
+      "type": "integer",
+      "text": false,
+      "default": "1",
+      "required": true,
+      "pk": false
+    },
+    "situacao_versao": {
+      "type": "text",
+      "text": true,
+      "default": "'VIGENTE'",
+      "required": true,
+      "pk": false
+    },
+    "orcamento_anterior_id": {
+      "type": "uuid",
+      "text": true,
+      "required": false,
+      "pk": false,
+      "ref": [
+        "orcamentos",
+        "id"
+      ]
+    },
+    "motivo_revisao": {
+      "type": "motivo_revisao_orcamento",
+      "text": true,
+      "required": false,
+      "pk": false,
+      "enum": [
+        "MUDANCA_ESCOPO",
+        "AVARIA_POSTERIOR",
+        "RENEGOCIACAO",
+        "DIVERGENCIA",
+        "OUTRO"
+      ]
+    },
+    "descricao_motivo": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "solicitado_por_id": {
+      "type": "uuid",
+      "text": true,
+      "required": false,
+      "pk": false,
+      "ref": [
+        "profiles",
+        "id"
+      ]
+    },
+    "solicitado_em": {
+      "type": "timestamptz",
+      "text": true,
+      "required": false,
+      "pk": false
+    }
+  },
+  "pedido_eventos": {
+    "id": {
+      "type": "uuid",
+      "text": true,
+      "default": "gen_random_uuid()",
+      "required": true,
+      "pk": true
+    },
+    "pedido_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": false,
+      "ref": [
+        "pedidos",
+        "id"
+      ]
+    },
+    "de_status": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "para_status": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "autor_id": {
+      "type": "uuid",
+      "text": true,
+      "required": false,
+      "pk": false,
+      "ref": [
+        "profiles",
+        "id"
+      ]
+    },
+    "comentario": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "created_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    }
+  },
+  "pedidos": {
+    "id": {
+      "type": "uuid",
+      "text": true,
+      "default": "gen_random_uuid()",
+      "required": true,
+      "pk": true
+    },
+    "numero": {
+      "type": "serial",
+      "text": false,
+      "required": true,
+      "pk": false
+    },
+    "prefixo": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "placa": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "modelo_chassi": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "quilometragem": {
+      "type": "integer",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "motivo": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "prazo_desejado": {
+      "type": "date",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "prioridade": {
+      "type": "text",
+      "text": true,
+      "default": "'normal'",
+      "required": false,
+      "pk": false
+    },
+    "solicitante_id": {
+      "type": "uuid",
+      "text": true,
+      "required": false,
+      "pk": false,
+      "ref": [
+        "profiles",
+        "id"
+      ]
+    },
+    "responsavel_id": {
+      "type": "uuid",
+      "text": true,
+      "required": false,
+      "pk": false,
+      "ref": [
+        "profiles",
+        "id"
+      ]
+    },
+    "unidade": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "status": {
+      "type": "text",
+      "text": true,
+      "default": "'RASCUNHO'",
+      "required": true,
+      "pk": false
+    },
+    "created_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    },
+    "updated_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    }
+  },
+  "prep_data_prevista_historico": {
+    "id": {
+      "type": "uuid",
+      "text": true,
+      "default": "gen_random_uuid()",
+      "required": true,
+      "pk": true
+    },
+    "chamado_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": false,
+      "ref": [
+        "chamados",
+        "id"
+      ]
+    },
+    "data_anterior": {
+      "type": "date",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "data_nova": {
+      "type": "date",
+      "text": true,
+      "required": true,
+      "pk": false
+    },
+    "motivo": {
+      "type": "text",
+      "text": true,
+      "required": true,
+      "pk": false
+    },
+    "autor_id": {
+      "type": "uuid",
+      "text": true,
+      "required": false,
+      "pk": false,
+      "ref": [
+        "profiles",
+        "id"
+      ]
+    },
+    "created_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    }
+  },
+  "preparacao_itens": {
+    "id": {
+      "type": "uuid",
+      "text": true,
+      "default": "gen_random_uuid()",
+      "required": true,
+      "pk": true
+    },
+    "chamado_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": false,
+      "ref": [
+        "chamados",
+        "id"
+      ]
+    },
+    "laudo_item_id": {
+      "type": "uuid",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "codigo": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "titulo": {
+      "type": "text",
+      "text": true,
+      "required": true,
+      "pk": false
+    },
+    "severidade": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "servico": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "custo_estimado": {
+      "type": "numeric",
+      "text": false,
+      "default": "0",
+      "required": false,
+      "pk": false
+    },
+    "custo_realizado": {
+      "type": "numeric",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "executado": {
+      "type": "boolean",
+      "text": false,
+      "default": "FALSE",
+      "required": true,
+      "pk": false
+    },
+    "observacao": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "ordem": {
+      "type": "int",
+      "text": false,
+      "default": "0",
+      "required": true,
+      "pk": false
+    },
+    "created_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    },
+    "updated_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    }
+  },
+  "profiles": {
+    "id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": true,
+      "ref": [
+        "profiles",
+        "id"
+      ]
+    },
+    "nome": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "area": {
+      "type": "public.app_area",
+      "text": true,
+      "default": "'comercial'",
+      "required": true,
+      "pk": false,
+      "enum": [
+        "comercial",
+        "manutencao",
+        "admin",
+        "diretoria",
+        "documentacao",
+        "multas_debitos",
+        "financeiro",
+        "consulta"
+      ]
+    },
+    "unidade": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "ativo": {
+      "type": "boolean",
+      "text": false,
+      "default": "TRUE",
+      "required": true,
+      "pk": false
+    },
+    "created_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    },
+    "updated_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    },
+    "perfil": {
+      "type": "public.app_perfil",
+      "text": true,
+      "default": "'consulta'",
+      "required": true,
+      "pk": false,
+      "enum": [
+        "administrador",
+        "comercial",
+        "gerente_comercial",
+        "diretoria",
+        "manutencao",
+        "documentacao",
+        "multas_debitos",
+        "financeiro",
+        "consulta"
+      ]
+    },
+    "nome_completo": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "email": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "role": {
+      "type": "public.user_role",
+      "text": true,
+      "default": "'CONSULTA'",
+      "required": true,
+      "pk": false,
+      "enum": [
+        "ADMIN",
+        "COMERCIAL",
+        "GERENTE_COMERCIAL",
+        "DIRETORIA",
+        "MANUTENCAO",
+        "DOCUMENTACAO",
+        "MULTAS_DEBITOS",
+        "FINANCEIRO",
+        "CONSULTA"
+      ]
+    },
+    "telefone": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "avatar_url": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    }
+  },
+  "recebimentos": {
+    "id": {
+      "type": "uuid",
+      "text": true,
+      "default": "gen_random_uuid()",
+      "required": true,
+      "pk": true
+    },
+    "chamado_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": false,
+      "ref": [
+        "chamados",
+        "id"
+      ]
+    },
+    "veiculo_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": false,
+      "ref": [
+        "veiculos",
+        "id"
+      ]
+    },
+    "tipo": {
+      "type": "public.recebimento_tipo",
+      "text": true,
+      "required": true,
+      "pk": false,
+      "enum": [
+        "SINAL",
+        "QUITACAO"
+      ]
+    },
+    "valor": {
+      "type": "numeric",
+      "text": false,
+      "required": true,
+      "pk": false
+    },
+    "data_recebimento": {
+      "type": "date",
+      "text": true,
+      "default": "CURRENT_DATE",
+      "required": true,
+      "pk": false
+    },
+    "comprovante_url": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "observacao": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "registrado_por": {
+      "type": "uuid",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "created_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    },
+    "oportunidade_id": {
+      "type": "uuid",
+      "text": true,
+      "required": false,
+      "pk": false,
+      "ref": [
+        "oportunidades",
+        "id"
+      ]
+    },
+    "forma_recebimento": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    }
+  },
+  "tipos_equipamento_embarcado": {
+    "id": {
+      "type": "uuid",
+      "text": true,
+      "default": "gen_random_uuid()",
+      "required": true,
+      "pk": true
+    },
+    "nome": {
+      "type": "text",
+      "text": true,
+      "required": true,
+      "pk": false
+    },
+    "descricao": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "ativo": {
+      "type": "boolean",
+      "text": false,
+      "default": "TRUE",
+      "required": true,
+      "pk": false
+    },
+    "ordem": {
+      "type": "integer",
+      "text": false,
+      "default": "0",
+      "required": true,
+      "pk": false
+    },
+    "criado_em": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    },
+    "atualizado_em": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    }
+  },
+  "transferencia_alertas": {
+    "id": {
+      "type": "uuid",
+      "text": true,
+      "default": "gen_random_uuid()",
+      "required": true,
+      "pk": true
+    },
+    "chamado_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": false,
+      "ref": [
+        "chamados",
+        "id"
+      ]
+    },
+    "marco": {
+      "type": "text",
+      "text": true,
+      "required": true,
+      "pk": false
+    },
+    "data_prevista": {
+      "type": "date",
+      "text": true,
+      "required": true,
+      "pk": false
+    },
+    "enviado_em": {
+      "type": "timestamptz",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "destinatarios": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    }
+  },
+  "unidades_operacionais": {
+    "id": {
+      "type": "uuid",
+      "text": true,
+      "default": "gen_random_uuid()",
+      "required": true,
+      "pk": true
+    },
+    "nome": {
+      "type": "text",
+      "text": true,
+      "required": true,
+      "pk": false
+    },
+    "cidade": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "uf": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "ativo": {
+      "type": "boolean",
+      "text": false,
+      "default": "TRUE",
+      "required": true,
+      "pk": false
+    },
+    "created_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    },
+    "updated_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    }
+  },
+  "user_roles": {
+    "id": {
+      "type": "uuid",
+      "text": true,
+      "default": "gen_random_uuid()",
+      "required": true,
+      "pk": true
+    },
+    "user_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": false,
+      "ref": [
+        "profiles",
+        "id"
+      ]
+    },
+    "role": {
+      "type": "public.app_role",
+      "text": true,
+      "required": true,
+      "pk": false,
+      "enum": [
+        "admin",
+        "user"
+      ]
+    },
+    "created_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    }
+  },
+  "veiculo_comercial": {
+    "veiculo_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": true,
+      "ref": [
+        "veiculos",
+        "id"
+      ]
+    },
+    "valor_esperado": {
+      "type": "numeric(12,2)",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "valor_minimo": {
+      "type": "numeric(12,2)",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "valor_proposta": {
+      "type": "numeric(12,2)",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "interessado_nome": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "interessado_contato": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "observacoes": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "updated_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    }
+  },
+  "veiculo_diretoria": {
+    "veiculo_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": true,
+      "ref": [
+        "veiculos",
+        "id"
+      ]
+    },
+    "aprovado": {
+      "type": "boolean",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "parecer": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "aprovado_por": {
+      "type": "uuid",
+      "text": true,
+      "required": false,
+      "pk": false,
+      "ref": [
+        "profiles",
+        "id"
+      ]
+    },
+    "aprovado_em": {
+      "type": "timestamptz",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "updated_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    }
+  },
+  "veiculo_documentacao": {
+    "veiculo_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": true,
+      "ref": [
+        "veiculos",
+        "id"
+      ]
+    },
+    "renavam": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "crlv_ok": {
+      "type": "boolean",
+      "text": false,
+      "default": "FALSE",
+      "required": false,
+      "pk": false
+    },
+    "documentos_pendentes": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "observacoes": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "updated_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    }
+  },
+  "veiculo_financeiro": {
+    "veiculo_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": true,
+      "ref": [
+        "veiculos",
+        "id"
+      ]
+    },
+    "valor_venda": {
+      "type": "numeric(12,2)",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "forma_pagamento": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "comissao": {
+      "type": "numeric(12,2)",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "data_recebimento": {
+      "type": "date",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "observacoes": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "updated_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    }
+  },
+  "veiculo_manutencao": {
+    "veiculo_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": true,
+      "ref": [
+        "veiculos",
+        "id"
+      ]
+    },
+    "quilometragem": {
+      "type": "numeric(12,0)",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "laudo_previo": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "itens_avaliados": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "custo_reparo_estimado": {
+      "type": "numeric(12,2)",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "observacoes": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "updated_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    }
+  },
+  "veiculo_multas_debitos": {
+    "veiculo_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": true,
+      "ref": [
+        "veiculos",
+        "id"
+      ]
+    },
+    "valor_multas": {
+      "type": "numeric(12,2)",
+      "text": false,
+      "default": "0",
+      "required": false,
+      "pk": false
+    },
+    "valor_ipva": {
+      "type": "numeric(12,2)",
+      "text": false,
+      "default": "0",
+      "required": false,
+      "pk": false
+    },
+    "valor_licenciamento": {
+      "type": "numeric(12,2)",
+      "text": false,
+      "default": "0",
+      "required": false,
+      "pk": false
+    },
+    "outros_debitos": {
+      "type": "numeric(12,2)",
+      "text": false,
+      "default": "0",
+      "required": false,
+      "pk": false
+    },
+    "observacoes": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "updated_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    }
+  },
+  "veiculos": {
+    "id": {
+      "type": "uuid",
+      "text": true,
+      "default": "gen_random_uuid()",
+      "required": true,
+      "pk": true
+    },
+    "prefixo": {
+      "type": "text",
+      "text": true,
+      "required": true,
+      "pk": false
+    },
+    "placa": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "modelo": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "ano_fabricacao": {
+      "type": "int",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "ano_modelo": {
+      "type": "int",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "unidade": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "status": {
+      "type": "public.status_veiculo",
+      "text": true,
+      "default": "'CADASTRADO'",
+      "required": true,
+      "pk": false,
+      "enum": [
+        "CADASTRADO",
+        "EM_AVALIACAO_COMERCIAL",
+        "EM_AVALIACAO_MANUTENCAO",
+        "PENDENTE_DOCUMENTACAO",
+        "PENDENTE_MULTAS_DEBITOS",
+        "EM_APROVACAO_DIRETORIA",
+        "EM_NEGOCIACAO",
+        "VENDIDO",
+        "CANCELADO"
+      ]
+    },
+    "prioridade": {
+      "type": "text",
+      "text": true,
+      "default": "'normal'",
+      "required": false,
+      "pk": false
+    },
+    "prazo_desejado": {
+      "type": "date",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "responsavel_id": {
+      "type": "uuid",
+      "text": true,
+      "required": false,
+      "pk": false,
+      "ref": [
+        "profiles",
+        "id"
+      ]
+    },
+    "solicitante_id": {
+      "type": "uuid",
+      "text": true,
+      "required": false,
+      "pk": false,
+      "ref": [
+        "profiles",
+        "id"
+      ]
+    },
+    "criado_por": {
+      "type": "uuid",
+      "text": true,
+      "required": false,
+      "pk": false,
+      "ref": [
+        "profiles",
+        "id"
+      ]
+    },
+    "observacao_geral": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "created_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    },
+    "updated_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    },
+    "prefixo_frota": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "renavam": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "marca": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "quilometragem": {
+      "type": "numeric",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "filial": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "status_veiculo": {
+      "type": "public.veiculo_status",
+      "text": true,
+      "default": "'DISPONIVEL'",
+      "required": true,
+      "pk": false,
+      "enum": [
+        "DISPONIVEL",
+        "EM_NEGOCIACAO",
+        "EM_ORCAMENTO",
+        "ORCAMENTO_CONCLUIDO",
+        "AGUARDANDO_APROVACAO",
+        "AGUARDANDO_PAGAMENTO",
+        "EM_PREPARACAO",
+        "EM_REGULARIZACAO",
+        "PRONTO_PARA_ENTREGA",
+        "ENTREGUE",
+        "CANCELADO",
+        "EM_CONTRATACAO",
+        "ENTREGA_AGENDADA"
+      ]
+    },
+    "preco_ata": {
+      "type": "numeric",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "custo_preparacao_orcado": {
+      "type": "numeric",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "custo_preparacao_realizado": {
+      "type": "numeric",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "preco_sugerido_venda": {
+      "type": "numeric",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "observ_veiculo": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "modelo_chassi": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "config_eixos": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "marca_carroceria": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "modelo_carroceria": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "acessorios": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "capacidade": {
+      "type": "integer",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "operacao": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "tipo": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "empresa": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "ata_validacao": {
+      "type": "integer",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "sugerido_para_venda": {
+      "type": "numeric",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "deposito_em_conta": {
+      "type": "numeric",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "valor_a_receber": {
+      "type": "numeric",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "valor_de_venda": {
+      "type": "numeric",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "desconto_pct": {
+      "type": "numeric",
+      "text": false,
+      "required": false,
+      "pk": false
+    },
+    "pagamento_via": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "custo_comercial_orcado": {
+      "type": "numeric",
+      "text": false,
+      "default": "0",
+      "required": true,
+      "pk": false
+    },
+    "custo_manutencao_orcado": {
+      "type": "numeric",
+      "text": false,
+      "default": "0",
+      "required": true,
+      "pk": false
+    },
+    "demonstracao": {
+      "type": "boolean",
+      "text": false,
+      "default": "FALSE",
+      "required": true,
+      "pk": false
+    },
+    "regional": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "uf": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "preco_orcamento_id": {
+      "type": "uuid",
+      "text": true,
+      "required": false,
+      "pk": false,
+      "ref": [
+        "orcamentos",
+        "id"
+      ]
+    }
+  },
+  "venda_eventos": {
+    "id": {
+      "type": "uuid",
+      "text": true,
+      "default": "gen_random_uuid()",
+      "required": true,
+      "pk": true
+    },
+    "veiculo_id": {
+      "type": "uuid",
+      "text": true,
+      "required": true,
+      "pk": false,
+      "ref": [
+        "veiculos",
+        "id"
+      ]
+    },
+    "autor_id": {
+      "type": "uuid",
+      "text": true,
+      "required": false,
+      "pk": false,
+      "ref": [
+        "profiles",
+        "id"
+      ]
+    },
+    "tipo": {
+      "type": "text",
+      "text": true,
+      "required": true,
+      "pk": false
+    },
+    "de_status": {
+      "type": "public.status_veiculo",
+      "text": true,
+      "required": false,
+      "pk": false,
+      "enum": [
+        "CADASTRADO",
+        "EM_AVALIACAO_COMERCIAL",
+        "EM_AVALIACAO_MANUTENCAO",
+        "PENDENTE_DOCUMENTACAO",
+        "PENDENTE_MULTAS_DEBITOS",
+        "EM_APROVACAO_DIRETORIA",
+        "EM_NEGOCIACAO",
+        "VENDIDO",
+        "CANCELADO"
+      ]
+    },
+    "para_status": {
+      "type": "public.status_veiculo",
+      "text": true,
+      "required": false,
+      "pk": false,
+      "enum": [
+        "CADASTRADO",
+        "EM_AVALIACAO_COMERCIAL",
+        "EM_AVALIACAO_MANUTENCAO",
+        "PENDENTE_DOCUMENTACAO",
+        "PENDENTE_MULTAS_DEBITOS",
+        "EM_APROVACAO_DIRETORIA",
+        "EM_NEGOCIACAO",
+        "VENDIDO",
+        "CANCELADO"
+      ]
+    },
+    "campo_alterado": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "valor_anterior": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "valor_novo": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "comentario": {
+      "type": "text",
+      "text": true,
+      "required": false,
+      "pk": false
+    },
+    "created_at": {
+      "type": "timestamptz",
+      "text": true,
+      "default": "now()",
+      "required": true,
+      "pk": false
+    }
+  }
+}

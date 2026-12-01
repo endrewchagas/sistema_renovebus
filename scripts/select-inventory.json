@@ -1,0 +1,1032 @@
+[
+  {
+    "file": "src/components/chamado-comentarios.tsx",
+    "table": "comentarios",
+    "value": "id,texto,criado_em,autor_id,autor:profiles!comentarios_autor_profiles_fkey(nome,nome_completo)"
+  },
+  {
+    "file": "src/components/chamado-contrato-form.tsx",
+    "table": "chamados",
+    "value": "id,codigo,oportunidade_id,veiculo_id"
+  },
+  {
+    "file": "src/components/chamado-contrato-form.tsx",
+    "table": "chamado_contrato_info",
+    "value": "*"
+  },
+  {
+    "file": "src/components/chamado-contrato-form.tsx",
+    "table": "oportunidades",
+    "value": "id,codigo,cliente_nome,cliente_documento,tipo_cliente,valor_total_proposto,status_oportunidade,responsavel_comercial_id"
+  },
+  {
+    "file": "src/components/chamado-contrato-form.tsx",
+    "table": "oportunidade_veiculos",
+    "value": "veiculo_id,valor_individual"
+  },
+  {
+    "file": "src/components/chamado-contrato-form.tsx",
+    "table": "veiculos_seg",
+    "value": "id,prefixo,prefixo_frota,placa,renavam,ano_modelo,valor_de_venda"
+  },
+  {
+    "file": "src/components/chamado-contrato-form.tsx",
+    "table": "chamados",
+    "value": "codigo,veiculo_id"
+  },
+  {
+    "file": "src/components/chamado-contrato-form.tsx",
+    "table": "chamado_preparacao_info",
+    "value": "data_prevista_entrega,chamados!inner(veiculo_id)"
+  },
+  {
+    "file": "src/components/chamado-contrato-form.tsx",
+    "table": "contrato_docs_itens",
+    "value": "id,documento,aplicavel_a,status,arquivo_url,observacao,ordem"
+  },
+  {
+    "file": "src/components/chamado-documentacao-form.tsx",
+    "table": "documentacao_itens",
+    "value": "id,orgao,uf,status,concluido_em,observacao,ordem"
+  },
+  {
+    "file": "src/components/chamado-documentacao-form.tsx",
+    "table": "anexos",
+    "value": "id,arquivo_url,legenda,criado_em"
+  },
+  {
+    "file": "src/components/chamado-embarcados-form.tsx",
+    "table": "chamado_embarcados_info",
+    "value": "chamado_id,data_retirada,responsavel_tecnico_id,sem_equipamento_embarcado,justificativa_sem_equipamento"
+  },
+  {
+    "file": "src/components/chamado-embarcados-form.tsx",
+    "table": "embarcado_itens",
+    "value": "id,tipo_equipamento_id,retirado,identificacao,destino,justificativa_nao_retirado,observacao"
+  },
+  {
+    "file": "src/components/chamado-embarcados-form.tsx",
+    "table": "embarcado_item_anexos",
+    "value": "embarcado_item_id,anexo_id"
+  },
+  {
+    "file": "src/components/chamado-embarcados-form.tsx",
+    "table": "anexos",
+    "value": "id,arquivo_url,nome_arquivo"
+  },
+  {
+    "file": "src/components/chamado-embarcados-form.tsx",
+    "table": "tipos_equipamento_embarcado",
+    "value": "id,nome,ativo,ordem"
+  },
+  {
+    "file": "src/components/chamado-embarcados-form.tsx",
+    "table": "profiles",
+    "value": "id,nome,nome_completo,perfil,ativo"
+  },
+  {
+    "file": "src/components/chamado-embarcados-form.tsx",
+    "table": "anexos",
+    "value": "id"
+  },
+  {
+    "file": "src/components/chamado-entrega-form.tsx",
+    "table": "chamados",
+    "value": "id,codigo,veiculo_id,oportunidade_id"
+  },
+  {
+    "file": "src/components/chamado-entrega-form.tsx",
+    "table": "veiculos",
+    "value": "id,prefixo,prefixo_frota,placa,modelo,quilometragem"
+  },
+  {
+    "file": "src/components/chamado-financeiro-form.tsx",
+    "table": "chamados",
+    "value": "veiculo_id,oportunidade_id"
+  },
+  {
+    "file": "src/components/chamado-financeiro-form.tsx",
+    "table": "oportunidade_veiculos",
+    "value": "oportunidade_id"
+  },
+  {
+    "file": "src/components/chamado-financeiro-form.tsx",
+    "table": "oportunidades",
+    "value": "codigo,valor_proposto,valor_total_proposto"
+  },
+  {
+    "file": "src/components/chamado-financeiro-form.tsx",
+    "table": "oportunidade_veiculos",
+    "value": "veiculo_id,valor_individual,veiculos(prefixo_frota,prefixo,placa)"
+  },
+  {
+    "file": "src/components/chamado-financeiro-form.tsx",
+    "table": "veiculos_seg",
+    "value": "id,prefixo_frota,prefixo,placa,valor_de_venda"
+  },
+  {
+    "file": "src/components/chamado-financeiro-form.tsx",
+    "table": "recebimentos",
+    "value": "id,tipo,valor,data_recebimento,comprovante_url,forma_recebimento,observacao,created_at"
+  },
+  {
+    "file": "src/components/chamado-multas-form.tsx",
+    "table": "debitos_itens",
+    "value": "id,tipo,orgao,uf,valor,forma_pagamento,status,comprovante_url,observacao,ordem"
+  },
+  {
+    "file": "src/components/chamado-multas-form.tsx",
+    "table": "chamado_multas_info",
+    "value": "chamado_id,bloqueio_impeditivo,bloqueio_descricao,observacoes"
+  },
+  {
+    "file": "src/components/chamado-nf-form.tsx",
+    "table": "chamados",
+    "value": "id,codigo,veiculo_id,oportunidade_id"
+  },
+  {
+    "file": "src/components/chamado-nf-form.tsx",
+    "table": "veiculos",
+    "value": "id,prefixo,prefixo_frota,placa,renavam,modelo,status_veiculo"
+  },
+  {
+    "file": "src/components/chamado-nf-form.tsx",
+    "table": "oportunidades",
+    "value": "cliente_nome"
+  },
+  {
+    "file": "src/components/chamado-nf-form.tsx",
+    "table": "chamados",
+    "value": "tipo"
+  },
+  {
+    "file": "src/components/chamado-nf-form.tsx",
+    "table": "chamados",
+    "value": "tipo"
+  },
+  {
+    "file": "src/components/chamado-preparacao-form.tsx",
+    "table": "preparacao_itens",
+    "value": "id,codigo,titulo,severidade,servico,custo_estimado,custo_realizado,executado,observacao,ordem,laudo_item_id"
+  },
+  {
+    "file": "src/components/chamado-preparacao-form.tsx",
+    "table": "anexos",
+    "value": "entidade_id,arquivo_url"
+  },
+  {
+    "file": "src/components/chamado-preparacao-form.tsx",
+    "table": "orcamento_itens",
+    "value": "id,tipo_servico,observacao,classificacao_custo,valor"
+  },
+  {
+    "file": "src/components/chamado-preparacao-form.tsx",
+    "table": "orcamento_item_anexos",
+    "value": "orcamento_item_id,anexo_id"
+  },
+  {
+    "file": "src/components/chamado-preparacao-form.tsx",
+    "table": "anexos",
+    "value": "id,arquivo_url"
+  },
+  {
+    "file": "src/components/chamado-preparacao-form.tsx",
+    "table": "chamados",
+    "value": "veiculo_id"
+  },
+  {
+    "file": "src/components/chamado-preparacao-form.tsx",
+    "table": "orcamentos",
+    "value": "id,data_orcamento,parecer_tecnico,responsavel_id,concluido_em,valor_total,chamado_id"
+  },
+  {
+    "file": "src/components/chamado-preparacao-form.tsx",
+    "table": "chamados",
+    "value": "solicitante_id,responsavel_id"
+  },
+  {
+    "file": "src/components/chamado-preparacao-form.tsx",
+    "table": "profiles",
+    "value": "id,nome"
+  },
+  {
+    "file": "src/components/chamado-preparacao-form.tsx",
+    "table": "chamado_preparacao_info",
+    "value": "data_inicio,data_prevista_entrega,data_conclusao_real,oficina,observacoes"
+  },
+  {
+    "file": "src/components/chamado-preparacao-form.tsx",
+    "table": "chamados",
+    "value": "veiculo_id,oportunidade_id"
+  },
+  {
+    "file": "src/components/chamado-preparacao-form.tsx",
+    "table": "recebimentos",
+    "value": "data_recebimento,veiculo_id,oportunidade_id"
+  },
+  {
+    "file": "src/components/chamado-preparacao-form.tsx",
+    "table": "prep_data_prevista_historico",
+    "value": "id,data_anterior,data_nova,motivo,created_at"
+  },
+  {
+    "file": "src/components/chamado-transferencia-form.tsx",
+    "table": "chamado_transferencia_info",
+    "value": "chamado_id,veiculo_id,oportunidade_id,data_entrega,prazo_limite,situacao,data_transferencia,evidencia_url,responsavel_transferencia,observacoes,nps_enviado_em,nps_nota,nps_comentario"
+  },
+  {
+    "file": "src/components/chamado-transferencia-form.tsx",
+    "table": "transferencia_alertas",
+    "value": "id,marco,data_prevista,enviado_em,destinatarios"
+  },
+  {
+    "file": "src/components/logistica-entrega.tsx",
+    "table": "veiculos",
+    "value": "id,prefixo_frota,prefixo,placa,uf,filial,unidade,empresa"
+  },
+  {
+    "file": "src/components/logistica-entrega.tsx",
+    "table": "unidades_operacionais",
+    "value": "cidade,uf"
+  },
+  {
+    "file": "src/components/logistica-entrega.tsx",
+    "table": "oportunidade_veiculos",
+    "value": "oportunidade:oportunidades(cliente_id,cliente_nome)"
+  },
+  {
+    "file": "src/components/logistica-entrega.tsx",
+    "table": "clientes",
+    "value": "id,nome,uf"
+  },
+  {
+    "file": "src/components/logistica-entrega.tsx",
+    "table": "config_logistica",
+    "value": "preco_diesel_litro,consumo_km_litro,fator_rodoviario"
+  },
+  {
+    "file": "src/components/logistica-entrega.tsx",
+    "table": "capitais",
+    "value": "cidade"
+  },
+  {
+    "file": "src/components/notification-bell.tsx",
+    "table": "notificacoes",
+    "value": "id,tipo,titulo,mensagem,link,lida,criado_em"
+  },
+  {
+    "file": "src/components/paineis/acompanhamento-consulta.tsx",
+    "table": "veiculos",
+    "value": "id,prefixo_frota,prefixo,placa,modelo,filial,status_veiculo,updated_at,prazo_desejado"
+  },
+  {
+    "file": "src/components/paineis/carteira.tsx",
+    "table": "chamados",
+    "value": "id,oportunidade_id,concluido_em,veiculo:veiculos!chamados_veiculo_id_fkey(id,status_veiculo),oportunidade:oportunidades!chamados_oportunidade_id_fkey(id,status_oportunidade,responsavel_comercial_id,valor_total_proposto,valor_proposto)"
+  },
+  {
+    "file": "src/components/paineis/carteira.tsx",
+    "table": "oportunidades",
+    "value": "id,codigo,cliente_nome,status_oportunidade,valor_total_proposto,valor_proposto,desconto_percentual,prazo_entrega_prometido,criado_em,responsavel_comercial_id,oportunidade_veiculos(veiculo_id,valor_individual,veiculo:veiculos!oportunidade_veiculos_veiculo_id_fkey(id,prefixo_frota,prefixo,placa,status_veiculo))"
+  },
+  {
+    "file": "src/components/paineis/carteira.tsx",
+    "table": "veiculos_seg",
+    "value": "id,prefixo_frota,prefixo,placa,modelo,preco_ata,custo_preparacao_orcado,updated_at"
+  },
+  {
+    "file": "src/components/paineis/carteira.tsx",
+    "table": "chamados",
+    "value": "id,codigo,tipo,status,aberto_em,prazo_sla,veiculo:veiculos!chamados_veiculo_id_fkey(id,prefixo_frota,prefixo,placa,modelo)"
+  },
+  {
+    "file": "src/components/paineis/carteira.tsx",
+    "table": "chamado_transferencia_info",
+    "value": "chamado_id,prazo_limite,situacao,data_entrega,veiculo:veiculos!chamado_transferencia_info_veiculo_id_fkey(id,prefixo_frota,prefixo,placa)"
+  },
+  {
+    "file": "src/components/paineis/carteira.tsx",
+    "table": "veiculos",
+    "value": "id,prefixo_frota,prefixo,placa,modelo,updated_at"
+  },
+  {
+    "file": "src/components/paineis/carteira.tsx",
+    "table": "chamados",
+    "value": "veiculo_id,tipo,status"
+  },
+  {
+    "file": "src/components/paineis/carteira.tsx",
+    "table": "veiculos",
+    "value": "id,prefixo_frota,prefixo,placa,modelo,updated_at,prazo_desejado,status_veiculo"
+  },
+  {
+    "file": "src/components/paineis/carteira.tsx",
+    "table": "chamados",
+    "value": "id,veiculo_id,tipo,status"
+  },
+  {
+    "file": "src/components/paineis/carteira.tsx",
+    "table": "veiculos_seg",
+    "value": "id,prefixo_frota,prefixo,placa,modelo,marca,ano_modelo,filial,preco_ata,updated_at"
+  },
+  {
+    "file": "src/components/paineis/executivo.tsx",
+    "table": "aprovacoes",
+    "value": "id,nivel,solicitado_em,cliente_nome,valor_proposto,desconto_percentual,margem_percentual,margem_valor"
+  },
+  {
+    "file": "src/components/paineis/executivo.tsx",
+    "table": "chamado_entrega_info",
+    "value": "veiculo_id,data_entrega,veiculos!inner(id,created_at)"
+  },
+  {
+    "file": "src/components/paineis/executivo.tsx",
+    "table": "veiculos_seg",
+    "value": "id,valor_de_venda,desconto_pct"
+  },
+  {
+    "file": "src/components/paineis/executivo.tsx",
+    "table": "veiculos",
+    "value": "id"
+  },
+  {
+    "file": "src/components/paineis/executivo.tsx",
+    "table": "chamado_transferencia_info",
+    "value": "chamado_id,prazo_limite,situacao"
+  },
+  {
+    "file": "src/components/paineis/fila-area.tsx",
+    "table": "chamados",
+    "value": "id,codigo,tipo,status,aberto_em,prazo_sla,concluido_em,oportunidade_id,oportunidade:oportunidades(id,codigo),veiculo:veiculos!chamados_veiculo_id_fkey(id,prefixo_frota,prefixo,placa,modelo,filial)"
+  },
+  {
+    "file": "src/components/paineis/fila-area.tsx",
+    "table": "chamado_preparacao_info",
+    "value": "chamado_id,data_prevista_entrega"
+  },
+  {
+    "file": "src/components/paineis/fila-area.tsx",
+    "table": "documentacao_itens",
+    "value": "chamado_id,status"
+  },
+  {
+    "file": "src/components/paineis/fila-area.tsx",
+    "table": "debitos_itens",
+    "value": "chamado_id,valor,status"
+  },
+  {
+    "file": "src/components/paineis/fila-area.tsx",
+    "table": "recebimentos",
+    "value": "chamado_id,valor,tipo"
+  },
+  {
+    "file": "src/components/paineis/gestao-comercial.tsx",
+    "table": "aprovacoes",
+    "value": "id,nivel,decisao,solicitado_em,cliente_nome,valor_proposto,desconto_percentual,margem_percentual,preco_ata,solicitante_id"
+  },
+  {
+    "file": "src/components/paineis/gestao-comercial.tsx",
+    "table": "oportunidades",
+    "value": "id,codigo,status_oportunidade,valor_total_proposto,valor_proposto,desconto_percentual,criado_em,responsavel_comercial_id"
+  },
+  {
+    "file": "src/components/paineis/gestao-comercial.tsx",
+    "table": "profiles",
+    "value": "id,nome"
+  },
+  {
+    "file": "src/components/paineis/gestao-comercial.tsx",
+    "table": "chamados",
+    "value": "id,codigo,tipo,status,aberto_em,veiculo:veiculos!chamados_veiculo_id_fkey(prefixo_frota,prefixo,placa)"
+  },
+  {
+    "file": "src/components/paineis/gestao-comercial.tsx",
+    "table": "chamado_multas_info",
+    "value": "chamado_id,bloqueio_descricao,bloqueio_impeditivo"
+  },
+  {
+    "file": "src/components/paineis/gestao-comercial.tsx",
+    "table": "chamado_transferencia_info",
+    "value": "chamado_id,prazo_limite,situacao,veiculo:veiculos!chamado_transferencia_info_veiculo_id_fkey(prefixo_frota,prefixo,placa)"
+  },
+  {
+    "file": "src/components/percurso-veiculo-secao.tsx",
+    "table": "veiculos",
+    "value": "id,prefixo_frota,prefixo,placa,modelo,status_veiculo,updated_at"
+  },
+  {
+    "file": "src/components/solicitar-revisao-orcamento-modal.tsx",
+    "table": "orcamentos",
+    "value": "id,versao,valor_total,status,situacao_versao"
+  },
+  {
+    "file": "src/components/solicitar-revisao-orcamento-modal.tsx",
+    "table": "orcamento_itens",
+    "value": "id,tipo_servico,classificacao_custo,valor,observacao"
+  },
+  {
+    "file": "src/components/solicitar-revisao-orcamento-modal.tsx",
+    "table": "chamados",
+    "value": "id"
+  },
+  {
+    "file": "src/components/trilhas-paralelas.tsx",
+    "table": "oportunidade_veiculos",
+    "value": "oportunidade_id,oportunidades(status_oportunidade,cliente_id,cliente_nome,valor_proposto,valor_total_proposto,criado_em)"
+  },
+  {
+    "file": "src/components/trilhas-paralelas.tsx",
+    "table": "recebimentos",
+    "value": "id"
+  },
+  {
+    "file": "src/components/trilhas-paralelas.tsx",
+    "table": "recebimentos",
+    "value": "id"
+  },
+  {
+    "file": "src/components/trilhas-paralelas.tsx",
+    "table": "chamado_contrato_info",
+    "value": "chamado_id,assinatura_vendedora_em,assinatura_compradora_em"
+  },
+  {
+    "file": "src/components/trilhas-paralelas.tsx",
+    "table": "profiles",
+    "value": "id,nome_completo,nome"
+  },
+  {
+    "file": "src/hooks/use-avatar.ts",
+    "table": "profiles",
+    "value": "avatar_url"
+  },
+  {
+    "file": "src/hooks/use-profile.ts",
+    "table": "profiles",
+    "value": "id,nome,perfil,unidade,ativo"
+  },
+  {
+    "file": "src/hooks/use-vendedor-nome.ts",
+    "table": "profiles",
+    "value": "nome, nome_completo"
+  },
+  {
+    "file": "src/integrations/apps-script/auth.tsx",
+    "table": "profiles",
+    "value": "perfil"
+  },
+  {
+    "file": "src/lib/admin-users.functions.ts",
+    "table": "profiles",
+    "value": "role, ativo"
+  },
+  {
+    "file": "src/lib/admin-users.functions.ts",
+    "table": "profiles",
+    "value": "id, nome_completo, email, role, ativo, unidade, created_at"
+  },
+  {
+    "file": "src/lib/admin-users.functions.ts",
+    "table": "profiles",
+    "value": "role, ativo"
+  },
+  {
+    "file": "src/lib/admin-users.functions.ts",
+    "table": "profiles",
+    "value": "id"
+  },
+  {
+    "file": "src/lib/admin-users.functions.ts",
+    "table": "profiles",
+    "value": "role, ativo"
+  },
+  {
+    "file": "src/lib/admin-users.functions.ts",
+    "table": "profiles",
+    "value": "id"
+  },
+  {
+    "file": "src/lib/documento-veiculo.ts",
+    "table": "anexos",
+    "value": "id, arquivo_url, legenda, nome_arquivo, criado_em, bucket"
+  },
+  {
+    "file": "src/lib/documento-veiculo.ts",
+    "table": "anexos",
+    "value": "entidade_id"
+  },
+  {
+    "file": "src/lib/limpeza-demo.functions.ts",
+    "table": "profiles",
+    "value": "perfil, ativo"
+  },
+  {
+    "file": "src/lib/orcamento-baixar-pdf.ts",
+    "table": "orcamentos",
+    "value": "id,data_orcamento,parecer_tecnico,responsavel_id,concluido_em,chamado_id,veiculo_id,veiculo:veiculos!laudos_veiculo_id_fkey(prefixo_frota,prefixo,placa,modelo,quilometragem,regional,uf),chamado:chamados!laudos_chamado_id_fkey(codigo)"
+  },
+  {
+    "file": "src/lib/orcamento-baixar-pdf.ts",
+    "table": "orcamento_itens",
+    "value": "id,tipo_servico,classificacao_custo,valor,observacao,created_at"
+  },
+  {
+    "file": "src/lib/orcamento-baixar-pdf.ts",
+    "table": "profiles",
+    "value": "nome,nome_completo"
+  },
+  {
+    "file": "src/lib/orcamento-baixar-pdf.ts",
+    "table": "oportunidade_veiculos",
+    "value": "oportunidade:oportunidades(codigo,cliente_nome)"
+  },
+  {
+    "file": "src/lib/orcamento-baixar-pdf.ts",
+    "table": "orcamento_item_anexos",
+    "value": "orcamento_item_id,anexo_id"
+  },
+  {
+    "file": "src/lib/orcamento-baixar-pdf.ts",
+    "table": "anexos",
+    "value": "id,arquivo_url,legenda,bucket"
+  },
+  {
+    "file": "src/lib/storage-fotos.ts",
+    "table": "anexos",
+    "value": "arquivo_url,bucket"
+  },
+  {
+    "file": "src/lib/veiculos-import.functions.ts",
+    "table": "unidades_operacionais",
+    "value": "nome,uf"
+  },
+  {
+    "file": "src/lib/veiculos-import.functions.ts",
+    "table": "veiculos",
+    "value": "*"
+  },
+  {
+    "file": "src/lib/veiculos-import.functions.ts",
+    "table": "veiculos",
+    "value": "id, placa"
+  },
+  {
+    "file": "src/routes/_authenticated/admin.alcadas.tsx",
+    "table": "config_alcadas",
+    "value": "id,nivel,desconto_maximo_percentual"
+  },
+  {
+    "file": "src/routes/_authenticated/admin.equipamentos-embarcados.tsx",
+    "table": "tipos_equipamento_embarcado",
+    "value": "id,nome,descricao,ativo,ordem,atualizado_em"
+  },
+  {
+    "file": "src/routes/_authenticated/admin.limpeza.tsx",
+    "table": "veiculos",
+    "value": "id, prefixo, placa, modelo, status_veiculo, demonstracao"
+  },
+  {
+    "file": "src/routes/_authenticated/admin.parametros.tsx",
+    "table": "config_logistica",
+    "value": "preco_diesel_litro,consumo_km_litro,fator_rodoviario"
+  },
+  {
+    "file": "src/routes/_authenticated/admin.parametros.tsx",
+    "table": "distancias_override",
+    "value": "uf_origem,uf_destino,km_rodoviario,observacao"
+  },
+  {
+    "file": "src/routes/_authenticated/admin.prontidao.tsx",
+    "table": "profiles",
+    "value": "perfil"
+  },
+  {
+    "file": "src/routes/_authenticated/admin.prontidao.tsx",
+    "table": "config_alcadas",
+    "value": "nivel, desconto_maximo_percentual"
+  },
+  {
+    "file": "src/routes/_authenticated/admin.prontidao.tsx",
+    "table": "config_sla",
+    "value": "tipo_chamado, prazo_horas"
+  },
+  {
+    "file": "src/routes/_authenticated/admin.prontidao.tsx",
+    "table": "veiculos",
+    "value": "id"
+  },
+  {
+    "file": "src/routes/_authenticated/admin.prontidao.tsx",
+    "table": "chamados",
+    "value": "tipo"
+  },
+  {
+    "file": "src/routes/_authenticated/admin.sla.tsx",
+    "table": "config_sla",
+    "value": "id,tipo_chamado,prazo_horas,updated_at"
+  },
+  {
+    "file": "src/routes/_authenticated/admin.sla.tsx",
+    "table": "config_sla",
+    "value": "id"
+  },
+  {
+    "file": "src/routes/_authenticated/admin.unidades.tsx",
+    "table": "unidades_operacionais",
+    "value": "id,nome,cidade,uf,ativo"
+  },
+  {
+    "file": "src/routes/_authenticated/analise-preco.$id.tsx",
+    "table": "veiculos_seg",
+    "value": "id,prefixo_frota,prefixo,placa,modelo,marca,status_veiculo,preco_ata,custo_manutencao_orcado,custo_comercial_orcado,custo_preparacao_orcado,preco_sugerido_venda,valor_de_venda,preco_orcamento_id"
+  },
+  {
+    "file": "src/routes/_authenticated/analise-preco.$id.tsx",
+    "table": "orcamentos",
+    "value": "id,versao,situacao_versao,status,valor_total"
+  },
+  {
+    "file": "src/routes/_authenticated/analise-preco.$id.tsx",
+    "table": "config_alcadas",
+    "value": "nivel,desconto_maximo_percentual"
+  },
+  {
+    "file": "src/routes/_authenticated/analise-preco.$id.tsx",
+    "table": "clientes",
+    "value": "id,nome,documento,tipo_cliente"
+  },
+  {
+    "file": "src/routes/_authenticated/analise-preco.$id.tsx",
+    "table": "aprovacoes",
+    "value": "id,nivel,decisao,justificativa,valor_proposto,desconto_percentual,solicitado_em"
+  },
+  {
+    "file": "src/routes/_authenticated/analise-preco.$id.tsx",
+    "table": "chamados",
+    "value": "id,concluido_em"
+  },
+  {
+    "file": "src/routes/_authenticated/analise-preco.$id.tsx",
+    "table": "oportunidade_veiculos",
+    "value": "valor_individual"
+  },
+  {
+    "file": "src/routes/_authenticated/aprovacoes.tsx",
+    "table": "profiles",
+    "value": "id,nome,nome_completo"
+  },
+  {
+    "file": "src/routes/_authenticated/auditoria.tsx",
+    "table": "profiles",
+    "value": "id,nome,nome_completo"
+  },
+  {
+    "file": "src/routes/_authenticated/auditoria.tsx",
+    "table": "veiculos",
+    "value": "id,prefixo_frota,prefixo,placa"
+  },
+  {
+    "file": "src/routes/_authenticated/auditoria.tsx",
+    "table": "oportunidades",
+    "value": "id,codigo,cliente_nome"
+  },
+  {
+    "file": "src/routes/_authenticated/auditoria.tsx",
+    "table": "chamados",
+    "value": "id"
+  },
+  {
+    "file": "src/routes/_authenticated/auditoria.tsx",
+    "table": "orcamentos",
+    "value": "id"
+  },
+  {
+    "file": "src/routes/_authenticated/auditoria.tsx",
+    "table": "aprovacoes",
+    "value": "id"
+  },
+  {
+    "file": "src/routes/_authenticated/auditoria.tsx",
+    "table": "oportunidade_veiculos",
+    "value": "veiculo_id"
+  },
+  {
+    "file": "src/routes/_authenticated/auditoria.tsx",
+    "table": "chamados",
+    "value": "id"
+  },
+  {
+    "file": "src/routes/_authenticated/auditoria.tsx",
+    "table": "aprovacoes",
+    "value": "id"
+  },
+  {
+    "file": "src/routes/_authenticated/auditoria.tsx",
+    "table": "historico_auditoria",
+    "value": "id,entidade_tipo,entidade_id,acao,campo_alterado,valor_anterior,valor_novo,criado_em,usuario:profiles!historico_auditoria_usuario_profiles_fkey(nome,nome_completo)"
+  },
+  {
+    "file": "src/routes/_authenticated/chamados.$id.tsx",
+    "table": "chamados",
+    "value": "id,codigo,tipo,status,aberto_em,prazo_sla,concluido_em,observacoes,veiculo_id,veiculo:veiculos!chamados_veiculo_id_fkey(id,prefixo_frota,prefixo,placa,modelo),solicitante:profiles!chamados_solicitante_profiles_fkey(nome,nome_completo),responsavel:profiles!chamados_responsavel_profiles_fkey(nome,nome_completo)"
+  },
+  {
+    "file": "src/routes/_authenticated/chamados.$id.tsx",
+    "table": "orcamentos",
+    "value": "id,status,parecer_tecnico,concluido_em,data_orcamento,responsavel_id,valor_total,subtotal_custo_comercial,subtotal_custo_manutencao"
+  },
+  {
+    "file": "src/routes/_authenticated/chamados.$id.tsx",
+    "table": "profiles",
+    "value": "nome,nome_completo"
+  },
+  {
+    "file": "src/routes/_authenticated/chamados.$id.tsx",
+    "table": "orcamento_itens",
+    "value": "id,tipo_servico,classificacao_custo,valor,observacao,created_at"
+  },
+  {
+    "file": "src/routes/_authenticated/chamados.$id.tsx",
+    "table": "anexos",
+    "value": "id,arquivo_url,legenda,data_captura,criado_em,origem,nome_arquivo,bucket"
+  },
+  {
+    "file": "src/routes/_authenticated/chamados.index.tsx",
+    "table": "chamados",
+    "value": "id,codigo,tipo,status,aberto_em,prazo_sla,concluido_em,veiculo:veiculos!chamados_veiculo_id_fkey(id,prefixo_frota,prefixo,placa,modelo)"
+  },
+  {
+    "file": "src/routes/_authenticated/clientes.$id.tsx",
+    "table": "clientes",
+    "value": "*, vendedor:profiles!clientes_vendedor_id_fkey(nome, nome_completo)"
+  },
+  {
+    "file": "src/routes/_authenticated/clientes.$id.tsx",
+    "table": "cliente_interesses",
+    "value": "*, veiculo:veiculos(id, prefixo, prefixo_frota, placa, modelo, status_veiculo)"
+  },
+  {
+    "file": "src/routes/_authenticated/clientes.$id.tsx",
+    "table": "veiculos_seg",
+    "value": "id, preco_sugerido_venda, preco_ata"
+  },
+  {
+    "file": "src/routes/_authenticated/clientes.$id.tsx",
+    "table": "cliente_interacoes",
+    "value": "*"
+  },
+  {
+    "file": "src/routes/_authenticated/clientes.$id.tsx",
+    "table": "profiles",
+    "value": "id, nome, nome_completo"
+  },
+  {
+    "file": "src/routes/_authenticated/clientes.$id.tsx",
+    "table": "chamados",
+    "value": "veiculo_id"
+  },
+  {
+    "file": "src/routes/_authenticated/clientes.$id.tsx",
+    "table": "veiculos_seg",
+    "value": "id, prefixo, prefixo_frota, placa, modelo, status_veiculo, preco_sugerido_venda, preco_ata"
+  },
+  {
+    "file": "src/routes/_authenticated/clientes.index.tsx",
+    "table": "profiles",
+    "value": "id, nome, nome_completo, perfil"
+  },
+  {
+    "file": "src/routes/_authenticated/clientes.index.tsx",
+    "table": "clientes",
+    "value": "id, nome, tipo_cliente, documento, telefone, email, uf, etapa, vendedor_id, updated_at, vendedor:profiles!clientes_vendedor_id_fkey(nome, nome_completo), cliente_interesses(custo)"
+  },
+  {
+    "file": "src/routes/_authenticated/clientes.novo.tsx",
+    "table": "clientes",
+    "value": "id"
+  },
+  {
+    "file": "src/routes/_authenticated/dashboard.tsx",
+    "table": "veiculos",
+    "value": "filial"
+  },
+  {
+    "file": "src/routes/_authenticated/dashboard.tsx",
+    "table": "profiles",
+    "value": "id,nome,nome_completo"
+  },
+  {
+    "file": "src/routes/_authenticated/dashboard.tsx",
+    "table": "veiculos_seg",
+    "value": "id,status_veiculo,filial,responsavel_id,created_at,updated_at,preco_ata,custo_preparacao_orcado,custo_preparacao_realizado,valor_de_venda,desconto_pct"
+  },
+  {
+    "file": "src/routes/_authenticated/dashboard.tsx",
+    "table": "chamados",
+    "value": "id,codigo,tipo,status,aberto_em,concluido_em,prazo_sla,veiculo_id,responsavel_id,solicitante_id"
+  },
+  {
+    "file": "src/routes/_authenticated/dashboard.tsx",
+    "table": "aprovacoes",
+    "value": "nivel,decisao,margem_percentual,solicitado_em,veiculo_id"
+  },
+  {
+    "file": "src/routes/_authenticated/dashboard.tsx",
+    "table": "oportunidades",
+    "value": "id,codigo,cliente_nome,status_oportunidade,valor_total_proposto,valor_proposto,criado_em"
+  },
+  {
+    "file": "src/routes/_authenticated/dashboard.tsx",
+    "table": "oportunidade_veiculos",
+    "value": "oportunidade_id,veiculo_id"
+  },
+  {
+    "file": "src/routes/_authenticated/dashboard.tsx",
+    "table": "chamado_contrato_info",
+    "value": "chamado_id,oportunidade_id,enviado_assinatura_em,assinatura_vendedora_em,assinatura_compradora_em,chamados!inner(id,codigo,status,aberto_em)"
+  },
+  {
+    "file": "src/routes/_authenticated/dashboard.tsx",
+    "table": "chamado_preparacao_info",
+    "value": "chamado_id,data_prevista_entrega,data_conclusao_real"
+  },
+  {
+    "file": "src/routes/_authenticated/dashboard.tsx",
+    "table": "chamados",
+    "value": "id,tipo,status,veiculo_id,aberto_em,concluido_em,prazo_sla"
+  },
+  {
+    "file": "src/routes/_authenticated/dashboard.tsx",
+    "table": "veiculos",
+    "value": "id,prefixo_frota,prefixo,placa,status_veiculo"
+  },
+  {
+    "file": "src/routes/_authenticated/dashboard.tsx",
+    "table": "chamado_transferencia_info",
+    "value": "chamado_id,prazo_limite,situacao,data_transferencia"
+  },
+  {
+    "file": "src/routes/_authenticated/dashboard.tsx",
+    "table": "chamado_entrega_info",
+    "value": "veiculo_id,data_entrega"
+  },
+  {
+    "file": "src/routes/_authenticated/dashboard.tsx",
+    "table": "orcamentos",
+    "value": "id,veiculo_id,versao,valor_total,situacao_versao,status"
+  },
+  {
+    "file": "src/routes/_authenticated/orcamentos.$id.tsx",
+    "table": "orcamentos",
+    "value": "id,updated_at,versao,situacao_versao,status,data_orcamento,parecer_tecnico,responsavel_id,concluido_em,concluido_por,valor_total,subtotal_custo_comercial,subtotal_custo_manutencao,chamado_id,veiculo_id,veiculo:veiculos!laudos_veiculo_id_fkey(id,prefixo_frota,prefixo,placa,modelo,quilometragem,regional,uf),chamado:chamados!laudos_chamado_id_fkey(id,codigo)"
+  },
+  {
+    "file": "src/routes/_authenticated/orcamentos.$id.tsx",
+    "table": "profiles",
+    "value": "id,nome"
+  },
+  {
+    "file": "src/routes/_authenticated/orcamentos.$id.tsx",
+    "table": "orcamento_itens",
+    "value": "tipo_servico"
+  },
+  {
+    "file": "src/routes/_authenticated/orcamentos.$id.tsx",
+    "table": "orcamento_itens",
+    "value": "id,tipo_servico,classificacao_custo,valor,observacao,created_at"
+  },
+  {
+    "file": "src/routes/_authenticated/orcamentos.$id.tsx",
+    "table": "orcamento_item_anexos",
+    "value": "orcamento_item_id,anexo_id"
+  },
+  {
+    "file": "src/routes/_authenticated/orcamentos.$id.tsx",
+    "table": "anexos",
+    "value": "id,arquivo_url,legenda,data_captura,criado_em,bucket"
+  },
+  {
+    "file": "src/routes/_authenticated/orcamentos.$id.tsx",
+    "table": "oportunidade_veiculos",
+    "value": "oportunidade:oportunidades(codigo,cliente_nome)"
+  },
+  {
+    "file": "src/routes/_authenticated/perfil.tsx",
+    "table": "profiles",
+    "value": "id,nome,avatar_url,unidade,ativo"
+  },
+  {
+    "file": "src/routes/_authenticated/perfil.tsx",
+    "table": "unidades_operacionais",
+    "value": "nome"
+  },
+  {
+    "file": "src/routes/_authenticated/transferencias.tsx",
+    "table": "chamado_transferencia_info",
+    "value": "chamado_id,veiculo_id,oportunidade_id,data_entrega,prazo_limite,situacao,data_transferencia,responsavel_transferencia,updated_at,veiculo:veiculos!chamado_transferencia_info_veiculo_id_fkey(prefixo_frota,prefixo,placa,modelo),oportunidade:oportunidades!chamado_transferencia_info_oportunidade_id_fkey(codigo,cliente_nome)"
+  },
+  {
+    "file": "src/routes/_authenticated/veiculos.$id.tsx",
+    "table": "veiculos_seg",
+    "value": "id, prefixo_frota, prefixo, placa, renavam, marca, modelo, modelo_chassi, marca_carroceria, modelo_carroceria, config_eixos, capacidade, tipo, acessorios, empresa, regional, operacao, ata_validacao, ano_fabricacao, ano_modelo, quilometragem, filial, unidade, preco_ata, custo_preparacao_orcado, custo_preparacao_realizado, preco_sugerido_venda, status_veiculo, observacao_geral, created_at, updated_at, responsavel:profiles!veiculos_responsavel_profiles_fkey(nome_completo, nome)"
+  },
+  {
+    "file": "src/routes/_authenticated/veiculos.$id.tsx",
+    "table": "chamados",
+    "value": "id, codigo, tipo, status, aberto_em, prazo_sla, concluido_em, responsavel:profiles!chamados_responsavel_profiles_fkey(nome_completo, nome)"
+  },
+  {
+    "file": "src/routes/_authenticated/veiculos.$id.tsx",
+    "table": "anexos",
+    "value": "id, arquivo_url, tipo, legenda, data_captura, criado_em"
+  },
+  {
+    "file": "src/routes/_authenticated/veiculos.$id.tsx",
+    "table": "historico_auditoria",
+    "value": "id, acao, campo_alterado, valor_anterior, valor_novo, criado_em, usuario:profiles!historico_auditoria_usuario_profiles_fkey(nome_completo, nome)"
+  },
+  {
+    "file": "src/routes/_authenticated/veiculos.$id.tsx",
+    "table": "orcamentos",
+    "value": "id,versao,situacao_versao,status,valor_total,data_orcamento,concluido_em,created_at,responsavel_id,motivo_revisao,descricao_motivo,solicitado_em,solicitado_por_id"
+  },
+  {
+    "file": "src/routes/_authenticated/veiculos.$id.tsx",
+    "table": "profiles",
+    "value": "id,nome_completo,nome"
+  },
+  {
+    "file": "src/routes/_authenticated/veiculos.$id.tsx",
+    "table": "chamado_preparacao_info",
+    "value": "data_prevista_entrega,chamados!inner(veiculo_id)"
+  },
+  {
+    "file": "src/routes/_authenticated/veiculos.$id_.linha-do-tempo.tsx",
+    "table": "veiculos",
+    "value": "id,prefixo_frota,prefixo,placa,modelo,marca,status_veiculo,created_at"
+  },
+  {
+    "file": "src/routes/_authenticated/veiculos.$id_.linha-do-tempo.tsx",
+    "table": "oportunidade_veiculos",
+    "value": "oportunidade_id"
+  },
+  {
+    "file": "src/routes/_authenticated/veiculos.$id_.linha-do-tempo.tsx",
+    "table": "venda_eventos",
+    "value": "id,tipo,de_status,para_status,campo_alterado,valor_anterior,valor_novo,comentario,created_at"
+  },
+  {
+    "file": "src/routes/_authenticated/veiculos.$id_.linha-do-tempo.tsx",
+    "table": "historico_auditoria",
+    "value": "id,acao,campo_alterado,valor_anterior,valor_novo,criado_em"
+  },
+  {
+    "file": "src/routes/_authenticated/veiculos.$id_.linha-do-tempo.tsx",
+    "table": "chamado_preparacao_info",
+    "value": "data_prevista_entrega,data_conclusao_real,chamados!inner(veiculo_id)"
+  },
+  {
+    "file": "src/routes/_authenticated/veiculos.$id_.linha-do-tempo.tsx",
+    "table": "recebimentos",
+    "value": "id,tipo,valor,data_recebimento,forma_recebimento"
+  },
+  {
+    "file": "src/routes/_authenticated/veiculos.$id_.linha-do-tempo.tsx",
+    "table": "recebimentos",
+    "value": "id,tipo,valor,data_recebimento,forma_recebimento"
+  },
+  {
+    "file": "src/routes/_authenticated/veiculos.$id_.linha-do-tempo.tsx",
+    "table": "orcamentos",
+    "value": "id,responsavel_id,concluido_em,valor_total"
+  },
+  {
+    "file": "src/routes/_authenticated/veiculos.$id_.linha-do-tempo.tsx",
+    "table": "profiles",
+    "value": "nome"
+  },
+  {
+    "file": "src/routes/_authenticated/veiculos.index.tsx",
+    "table": "veiculos",
+    "value": "filial, modelo"
+  },
+  {
+    "file": "src/routes/_authenticated/veiculos.index.tsx",
+    "table": "veiculos_seg",
+    "value": "id, prefixo_frota, prefixo, placa, modelo, marca, ano_fabricacao, ano_modelo, quilometragem, filial, unidade, preco_ata, status_veiculo, responsavel_id, responsavel:profiles!veiculos_responsavel_profiles_fkey(nome_completo, nome)"
+  },
+  {
+    "file": "src/routes/_authenticated/veiculos.novo.tsx",
+    "table": "veiculos",
+    "value": "id"
+  },
+  {
+    "file": "src/routes/_authenticated/veiculos.novo.tsx",
+    "table": "veiculos",
+    "value": "id"
+  },
+  {
+    "file": "src/routes/index.tsx",
+    "table": "profiles",
+    "value": "perfil"
+  }
+]
