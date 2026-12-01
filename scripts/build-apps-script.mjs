@@ -10,7 +10,12 @@ const js=(await fs.readdir(path.join(out,'assets'))).find(f=>/^app-.*\.js$/.test
 const css=(await fs.readdir(path.join(out,'assets'))).find(f=>/\.css$/.test(f));
 const script=(await fs.readFile(path.join(out,'assets',js),'utf8')).replace(/<\/script/gi,'<\\/script');
 const style=(await fs.readFile(path.join(out,'assets',css),'utf8')).replace(/<\/style/gi,'<\\/style');
-html=html.replace(/<script[^>]*src="[^"]+"[^>]*><\/script>/,'<script type="module">'+script.replace(/\$/g,'$$$$')+'</script>').replace(/<link[^>]*href="[^"]+\.css"[^>]*>/,'<style>'+style.replace(/\$/g,'$$$$')+'</style>');
+html=html.replace(/<script[^>]*src="[^"]+"[^>]*><\/script>/,()=>'<script type="module">'+script+'</script>');
+// The original router exposes its stylesheet through SSR links. Our Google
+// entry renders on the client, so Vite emits the CSS without a link in app.html.
+html=html.replace(/<link[^>]*href="[^"]+\.css"[^>]*>/g,'');
+html=html.replace('</head>',()=>'<style>'+style+'</style></head>');
+if (!html.includes('<style>') || /(?:src|href)="\/assets\//.test(html)) throw new Error('O pacote precisa incorporar todos os recursos locais.');
 await fs.writeFile(path.join(out,'RenoveBus.html'),html);
 const bundler=await rolldown({input:path.join(root,'apps-script/main.js')});
 await bundler.write({file:path.join(out,'RenoveBus.runtime.js'),format:'iife',name:'RenoveBus',minify:false});
