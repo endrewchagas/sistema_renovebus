@@ -56,3 +56,13 @@ Transfira ou copie o projeto e a pasta completa, incluindo os dois arquivos de a
 Execute a inicialização, confirme o diagnóstico e crie a implantação corporativa. Se a implantação executar como o usuário que acessa, os participantes precisam ter permissão nos arquivos de dados correspondentes. Se usar execução pelo proprietário em um domínio Workspace, valide a identificação da conta em cada perfil antes de liberar o acesso. A aplicação recusa sessões sem identidade Google disponível.
 
 Os gatilhos devem ser instalados pela conta que continuará responsável pelo ambiente. Compare o fluxo completo no novo endereço antes de encerrar o ambiente pessoal. Essa transferência não exige alterar o layout ou as regras de venda.
+
+## Verificação final da migração
+
+Foram aprovadas 40 verificações locais e 24 verificações no Google, com um cenário explicitamente fictício: cadastro, orçamento, proposta, documentação, multas, sinal e quitação simulados, preparação, retirada de embarcados, contrato de teste, nota fiscal de teste, checklist, entrega e transferência. A conferência inclui leitura após gravação nas planilhas e releitura dos arquivos privados. O relatório detalhado fica na pasta privada de código e recuperação.
+
+As verificações de papéis exercitam as regras do servidor com atores em memória; não substituem o primeiro acesso de cada integrante real da equipe. Não foram cadastradas pessoas fictícias para satisfazer o painel de prontidão, nem preenchidos parâmetros empresariais desconhecidos.
+
+`scripts/build-live-validation.mjs` compila a rotina técnica `scripts/live-validation.js`. Ela não integra a aplicação web nem o acionador horário. Só deve ser executada deliberadamente pelo proprietário, com os IDs privados do ambiente, pois cria dados de demonstração. Os documentos produzidos são marcados como fictícios e sem validade comercial, fiscal ou contratual.
+
+`prepararEncerramentoRenoveBus`, em `apps-script/Encerramento.gs`, cria um backup JSON privado dos cinco módulos e calcula a prévia da limpeza. Essa rotina não exclui dados. Confira os veículos marcados e obtenha a decisão do proprietário antes de usar a limpeza irreversível existente na interface.
