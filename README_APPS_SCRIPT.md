@@ -26,6 +26,8 @@ O projeto Apps Script contém `Entrada.gs`, o manifesto `appsscript.json` e prop
 
 A identidade é a conta Google da sessão, confrontada com um perfil ativo cadastrado na base. O cliente nunca escolhe o usuário autenticado nem concede privilégios. O administrador pode cadastrar os e-mails Google autorizados e seus perfis. Senhas são gerenciadas pelo Google. A remoção de um acesso mantém seu histórico de autoria e desativa a autorização.
 
+Entre pelo endereço principal `/exec` da implantação e navegue pelos menus. A distribuição Google usa navegação em memória dentro do iframe, com o botão Voltar integrado ao histórico do aplicativo. Atualizar a aba retorna à entrada; o Google não precisa recarregar o iframe a cada mudança de tela.
+
 Os uploads aceitam JPG, PNG, WEBP e PDF até 15 MB, com validação de formato e conteúdo. As pastas de chamado usam o código `CH-AAAA-NNNN`. A aplicação lê os arquivos mediante autorização no servidor e entrega os bytes à sessão, sem criar links públicos no Drive.
 
 ## Operações migradas

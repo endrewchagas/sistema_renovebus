@@ -31,7 +31,10 @@ export function PageHeader({
 }: Props) {
   const router = useRouter();
   function goBack() {
-    if (typeof window !== "undefined" && window.history.length > 1) {
+    const canGoBack = import.meta.env.VITE_APPS_SCRIPT === "true"
+      ? router.history.canGoBack()
+      : typeof window !== "undefined" && window.history.length > 1;
+    if (canGoBack) {
       router.history.back();
     } else {
       router.navigate({ to: fallbackTo as never });
