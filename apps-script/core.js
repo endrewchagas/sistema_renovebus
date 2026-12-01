@@ -101,7 +101,7 @@ export class Database{
    if(d.ref&&row[k]!=null&&!(d.ref[0]==='profiles'&&t==='profiles'))check(this.find(d.ref[0],row[k],d.ref[1]),'Vínculo ausente: '+t+'.'+k);
   }
   let unique=[Object.keys(fields).filter(k=>fields[k].pk)];
-  const extra={veiculos:[['placa']],clientes:[['documento']],profiles:[['email']],chamados:[['codigo']],oportunidades:[['codigo']],orcamento_item_anexos:[['orcamento_item_id','anexo_id']],oportunidade_veiculos:[['oportunidade_id','veiculo_id']],config_alcadas:[['nivel']],config_sla:[['tipo_chamado']],tipos_equipamento_embarcado:[['nome']],distancias_override:[['uf_origem','uf_destino']],transferencia_alertas:[['chamado_id','marco']]};
+  const extra={veiculos:[['placa']],clientes:[['documento']],profiles:[['email']],chamados:[['codigo']],oportunidades:[['codigo']],cliente_interesses:[['cliente_id','veiculo_id']],orcamento_item_anexos:[['orcamento_item_id','anexo_id']],embarcado_item_anexos:[['embarcado_item_id','anexo_id']],oportunidade_veiculos:[['oportunidade_id','veiculo_id']],unidades_operacionais:[['nome']],config_alcadas:[['nivel']],config_sla:[['tipo_chamado']],tipos_equipamento_embarcado:[['nome']],distancias_override:[['uf_origem','uf_destino']],transferencia_alertas:[['chamado_id','marco']]};
   unique.push(...(extra[t]||[]));
   for(const cols of unique)if(cols.length&&cols.every(k=>row[k]!=null&&row[k]!==''))check(!this.all(t).some(r=>r!==old&&cols.every(k=>String(r[k]).toLowerCase()===String(row[k]).toLowerCase())),'Já existe um registro com '+cols.join(', ')+'.');
  }

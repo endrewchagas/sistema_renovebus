@@ -17,6 +17,9 @@ let checks=0;function ok(value,label){assert.ok(value,label);checks++;}function 
 function run(name,args,profile=admin){db.profile=profile;return b.rpc(db,name,args);}
 const vehicle=b.insert(db,'veiculos',{prefixo:'TESTE-001',prefixo_frota:'TESTE-001',placa:'ABC1D23',preco_ata:100000});
 const client=b.insert(db,'clientes',{nome:'Cliente de homologação',tipo_cliente:'PF',vendedor_id:seller.id,criado_por:seller.id});
+b.insert(db,'cliente_interesses',{cliente_id:client.id,veiculo_id:vehicle.id});
+refuses(()=>b.insert(db,'cliente_interesses',{cliente_id:client.id,veiculo_id:vehicle.id}),/Já existe/,'Mesmo veículo não se repete nos interesses do cliente');
+refuses(()=>b.insert(db,'profiles',{id:randomUUID(),email:'ADMIN@example.com',perfil:'comercial',role:'COMERCIAL',area:'comercial'}),/Já existe/,'E-mail Google duplicado é recusado');
 refuses(()=>run('solicitar_orcamento',{p_veiculo:vehicle.id,p_fotos:[{url:'foto'}]},consult),/perfil/,'Consulta não solicita orçamento');
 const ticket=run('solicitar_orcamento',{p_veiculo:vehicle.id,p_fotos:[{url:'foto',legenda:'Motor'}]},seller);ok(vehicle.status_veiculo==='EM_ORCAMENTO','Status após solicitação');ok(db.all('chamados').some(c=>c.tipo==='RETIRADA_EMBARCADOS'),'Retirada aberta automaticamente');
 refuses(()=>run('abrir_orcamento',{p_chamado:ticket},seller),/perfil/,'Comercial não abre editor da manutenção');
@@ -52,6 +55,11 @@ refuses(()=>run('registrar_entrega',{p_chamado:delivery,p_recebedor_nome:'Recebe
 db.profile=seller;for(const d of db.all('entrega_checklist_itens'))b.update(db,'entrega_checklist_itens',d,{conferido:true});run('registrar_entrega',{p_chamado:delivery,p_recebedor_nome:'Recebedor',p_recebedor_cpf:'00000000000',p_aceite:true},seller);ok(vehicle.status_veiculo==='ENTREGUE','Entrega muda situação');
 const transfer=db.all('chamados').find(c=>c.tipo==='ENTREGA_POSVENDA');ok(db.all('transferencia_alertas').length===4,'Transferência gera quatro alertas');run('concluir_transferencia',{p_chamado:transfer.id,p_data:b.today(),p_evidencia:'detran'},seller);
 ok(db.all('chamado_transferencia_info')[0].situacao==='TRANSFERIDO','Transferência concluída');
+db.profile=admin;
+const available=b.query(db,{table:'veiculos_seg',action:'select',columns:'id,status_veiculo',filters:[{column:'status_veiculo',op:'not.in',value:'("ENTREGUE","CANCELADO")'}]});
+ok(!available.data.some(v=>v.id===vehicle.id),'Filtro com lista entre aspas exclui veículo entregue');
+const delivered=b.query(db,{table:'veiculos_seg',action:'select',columns:'id,status_veiculo',filters:[{column:'status_veiculo',op:'in',value:'("ENTREGUE","CANCELADO")'}]});
+ok(delivered.data.some(v=>v.id===vehicle.id),'Filtro IN textual mantém os valores da interface original');
 db.profile=consult;const masked=b.query(db,{table:'veiculos_seg',action:'select',columns:'id,preco_ata,valor_de_venda',filters:[]});ok(masked.data[0].preco_ata===null&&masked.data[0].valor_de_venda===null,'Consulta não recebe dados financeiros');
 refuses(()=>b.query(db,{table:'profiles',action:'update',values:{perfil:'administrador'},filters:[{column:'id',op:'eq',value:consult.id}]}),/acesso/,'Autoescalada impedida');
 db.profile=admin;const joined=b.query(db,{table:'chamados',action:'select',columns:'id,veiculo:veiculos!chamados_veiculo_id_fkey(placa),solicitante:profiles!chamados_solicitante_profiles_fkey(nome)',filters:[{column:'id',op:'eq',value:ticket}],single:'required'});ok(joined.data.veiculo.placa==='ABC1D23'&&joined.data.solicitante.nome==='comercial','Junções preservam vínculos');

@@ -102,7 +102,15 @@ function test(value,op,arg){
  if(op==='eq')return value===arg||value!=null&&arg!=null&&String(value)===String(arg);
  if(op==='neq')return value!=null&&!test(value,'eq',arg);
  if(op==='is')return arg==null?value==null:value===arg;
- if(op==='in'){let vals=Array.isArray(arg)?arg:String(arg).replace(/^\(|\)$/g,'').split(',');return vals.some(x=>test(value,'eq',x));}
+ if(op==='in'){
+  let vals=arg;
+  if(!Array.isArray(vals)){
+   const text=String(arg).trim().replace(/^\(|\)$/g,'');
+   try{vals=JSON.parse('['+text+']');}
+   catch{vals=text?text.split(',').map(v=>v.trim()):[];}
+  }
+  return vals.some(x=>test(value,'eq',x));
+ }
  if(op==='ilike'||op==='like'){const escaped=String(arg).replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/%/g,'.*').replace(/_/g,'.');return value!=null&&new RegExp('^'+escaped+'$',op==='ilike'?'i':'').test(String(value));}
  if(op==='not.is')return !test(value,'is',arg);
  if(op.startsWith('not.'))return value!=null&&!test(value,op.slice(4),arg);
