@@ -67,8 +67,22 @@ db.profile=admin;const joined=b.query(db,{table:'chamados',action:'select',colum
 const testCases=['UNITARIO','LOTE_3','TRAVADO','TRANSFERENCIA_ATRASADA'];
 db.profile=admin;
 for(const cenario of testCases){const result=b.demo(db,{p_cenario:cenario});ok(result.veiculos.length>0,'Cenário '+cenario);}
+const cleanupVehicle=db.all('veiculos').find(v=>v.demonstracao&&v.status_veiculo==='EM_NEGOCIACAO');
+run('solicitar_orcamento',{p_veiculo:cleanupVehicle.id,p_fotos:[{url:'foto-limpeza'}]},admin);
+const cleanupEquipmentTicket=db.all('chamados').find(c=>c.veiculo_id===cleanupVehicle.id&&c.tipo==='RETIRADA_EMBARCADOS');
+const cleanupEquipmentItems=db.all('embarcado_itens').filter(i=>i.chamado_id===cleanupEquipmentTicket.id);
+ok(cleanupEquipmentItems.length===6,'Cenário de limpeza inclui seis equipamentos vinculados por chamado_id');
+const cleanupPhoto=b.insert(db,'anexos',{entidade_tipo:'embarcado_item',entidade_id:cleanupEquipmentItems[0].id,arquivo_url:'equipamento-teste',tipo:'FOTO'});
+b.insert(db,'embarcado_item_anexos',{embarcado_item_id:cleanupEquipmentItems[0].id,anexo_id:cleanupPhoto.id});
+const retainedEquipmentIds=db.all('embarcado_itens').filter(i=>!cleanupEquipmentItems.includes(i)).map(i=>i.id);
 const prev=b.previewCleanup(db);ok(prev.veiculos===7,'Prévia distingue sete veículos de demonstração do veículo real');
 const cleanup=b.cleanup(db,{confirmacao:'APAGAR TESTES'});ok(cleanup.registros.veiculos===7&&db.all('veiculos').length===1,'Limpeza preserva o veículo real');
+ok(!db.all('embarcado_itens').some(i=>i.chamado_id===cleanupEquipmentTicket.id),'Limpeza segue a chave alternativa do pai e remove seus equipamentos');
+ok(!db.all('embarcado_item_anexos').some(i=>cleanupEquipmentItems.some(x=>x.id===i.embarcado_item_id))&&!db.find('anexos',cleanupPhoto.id),'Limpeza remove os vínculos e a evidência dos equipamentos fictícios');
+ok(retainedEquipmentIds.every(id=>db.find('embarcado_itens',id)),'Limpeza mantém os equipamentos do veículo real');
+ok(db.find('chamado_embarcados_info',equipment.id,'chamado_id'),'Limpeza preserva a linha sem coluna id do chamado real');
+const brokenAfterCleanup=[];for(const [table,columns]of Object.entries(b.model))for(const row of db.all(table))for(const [key,def]of Object.entries(columns))if(def.ref&&row[key]!=null&&b.model[def.ref[0]]&&!db.find(def.ref[0],row[key],def.ref[1]))brokenAfterCleanup.push(table+'.'+key);
+ok(brokenAfterCleanup.length===0,'Limpeza preserva todas as referências restantes da base');
 const other=b.insert(db,'profiles',{id:randomUUID(),email:'outro@example.com',nome:'Outro',perfil:'comercial',role:'COMERCIAL',area:'comercial'});
 db.profile=other;ok(!b.canRead(db,'oportunidades',db.need('oportunidades',opp)),'Carteira comercial isolada');
 db.profile=admin;

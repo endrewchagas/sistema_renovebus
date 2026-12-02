@@ -51,7 +51,7 @@ Consultas simultâneas da interface são agrupadas para reduzir chamadas e abert
 
 ## Transferência para a conta corporativa
 
-Transfira ou copie o projeto e a pasta completa, incluindo os dois arquivos de aplicação, cinco bases e evidências. Copiar apenas o projeto Apps Script não copia suas dependências do Drive. Atualize os IDs nas propriedades quando a transferência for feita por cópias, configure o e-mail do administrador corporativo e autorize os serviços usando a conta corporativa.
+Para sair da conta pessoal para uma conta corporativa Workspace, use cópias pertencentes à conta corporativa, seguindo [TRANSFERENCIA_CORPORATIVA.md](docs/TRANSFERENCIA_CORPORATIVA.md). Leve o projeto e a pasta completa, incluindo os dois arquivos de aplicação, cinco bases e evidências. Copiar apenas o projeto Apps Script não copia suas dependências do Drive. Atualize os IDs nas propriedades quando a transferência for feita por cópias, configure o e-mail do administrador corporativo e autorize os serviços usando a conta corporativa.
 
 Execute a inicialização, confirme o diagnóstico e crie a implantação corporativa. Se a implantação executar como o usuário que acessa, os participantes precisam ter permissão nos arquivos de dados correspondentes. Se usar execução pelo proprietário em um domínio Workspace, valide a identificação da conta em cada perfil antes de liberar o acesso. A aplicação recusa sessões sem identidade Google disponível.
 
@@ -59,7 +59,7 @@ Os gatilhos devem ser instalados pela conta que continuará responsável pelo am
 
 ## Verificação final da migração
 
-Foram aprovadas 40 verificações locais e 24 verificações no Google, com um cenário explicitamente fictício: cadastro, orçamento, proposta, documentação, multas, sinal e quitação simulados, preparação, retirada de embarcados, contrato de teste, nota fiscal de teste, checklist, entrega e transferência. A conferência inclui leitura após gravação nas planilhas e releitura dos arquivos privados. O relatório detalhado fica na pasta privada de código e recuperação.
+Foram aprovadas 46 verificações locais e 24 verificações no Google, com um cenário explicitamente fictício: cadastro, orçamento, proposta, documentação, multas, sinal e quitação simulados, preparação, retirada de embarcados, contrato de teste, nota fiscal de teste, checklist, entrega e transferência. A conferência inclui leitura após gravação nas planilhas e releitura dos arquivos privados. O relatório detalhado fica na pasta privada de código e recuperação.
 
 As verificações de papéis exercitam as regras do servidor com atores em memória; não substituem o primeiro acesso de cada integrante real da equipe. Não foram cadastradas pessoas fictícias para satisfazer o painel de prontidão, nem preenchidos parâmetros empresariais desconhecidos.
 
@@ -77,7 +77,7 @@ Leitores podem executar em paralelo. A versão global e o indicador de transaç�
 
 `apps-script/Desempenho.gs` permite ativar uma versão candidata e registrar uma comparação no próprio Google. Configure as propriedades `RB_NEXT_RUNTIME_FILE`, `RB_NEXT_RUNTIME_SHA256` e `RB_NEXT_HTML_FILE` antes da execução pelo proprietário. A rotina confere a assinatura, mantém a versão anterior para recuperação e valida uma gravação com o mesmo nome do administrador, sem criar novos registros de demonstração. Não é chamada pela interface nem pelo acionador; exige a conta proprietária.
 
-Além das 40 verificações de regras e do diário, os testes cobrem cache e invalidação, leitores concorrentes, autorização fresca, recuperação de cache indisponível, agrupamento de fotos e RPCs e renovação de perfil. O relatório de tempos do ambiente fica privado no Drive.
+Além das 46 verificações de regras e do diário, os testes cobrem cache e invalidação, leitores concorrentes, autorização fresca, recuperação de cache indisponível, agrupamento de fotos e RPCs e renovação de perfil. O relatório de tempos do ambiente fica privado no Drive.
 
 Medição no Google em 01/12/2026, no mesmo lote de sete consultas e com os mesmos totais de registros: 4.513 ms antes, 3.543 ms na primeira leitura otimizada e 388 ms na repetição com cache. É uma amostra de processamento no servidor, sem o tempo de carregamento do código, rede, transferência da interface e renderização; não representa todas as operações. A gravação e releitura também foram conferidas no Google.
 
@@ -102,3 +102,9 @@ npm run test:interface
 ```
 
 Esse teste confere os dois descompactadores, cache estático, escape do bootstrap, isolamento entre sessões, integridade do runtime e recuperação de itens expulsos do cache. Os testes de navegação também conferem a proteção contra resposta antiga após uma gravação.
+
+## Encerramento da entrega
+
+A entrega está registrada em [ENTREGA_TECNICA.md](docs/ENTREGA_TECNICA.md). O ambiente pessoal permanece privado; a implantação corporativa e o primeiro acesso das contas reais são a etapa operacional pendente da empresa. O encerramento não cria funcionalidades além do projeto validado. O procedimento de backup, limites e recuperação está em [OPERACAO_E_RECUPERACAO.md](docs/OPERACAO_E_RECUPERACAO.md).
+
+`npm run audit:release`, depois do build, confere as chamadas RPC presentes no pacote publicado, a correspondência das 51 tabelas e a ausência de endpoints e stubs legados. Não altera bases nem cria dados fictícios.

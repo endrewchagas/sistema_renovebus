@@ -1,6 +1,6 @@
 # RenoveBus no Google Apps Script
 
-Consulte [README_APPS_SCRIPT.md](README_APPS_SCRIPT.md) para a arquitetura, compilação, testes e instalação do sistema migrado. O código original e as migrações SQL foram mantidos como referência. A distribuição Apps Script usa a conta Google, Google Sheets e arquivos privados no Drive.
+A migração técnica foi concluída no ambiente pessoal privado. Consulte [a entrega técnica](docs/ENTREGA_TECNICA.md), [o guia de operação](docs/OPERACAO_E_RECUPERACAO.md), [a implantação corporativa](docs/TRANSFERENCIA_CORPORATIVA.md) e [README_APPS_SCRIPT.md](README_APPS_SCRIPT.md) para arquitetura, compilação e testes. O código original e as migrações SQL foram mantidos como referência. A distribuição Apps Script usa a conta Google, Google Sheets e arquivos privados no Drive.
 
 # Welcome to your Lovable project
 

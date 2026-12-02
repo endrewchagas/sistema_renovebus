@@ -44,17 +44,23 @@ function cleanupSelection(db){
  const marked=new Set(db.all('veiculos').filter(v=>v.demonstracao).map(v=>v.id)),opIds=new Set(),mixed=[];
  for(const op of db.all('oportunidades')){const vs=where(db,'oportunidade_veiculos','oportunidade_id',op.id);if(vs.some(v=>marked.has(v.veiculo_id))){if(vs.every(v=>marked.has(v.veiculo_id)))opIds.add(op.id);else mixed.push(op.codigo);}}
  const selection={};for(const t of Object.keys(model))selection[t]=new Set();
- selection.veiculos=marked;selection.oportunidades=opIds;
+ selection.veiculos=new Set(db.all('veiculos').filter(v=>marked.has(v.id)));selection.oportunidades=new Set(db.all('oportunidades').filter(o=>opIds.has(o.id)));
  for(const c of db.all('clientes')){
   const interests=where(db,'cliente_interesses','cliente_id',c.id),ops=db.all('oportunidades').filter(o=>o.cliente_id===c.id||o.cliente_nome===c.nome);
-  if((interests.length||ops.some(o=>opIds.has(o.id)))&&!interests.some(i=>!marked.has(i.veiculo_id))&&!ops.some(o=>!opIds.has(o.id)))selection.clientes.add(c.id);
+  if((interests.length||ops.some(o=>opIds.has(o.id)))&&!interests.some(i=>!marked.has(i.veiculo_id))&&!ops.some(o=>!opIds.has(o.id)))selection.clientes.add(c);
  }
  let changed=true;while(changed){changed=false;
   for(const [t,cols]of Object.entries(model))if(!structure.modules.parametros.tabelas.includes(t)&&!structure.modules.acessos.tabelas.includes(t)&&t!=='codigo_sequencia')for(const r of db.all(t)){
-   if(selection[t].has(r.id))continue;
-   const linked=Object.entries(cols).some(([k,c])=>c.ref&&selection[c.ref[0]]?.has(r[k]));
-   const entity=r.entidade_id&&Object.values(selection).some(s=>s.has(r.entidade_id));
-   if(linked||entity){selection[t].add(r.id);changed=true;}
+   if(selection[t].has(r))continue;
+   const linked=Object.entries(cols).some(([k,c])=>{
+    if(!c.ref||!selection[c.ref[0]])return false;
+    const [parent,key]=c.ref;
+    // Keep row identities: info tables have chamado_id as their primary key,
+    // not id. Then follow the exact column declared by the foreign key.
+    return r[k]!=null&&db.all(parent).some(p=>selection[parent].has(p)&&p[key]===r[k]);
+   });
+   const entity=r.entidade_id&&Object.values(selection).some(s=>[...s].some(p=>p.id===r.entidade_id));
+   if(linked||entity){selection[t].add(r);changed=true;}
   }
  }
  return {selection,mixed};
@@ -64,8 +70,8 @@ export function previewCleanup(db){
 }
 export function cleanup(db,p){
  db.requireRole([]);check((p.confirmacao||p.p_confirmacao)==='APAGAR TESTES','Digite APAGAR TESTES para confirmar.');const {selection,mixed}=cleanupSelection(db);check(!mixed.length,'Existem oportunidades mistas com veículos reais: '+mixed.join(', '));
- const result=previewCleanup(db);db.trashPaths=db.all('anexos').filter(a=>selection.anexos.has(a.id)).map(a=>({bucket:a.bucket,path:a.arquivo_url}));
- for(const [t,ids]of Object.entries(selection))if(ids.size)remove(db,t,db.all(t).filter(r=>ids.has(r.id)));
+ const result=previewCleanup(db);db.trashPaths=db.all('anexos').filter(a=>selection.anexos.has(a)).map(a=>({bucket:a.bucket,path:a.arquivo_url}));
+ for(const [t,ids]of Object.entries(selection))if(ids.size)remove(db,t,db.all(t).filter(r=>ids.has(r)));
  audit(db,'sistema',uuid(),'LIMPEZA_DEMONSTRACAO',null,null,JSON.stringify(result));
  return {registros:result,arquivos:{previstos:db.trashPaths.length,encontrados:0,ausentes_antes:0,removidos:0,orfaos:[],falhas:[]}};
 }
