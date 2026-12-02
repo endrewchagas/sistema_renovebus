@@ -234,6 +234,8 @@ export function useProfileSessionSync() {
     const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === "SIGNED_OUT") {
         clearCachedProfile();
+        void qc.cancelQueries();
+        qc.clear();
         qc.setQueryData(["profile"], null);
         qc.removeQueries({ queryKey: ["profile"] });
         // Sessão expirada durante o uso: leva ao login preservando a rota atual.

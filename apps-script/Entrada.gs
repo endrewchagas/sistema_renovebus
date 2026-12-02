@@ -5,12 +5,7 @@ function doGet() {
     return HtmlService.createHtmlOutput('<p>Ambiente aguardando inicialização pelo administrador.</p>');
   }
   let html = carregarTextoPrivadoRenoveBus_(p.getProperty('RB_HTML_FILE'), p.getProperty('RB_HTML_SHA256'));
-  // Only the current Google identity is embedded, never a cached user's HTML.
-  if (html.includes('<!--RB_BOOTSTRAP-->')) {
-    const session = carregarSistemaRenoveBus_().readBatch([{op:'session'}])[0];
-    const data = JSON.stringify({session:session}).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
-    html = html.replace('<!--RB_BOOTSTRAP-->', () => '<script id="rb-bootstrap" type="application/json">' + data + '</script>');
-  }
+  html = html.replace('<!--RB_BOOTSTRAP-->', '');
   return HtmlService.createHtmlOutput(html)
     .setTitle('Workflow de Venda de Veículos Desmobilizados')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');

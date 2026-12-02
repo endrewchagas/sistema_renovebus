@@ -2,7 +2,7 @@
 
 ## Primeiro uso
 
-Abra o `/exec` com a conta Google autorizada. Não execute novamente o criador de bancos nem recadastre o administrador a cada uso. Na migração atual, a sessão é Google; o aplicativo não cria nem redefine a senha da conta Google.
+Abra o `/exec` e entre com o e-mail e a senha da aplicação. Na configuração inicial, somente o proprietário Google pode definir a credencial do administrador existente; veja [LOGIN.md](../apps-script/LOGIN.md). Não execute novamente o criador de bancos. As senhas Google não são alteradas.
 
 A sequência operacional segue o projeto original:
 
@@ -21,7 +21,7 @@ O seletor **Ver como** serve para conferência visual do administrador e bloquei
 
 ## Rotina do administrador
 
-- Cadastre e desative acessos por e-mail Google, mantendo pelo menos um administrador ativo.
+- Cadastre contas com senha inicial, defina seus perfis e desative acessos na área Usuários, mantendo pelo menos um administrador ativo.
 - Confira Prontidão, unidades, UFs e parâmetros antes da entrada da equipe.
 - O sino reúne notificações internas. A rotina horária trata SLAs e alertas de transferência.
 - Em Execuções no Apps Script, confira falhas do acionador e dos acessos web.
@@ -31,6 +31,8 @@ O seletor **Ver como** serve para conferência visual do administrador e bloquei
 ## Backup
 
 `prepararEncerramentoRenoveBus`, executada pelo proprietário no editor, salva um JSON privado com as abas dos cinco módulos e calcula a prévia de demonstração, sem apagar registros. Gere uma cópia antes de migrações, importações extensas ou alterações operacionais relevantes.
+
+As credenciais e sessões ficam nas propriedades privadas do projeto (`RB_AUTH_*`) e não integram o backup das 51 tabelas. Preserve essa configuração separadamente e com acesso restrito; nunca a publique no repositório. Se ela for perdida, é necessário um procedimento de recuperação pelo proprietário e novas senhas.
 
 Esse JSON é backup dos dados tabulares. Ele **não contém os bytes das fotos e PDFs**, nem cria um agendamento de backups. As evidências e o código precisam ser conservados na pasta do projeto conforme a política da empresa. A rotina horária existente é de alertas, não de backup.
 

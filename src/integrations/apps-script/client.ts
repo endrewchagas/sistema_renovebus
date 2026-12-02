@@ -7,8 +7,12 @@ const listeners = new Set<(event:string,session:any)=>void>();
 let sessionPromise:Promise<any>|null=null;
 let signedOut=false;
 let sessionAt=0;
-let bootSession:Result|null=null;
-try{if(typeof document!=='undefined'){const el=document.getElementById('rb-bootstrap');if(el){bootSession=JSON.parse(el.textContent||'{}').session||null;el.remove();}}}catch{/* Older deployments use the normal Google session call. */}
+const TOKEN_KEY='rb.session.v1';
+let token='';
+try{token=sessionStorage.getItem(TOKEN_KEY)||'';}catch{}
+function saveToken(value:string){token=value;try{if(value)sessionStorage.setItem(TOKEN_KEY,value);else sessionStorage.removeItem(TOKEN_KEY);}catch{}}
+function expire(){saveToken('');sessionPromise=null;sessionAt=0;clearReads();listeners.forEach(fn=>fn('SIGNED_OUT',null));}
+function checked(result:Result,usedToken:string){if(result.error?.code==='UNAUTHENTICATED'&&usedToken===token)expire();return result;}
 let readEpoch=0;
 export const readGeneration=()=>readEpoch;
 const readResults=new Map<string,{until:number,value:Result}>();
@@ -49,11 +53,11 @@ function flush(){
   .withFailureHandler((e:any)=>batch.forEach(x=>x.reject(new Error(e?.message||String(e)))))
   .laudoConsultas(batch.map(x=>x.request));
 }
-function enqueue(request:any):Promise<Result>{return new Promise((resolve,reject)=>{
- queue.push({request,resolve,reject});if(!timer)timer=setTimeout(flush,8);
-});}
+function enqueue(request:any):Promise<Result>{const usedToken=token;return new Promise<Result>((resolve,reject)=>{
+ queue.push({request:{...request,token:usedToken},resolve,reject});if(!timer)timer=setTimeout(flush,8);
+}).then(r=>checked(r,usedToken));}
 export function call(request:any):Promise<Result>{
- const id=crypto.randomUUID();
+ const id=crypto.randomUUID(),usedToken=token;
  const writing=request.op==='query'?request.query.action!=='select':request.op==='rpc'?!readRpc.has(request.name):request.op==='storage'?['upload','remove'].includes(request.action):request.op==='admin'?request.action!=='list':['import','cleanup'].includes(request.op);
  if(writing&&modoVisualizacaoAtivo())return Promise.resolve({data:null,error:{message:'Modo de visualização: ações de escrita estão bloqueadas.'}});
  if(request.op==='session'||request.op==='query'&&request.query.action==='select'||request.op==='storage'&&request.action==='read'||request.op==='rpc'&&readRpc.has(request.name))return read(request);
@@ -61,7 +65,7 @@ export function call(request:any):Promise<Result>{
  return new Promise((resolve,reject)=>{
   const run=window.google?.script?.run;
   if(!run){reject(new Error('Abra este sistema pelo endereço da implantação do Apps Script.'));return;}
-  run.withSuccessHandler((value:any)=>{if(writing){clearReads();if(request.op==='admin'||request.op==='query'&&request.query.table==='profiles'){sessionPromise=null;sessionAt=0;}}resolve(value);}).withFailureHandler((e:any)=>{if(writing)clearReads();reject(new Error(e?.message||String(e)));}).laudoApi({...request,requestId:id});
+  run.withSuccessHandler((value:any)=>{if(writing){clearReads();if(request.op==='admin'||request.op==='query'&&request.query.table==='profiles'){sessionPromise=null;sessionAt=0;}}resolve(checked(value,usedToken));}).withFailureHandler((e:any)=>{if(writing)clearReads();reject(new Error(e?.message||String(e)));}).laudoApi({...request,requestId:id,token:usedToken});
  });
 }
 class Query implements PromiseLike<Result>{
@@ -90,9 +94,8 @@ class Query implements PromiseLike<Result>{
  }
 }
 async function session(){
- if(signedOut)return null;
- const initial=bootSession;bootSession=null;
- sessionPromise??=(initial?Promise.resolve(initial):call({op:'session'})).then(r=>{if(r.error)throw new Error(r.error.message);sessionAt=Date.now();return r.data;}).catch(e=>{sessionPromise=null;throw e;});
+ if(signedOut||!token)return null;
+ sessionPromise??=call({op:'session'}).then(r=>{if(r.error){if(r.error.code==='UNAUTHENTICATED')return null;throw new Error(r.error.message);}sessionAt=Date.now();return r.data;}).catch(e=>{sessionPromise=null;throw e;});
  return sessionPromise;
 }
 async function dataUrl(file:Blob){return new Promise<string>((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=reject;reader.readAsDataURL(file);});}
@@ -123,9 +126,11 @@ export const supabase:any={
   getUser:async()=>({data:{user:(await session())?.user||null},error:null}),
   refreshSession:async()=>{sessionPromise=null;clearReads();return {data:{session:await session()},error:null};},
   onAuthStateChange:(fn:any)=>{listeners.add(fn);return {data:{subscription:{unsubscribe:()=>listeners.delete(fn)}}};},
-  signInWithPassword:async()=>{signedOut=false;sessionPromise=null;const s=await session();listeners.forEach(fn=>fn('SIGNED_IN',s));return {data:{session:s},error:null};},
-  signOut:async()=>{signedOut=true;sessionPromise=null;bootSession=null;clearReads();listeners.forEach(fn=>fn('SIGNED_OUT',null));return {error:null};},
-  updateUser:async({email}:any)=>{const s=await session();return {data:{user:s?.user},error:email&&email!==s?.user?.email?{message:'O e-mail de acesso é o da conta Google. Troque de conta no Google para usar outro endereço.'}:null};},
-  resetPasswordForEmail:async()=>({error:{message:'A senha é gerenciada pela sua conta Google.'}}),
+  setupStatus:()=>call({op:'auth',action:'status'}),
+  setupAdmin:async(args:any)=>{const bytes=crypto.getRandomValues(new Uint8Array(32));return call({op:'auth',action:'setup',args:{...args,secret:Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('')}});},
+  signInWithPassword:async(args:any)=>{const r=await call({op:'auth',action:'login',args});if(r.error)return {data:{session:null},error:r.error};clearReads();saveToken(r.data.access_token);signedOut=false;sessionAt=Date.now();sessionPromise=Promise.resolve(r.data);listeners.forEach(fn=>fn('SIGNED_IN',r.data));return {data:{session:r.data},error:null};},
+  signOut:async()=>{try{if(token)await call({op:'auth',action:'logout'});}finally{signedOut=true;expire();}return {error:null};},
+  updateUser:async({email}:any)=>{const s=await session();return {data:{user:s?.user},error:email&&email!==s?.user?.email?{message:'Solicite ao administrador a alteração do e-mail de acesso.'}:null};},
+  resetPasswordForEmail:async()=>({error:{message:'Solicite ao administrador a redefinição da senha de acesso.'}}),
  },
 };

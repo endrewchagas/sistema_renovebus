@@ -1,3 +1,4 @@
+import {setPassword,revoke} from './auth.js';
 import {check,uuid,now,today,addDays,sum,round,model,structure,clone} from './core.js';
 import {insert,update,remove,one,where,byId,audit} from './data.js';
 import {code,completeQuote,openTransfer,propose} from './workflow.js';
@@ -7,10 +8,13 @@ export function admin(db,action,p){
  if(action==='list')return db.all('profiles').filter(p=>!JSON.parse(PropertiesService.getScriptProperties().getProperty('RB_REMOVED_USERS')||'[]').includes(p.id));
  const map={ADMIN:'administrador',COMERCIAL:'comercial',GERENTE_COMERCIAL:'gerente_comercial',DIRETORIA:'diretoria',MANUTENCAO:'manutencao',DOCUMENTACAO:'documentacao',MULTAS_DEBITOS:'multas_debitos',FINANCEIRO:'financeiro',CONSULTA:'consulta'};
  if(action==='create'){
+  check(db.all('profiles').length<150,'Limite de 150 contas neste ambiente.');
   const email=String(p.email||'').trim().toLowerCase();check(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email),'E-mail inválido.');check(String(p.nome_completo||'').trim().length>=2,'Informe o nome completo.');check(map[p.role],'Perfil inválido.');
-  const r=insert(db,'profiles',{id:uuid(),email,nome_completo:p.nome_completo.trim(),nome:p.nome_completo.trim(),role:p.role,perfil:map[p.role],area:p.role==='ADMIN'?'admin':p.role==='GERENTE_COMERCIAL'?'comercial':p.role.toLowerCase(),ativo:true});audit(db,'usuario',r.id,'criacao','perfil',null,r.perfil);return {id:r.id};
+  check(!db.all('profiles').some(u=>String(u.email).toLowerCase()===email),'Já existe um usuário com este e-mail.');
+  const credentialId=uuid();setPassword(credentialId,p.password);
+  const r=insert(db,'profiles',{id:credentialId,email,nome_completo:p.nome_completo.trim(),nome:p.nome_completo.trim(),role:p.role,perfil:map[p.role],area:p.role==='ADMIN'?'admin':p.role==='GERENTE_COMERCIAL'?'comercial':p.role.toLowerCase(),ativo:true});audit(db,'usuario',r.id,'criacao','perfil',null,r.perfil);return {id:r.id};
  }
- if(action==='reset')throw new Error('O acesso usa a conta Google. A senha deve ser administrada em Minha Conta Google.');
+ if(action==='reset'){const r=byId(db,'profiles',p.id);setPassword(r.id,p.password);audit(db,'usuario',r.id,'REDEFINICAO_SENHA',null,null,null);return {ok:true};}
  const r=byId(db,'profiles',p.id),patch={};
  if(p.role!==undefined){check(map[p.role],'Perfil inválido.');patch.role=p.role;patch.perfil=map[p.role];patch.area=p.role==='ADMIN'?'admin':p.role==='GERENTE_COMERCIAL'?'comercial':p.role.toLowerCase();}
  if(p.ativo!==undefined)patch.ativo=p.ativo;
@@ -18,7 +22,7 @@ export function admin(db,action,p){
  if(p.unidade!==undefined)patch.unidade=String(p.unidade||'').trim()||null;
  if(action==='delete'){check(r.id!==db.profile.id,'Você não pode excluir a própria conta.');patch.ativo=false;}
  if(r.perfil==='administrador'&&r.ativo&&(patch.ativo===false||patch.perfil&&patch.perfil!=='administrador'))check(db.all('profiles').filter(p=>p.perfil==='administrador'&&p.ativo).length>1,'Mantenha ao menos um administrador ativo.');
- check(['delete','update'].includes(action),'Ação administrativa inválida.');update(db,'profiles',r,patch);audit(db,'usuario',r.id,action==='delete'?'exclusao_acesso':'alteracao','perfil',null,JSON.stringify(patch));
+ check(['delete','update'].includes(action),'Ação administrativa inválida.');if(patch.ativo===false||patch.perfil&&patch.perfil!==r.perfil)revoke(r.id);update(db,'profiles',r,patch);audit(db,'usuario',r.id,action==='delete'?'exclusao_acesso':'alteracao','perfil',null,JSON.stringify(patch));
  if(action==='delete'){const props=PropertiesService.getScriptProperties(),ids=JSON.parse(props.getProperty('RB_REMOVED_USERS')||'[]');ids.push(r.id);props.setProperty('RB_REMOVED_USERS',JSON.stringify(ids));}
  return {ok:true,reautenticar:false};
 }

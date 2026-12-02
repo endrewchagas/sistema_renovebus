@@ -88,6 +88,8 @@ function AdminUsuariosPage() {
     enabled: profile?.perfil === "administrador",
   });
 
+  const [resetTarget,setResetTarget]=useState<string|null>(null);
+  const [resetPassword,setResetPassword]=useState("");
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({
     nome_completo: "",
@@ -279,10 +281,10 @@ function AdminUsuariosPage() {
                   variant="outline"
                   className="h-11 w-full"
                   onClick={() => {
-                    toast.info("A senha é gerenciada pela conta Google do usuário.");
+                    setResetTarget(u.id);setResetPassword("");
                   }}
                 >
-                  Senha da conta Google
+                  Redefinir senha
                 </Button>
                 <Button
                   variant="destructive"
@@ -424,10 +426,10 @@ function AdminUsuariosPage() {
                         variant="outline"
                         className="h-10"
                         onClick={() => {
-                          toast.info("A senha é gerenciada pela conta Google do usuário.");
+                          setResetTarget(u.id);setResetPassword("");
                         }}
                       >
-                        Senha da conta Google
+                        Redefinir senha
                       </Button>
                       <Button
                         variant="destructive"
@@ -483,13 +485,17 @@ function AdminUsuariosPage() {
 
 
 
+      <Dialog open={!!resetTarget} onOpenChange={v=>{if(!v){setResetTarget(null);setResetPassword("");}}}>
+        <DialogContent><DialogHeader><DialogTitle>Redefinir senha</DialogTitle><DialogDescription>A nova senha encerrará todas as sessões desta conta.</DialogDescription></DialogHeader>
+        <Label htmlFor="reset-password">Nova senha</Label><Input id="reset-password" type="password" autoComplete="new-password" minLength={8} maxLength={128} value={resetPassword} onChange={e=>setResetPassword(e.target.value)}/>
+        <DialogFooter><Button variant="outline" onClick={()=>setResetTarget(null)}>Cancelar</Button><Button disabled={mReset.isPending||resetPassword.length<8} onClick={()=>{if(resetTarget)mReset.mutate({id:resetTarget,password:resetPassword},{onSuccess:()=>{setResetTarget(null);setResetPassword("");}});}}>Salvar senha</Button></DialogFooter></DialogContent>
+      </Dialog>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Novo usuário</DialogTitle>
             <DialogDescription>
-              Cria a conta de acesso ao sistema e define o perfil e a unidade do usuário. Ele
-              recebe um e-mail para definir a senha.
+              Cria a conta e define seu perfil. Informe a senha inicial ao usuário por um canal privado.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
@@ -510,7 +516,7 @@ function AdminUsuariosPage() {
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
               />
             </div>
-            <p className="text-sm text-muted-foreground">O acesso será feito pela conta Google cadastrada. A senha é gerenciada pelo Google.</p>
+            <div><Label htmlFor="new-password">Senha inicial</Label><Input id="new-password" type="password" autoComplete="new-password" minLength={8} maxLength={128} value={form.password} onChange={e=>setForm({...form,password:e.target.value})}/><p className="text-xs text-muted-foreground mt-1">De 8 a 128 caracteres.</p></div>
             <div>
               <Label htmlFor={`${uid}-perfil`}>Perfil</Label>
               <Select
@@ -539,7 +545,7 @@ function AdminUsuariosPage() {
               disabled={
                 mCreate.isPending ||
                 !form.email ||
-                form.nome_completo.length < 2
+                form.nome_completo.length < 2 || form.password.length < 8
               }
             >
               {mCreate.isPending ? "Criando…" : "Criar"}

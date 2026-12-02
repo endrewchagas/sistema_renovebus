@@ -1,5 +1,7 @@
 # Implantação na conta corporativa
 
+A migração corporativa está adiada por decisão do usuário. A versão atual já usa login próprio; consulte [LOGIN.md](../apps-script/LOGIN.md). As instruções de identidade Google abaixo descrevem a implantação anterior e devem ser revisadas antes de qualquer corte: os usuários da aplicação serão identificados pelo token verificado, e as credenciais privadas não estão nas planilhas. Não executar este roteiro automaticamente.
+
 ## Decisão de implantação
 
 Use cópias pertencentes à conta corporativa. O Google informa que não permite a transferência direta de propriedade de uma conta pessoal para uma conta de trabalho ou escola. A implantação corporativa deve ser criada pela conta que continuará responsável pelo aplicativo.

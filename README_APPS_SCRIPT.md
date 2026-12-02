@@ -24,7 +24,7 @@ O projeto Apps Script contém `Entrada.gs`, o manifesto `appsscript.json` e prop
 
 ## Autenticação e arquivos
 
-A identidade é a conta Google da sessão, confrontada com um perfil ativo cadastrado na base. O cliente nunca escolhe o usuário autenticado nem concede privilégios. O administrador pode cadastrar os e-mails Google autorizados e seus perfis. Senhas são gerenciadas pelo Google. A remoção de um acesso mantém seu histórico de autoria e desativa a autorização.
+O acesso à aplicação usa e-mail e senha próprios, com sessões verificadas no servidor e perfil ativo na base. Somente o administrador cria contas, redefine senhas e escolhe perfis. A conta Google proprietária é usada na primeira configuração e na manutenção do ambiente. Consulte [LOGIN.md](apps-script/LOGIN.md). A remoção de acesso mantém a autoria histórica e revoga as sessões.
 
 Entre pelo endereço principal `/exec` da implantação e navegue pelos menus. A distribuição Google usa navegação em memória dentro do iframe, com o botão Voltar integrado ao histórico do aplicativo. Atualizar a aba retorna à entrada; o Google não precisa recarregar o iframe a cada mudança de tela.
 
@@ -53,7 +53,7 @@ Consultas simultâneas da interface são agrupadas para reduzir chamadas e abert
 
 Para sair da conta pessoal para uma conta corporativa Workspace, use cópias pertencentes à conta corporativa, seguindo [TRANSFERENCIA_CORPORATIVA.md](docs/TRANSFERENCIA_CORPORATIVA.md). Leve o projeto e a pasta completa, incluindo os dois arquivos de aplicação, cinco bases e evidências. Copiar apenas o projeto Apps Script não copia suas dependências do Drive. Atualize os IDs nas propriedades quando a transferência for feita por cópias, configure o e-mail do administrador corporativo e autorize os serviços usando a conta corporativa.
 
-Execute a inicialização, confirme o diagnóstico e crie a implantação corporativa. Se a implantação executar como o usuário que acessa, os participantes precisam ter permissão nos arquivos de dados correspondentes. Se usar execução pelo proprietário em um domínio Workspace, valide a identificação da conta em cada perfil antes de liberar o acesso. A aplicação recusa sessões sem identidade Google disponível.
+Execute a inicialização, confirme o diagnóstico e crie a implantação corporativa. Se a implantação executar como o usuário que acessa, os participantes precisam ter permissão nos arquivos de dados correspondentes. Para usar as contas próprias do sistema com bases privadas, a implantação deverá executar como proprietário e ter uma audiência apropriada, após autorização de liberação. A aplicação recusa chamadas sem token válido e perfil ativo. A migração corporativa está adiada até a conclusão do projeto.
 
 Os gatilhos devem ser instalados pela conta que continuará responsável pelo ambiente. Compare o fluxo completo no novo endereço antes de encerrar o ambiente pessoal. Essa transferência não exige alterar o layout ou as regras de venda.
 
@@ -101,7 +101,7 @@ Verificação adicional depois do build:
 npm run test:interface
 ```
 
-Esse teste confere os dois descompactadores, cache estático, escape do bootstrap, isolamento entre sessões, integridade do runtime e recuperação de itens expulsos do cache. Os testes de navegação também conferem a proteção contra resposta antiga após uma gravação.
+Esse teste confere os dois descompactadores, cache estático sem autenticação automática por identidade Google, integridade do runtime e recuperação de itens expulsos do cache. Os testes de navegação também conferem a proteção contra resposta antiga após uma gravação.
 
 ## Encerramento da entrega
 

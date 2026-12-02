@@ -8,7 +8,7 @@ A migração para Apps Script, Google Sheets e Drive foi concluída no ambiente 
 |---|---|
 | Interface | Rotas originais, identidade JCA, navegação em memória e pacote compacto |
 | Banco | Cinco arquivos Sheets, 51 tabelas e parâmetros iniciais do projeto original |
-| Acesso | Conta Google, nove perfis previstos, autorização por operação e mascaramento financeiro |
+| Acesso | Login próprio por e-mail e senha, nove perfis, autorização no servidor e mascaramento financeiro |
 | Comercial | Clientes, veículos, interesses, negociação, propostas, alçadas e aprovações |
 | Manutenção | Fotos por chamado, rascunho, precificação, conclusão, revisão e preparação |
 | Áreas paralelas | Documentação, multas e débitos, financeiro e contrato |
@@ -32,7 +32,7 @@ As verificações com outros papéis usaram atores em memória sob a conta propr
 
 ## Versão entregue
 
-A implantação Google está na versão 3. O arquivo privado de configuração registra o commit, IDs e assinaturas exatas. O código continua no repositório; dados, e-mails e IDs particulares do ambiente não são publicados nele.
+A versão 4 acrescenta login e gestão de credenciais. A senha inicial deve ser definida pelo proprietário na tela da aplicação antes dos testes reais; a audiência continua privada. Veja [LOGIN.md](../apps-script/LOGIN.md). O arquivo privado de configuração registra o commit, IDs e assinaturas exatas. O código continua no repositório; dados, e-mails e IDs particulares do ambiente não são publicados nele.
 
 Para repetir a verificação do código:
 

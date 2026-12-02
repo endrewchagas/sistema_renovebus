@@ -196,6 +196,7 @@ export function mask(db,t,r){
 export function authorizeWrite(db,t,old,patch,action){
  const p=db.profile;
  if(t==='profiles'){
+  check(action==='update'&&old&&Object.keys(patch).every(k=>['nome','nome_completo','telefone','avatar_url','unidade'].includes(k)),'Gerencie credenciais e permissões de acesso na área Usuários.');
   if(p.perfil!=='administrador'){
    check(old?.id===p.id&&action==='update','Acesso restrito ao Administrador.');
    check(Object.keys(patch).every(k=>['nome','nome_completo','telefone','avatar_url','unidade'].includes(k)),'Alteração de acesso não permitida.');

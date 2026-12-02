@@ -20,9 +20,10 @@ const runtime='var RenoveBus={readBatch:function(){return [{data:{user:{id:Sessi
 props.set('RB_RUNTIME_SHA256',createHash('sha256').update(runtime).digest('hex'));
 const files={html:'<html><head><!--RB_BOOTSTRAP--></head><body></body></html>',runtime};
 const ctx=vm.createContext({console,Session:{getActiveUser:()=>({getEmail:()=>user})},PropertiesService:{getScriptProperties:()=>({getProperty:k=>props.get(k)})},CacheService:{getUserCache:()=>({get:k=>cache.get(k)||null,getAll:keys=>Object.fromEntries(keys.filter(k=>cache.has(k)).map(k=>[k,cache.get(k)])),putAll:obj=>Object.entries(obj).forEach(([k,v])=>cache.set(k,v)),put:(k,v)=>cache.set(k,v)})},DriveApp:{getFileById:id=>({getBlob:()=>{driveReads++;return {getDataAsString:()=>files[id]};}})},Utilities:{DigestAlgorithm:{SHA_256:'sha256'},Charset:{UTF_8:'UTF-8'},computeDigest:(_,s)=>[...createHash('sha256').update(s).digest()]},HtmlService:{createHtmlOutput:content=>({content,setTitle(){return this;},addMetaTag(){return this;}})}});
-vm.runInContext(entry,ctx);const first=ctx.doGet().content;assert.equal(driveReads,2);
-assert.ok(!first.includes('</script><script>unsafe'));const boot=JSON.parse(first.match(/type="application\/json">(.*?)<\/script>/s)[1]);assert.equal(boot.session.data.profile.nome,'</script><script>unsafe</script>');
-user='second@example.com';const second=ctx.doGet().content;assert.equal(driveReads,2);assert.ok(second.includes('second@example.com'));assert.ok(!second.includes('owner@example.com'));
+vm.runInContext(entry,ctx);const first=ctx.doGet().content;assert.equal(driveReads,1);
+assert.ok(!first.includes('rb-bootstrap'));assert.ok(!first.includes('owner@example.com'));
+user='second@example.com';const second=ctx.doGet().content;assert.equal(driveReads,1);assert.equal(first,second);
+ctx.carregarSistemaRenoveBus_();assert.equal(driveReads,2);
 cache.delete('rb-asset-v1:runtime:'+props.get('RB_RUNTIME_SHA256')+':0');ctx.carregarSistemaRenoveBus_();assert.equal(driveReads,3);
 cache.set('rb-asset-v1:runtime:'+props.get('RB_RUNTIME_SHA256')+':0','altered code');assert.throws(()=>ctx.carregarSistemaRenoveBus_(),/integridade/);
-console.log('PASS: interface menor que metade do tamanho, descompressão nativa/alternativa idêntica, cache estático, sessões isoladas, escape de HTML, expulsão do cache e assinatura do runtime.');
+console.log('PASS: interface compacta, descompressão idêntica, cache estático sem sessão automática Google, expulsão e assinatura do runtime.');

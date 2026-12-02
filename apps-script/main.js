@@ -1,3 +1,5 @@
+import {authenticate,authAction,sessionData} from './auth.js';
+export {benchmarkAuth} from './auth.js';
 import {Database,model,structure,identify,check,uuid,now,clone,mask,today} from './core.js';
 import {insert,update,audit,query} from './data.js';
 import {rpc,alerts,slaAlerts} from './workflow.js';
@@ -9,11 +11,14 @@ import READ_OPERATIONS from './read-operations.json';
 export function dispatch(request){
  const lock=LockService.getScriptLock();lock.waitLock(30000);
  try{
-  Database.recover();const db=new Database(),profile=identify(db),req=request||{};
+  Database.recover();const db=new Database(),req=request||{};
+  if(req.op==='auth'){const data=authAction(db,req);return {data,error:null};}
+  const profile=authenticate(db,req.token);
+  if(req.op==='session')return {data:sessionData(db),error:null};
   check(typeof req.op==='string','Requisição inválida.');check(typeof req.requestId==='string'&&/^[0-9a-f-]{36}$/i.test(req.requestId),'Identificador de requisição inválido.');
   const previous=JSON.parse(PropertiesService.getScriptProperties().getProperty('RB_RECEIPTS')||'[]').find(r=>r.id===req.requestId&&r.userId===profile.id);if(previous)return previous.result;
   let result;
-  if(req.op==='session')result={data:{user:{id:profile.id,email:profile.email,user_metadata:{nome_completo:profile.nome_completo||profile.nome},app_metadata:{perfil:profile.perfil,ativo:profile.ativo,unidade:profile.unidade}},access_token:'google-session',token_type:'google',profile:mask(db,'profiles',profile)},error:null};
+  if(req.op==='session')result={data:sessionData(db),error:null};
   else if(req.op==='query')result=query(db,req.query);
   else{
    let data;
@@ -38,21 +43,22 @@ export function dispatch(request){
   if(db.trashPaths){for(const f of db.trashPaths)try{const removed=storage(db,{action:'remove',bucket:f.bucket||'laudo-fotos',paths:[f.path]});result.data.arquivos.removidos+=removed.length;result.data.arquivos.encontrados+=removed.length;if(!removed.length)result.data.arquivos.ausentes_antes++;}catch(e){result.data.arquivos.falhas.push({bucket:f.bucket,path:f.path,erro:e.message});result.data.arquivos.orfaos.push({bucket:f.bucket,path:f.path,erro:e.message});}Database.receipt(req.requestId,profile.id,result);}
   if(db.renamePhotos)try{renameQuotePhotos(db.renamePhotos.photos,db.renamePhotos.code);}catch(e){console.error('Pasta ainda precisa de renomeação: '+e.message);}
   return clone(result);
- }catch(e){console.error(e.stack||e.message);return {data:null,error:{message:String(e.message||e),code:'APPS_SCRIPT'}};}
+ }catch(e){console.error(e.stack||e.message);return {data:null,error:{message:String(e.message||e),code:e.code||'APPS_SCRIPT'}};}
  finally{lock.releaseLock();}
 }
 export function readBatch(requests){
  check(Array.isArray(requests)&&requests.length<=80,'Lote de consultas inválido.');
  const started=Date.now(),props=PropertiesService.getScriptProperties();
  const read=(config)=>{
-  const db=new Database({readCache:true});db.config=config;const profile=identify(db);
+  const db=new Database({readCache:true});db.config=config;const profile=authenticate(db,requests[0]?.token);
+  check(requests.every(r=>r.token===requests[0]?.token),'Sessões distintas no mesmo lote.');
   const results=requests.map(req=>{try{
    if(req.op==='query'){check(req.query.action==='select','Este lote aceita apenas consultas.');return clone(query(db,req.query));}
    if(req.op==='storage'&&req.action==='read')return {data:storage(db,req),error:null};
-   if(req.op==='session')return {data:{user:{id:profile.id,email:profile.email,user_metadata:{nome_completo:profile.nome_completo||profile.nome}},access_token:'google-session',token_type:'google',profile:mask(db,'profiles',profile)},error:null};
+   if(req.op==='session')return {data:sessionData(db),error:null};
    if(req.op==='rpc'&&READ_OPERATIONS.includes(req.name))return {data:req.name==='previa_reset_demonstracao'?previewCleanup(db):rpc(db,req.name,req.args||{}),error:null};
    throw new Error('Consulta inválida.');
-  }catch(e){return {data:null,error:{message:e.message}};}});
+  }catch(e){return {data:null,error:{message:e.message,code:e.code||'APPS_SCRIPT'}};}});
   check(!db.dirty.size,'Uma consulta tentou alterar dados.');
   return results;
  };
@@ -66,7 +72,7 @@ export function readBatch(requests){
   // A concurrent/interrupted commit requires the same recovery barrier as writes.
   const lock=LockService.getScriptLock();lock.waitLock(30000);
   try{Database.recover();const result=read(props.getProperties());console.log(JSON.stringify({tipo:'consultas',pedidos:requests.length,ms:Date.now()-started,repetida:true}));return result;}finally{lock.releaseLock();}
- }catch(e){return requests.map(()=>({data:null,error:{message:e.message}}));}
+ }catch(e){return requests.map(()=>({data:null,error:{message:e.message,code:e.code||'APPS_SCRIPT'}}));}
 }
 export function install(){
  const lock=LockService.getScriptLock();lock.waitLock(30000);
