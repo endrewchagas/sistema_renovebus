@@ -7,6 +7,35 @@ const listeners = new Set<(event:string,session:any)=>void>();
 let sessionPromise:Promise<any>|null=null;
 let signedOut=false;
 let sessionAt=0;
+let bootSession:Result|null=null;
+try{if(typeof document!=='undefined'){const el=document.getElementById('rb-bootstrap');if(el){bootSession=JSON.parse(el.textContent||'{}').session||null;el.remove();}}}catch{/* Older deployments use the normal Google session call. */}
+let readEpoch=0;
+export const readGeneration=()=>readEpoch;
+const readResults=new Map<string,{until:number,value:Result}>();
+const pendingReads=new Map<string,Promise<Result>>();
+function clearReads(){readEpoch++;readResults.clear();pendingReads.clear();}
+function stable(value:any):any{return Array.isArray(value)?value.map(stable):value&&typeof value==='object'?Object.fromEntries(Object.keys(value).sort().filter(k=>value[k]!==undefined).map(k=>[k,stable(value[k])])):value;}
+function readKey(request:any){return JSON.stringify(stable(request));}
+function copy<T>(value:T):T{return JSON.parse(JSON.stringify(value));}
+function read(request:any):Promise<Result>{
+ if(request.op==='session'||request.op==='storage'||request.op==='query'&&request.query.table==='profiles')return enqueue({...request,requestId:crypto.randomUUID()});
+ const key=readKey(request),cached=readResults.get(key);
+ if(cached&&cached.until>Date.now())return Promise.resolve(copy(cached.value));
+ readResults.delete(key);
+ let promise=pendingReads.get(key);
+ if(!promise){
+  const epoch=readEpoch;
+  promise=enqueue({...request,requestId:crypto.randomUUID()}).then(result=>{
+   if(epoch===readEpoch&&!result.error&&JSON.stringify(result).length<200000){
+    while(readResults.size>=80)readResults.delete(readResults.keys().next().value!);
+    readResults.set(key,{until:Date.now()+30000,value:copy(result)});
+   }
+   return result;
+  }).finally(()=>{if(pendingReads.get(key)===promise)pendingReads.delete(key);});
+  pendingReads.set(key,promise);
+ }
+ return promise.then(copy);
+}
 const readRpc=new Set(READ_OPERATIONS);
 let queue:Array<{request:any;resolve:(r:Result)=>void;reject:(e:Error)=>void}>=[];
 let timer:ReturnType<typeof setTimeout>|undefined;
@@ -27,11 +56,12 @@ export function call(request:any):Promise<Result>{
  const id=crypto.randomUUID();
  const writing=request.op==='query'?request.query.action!=='select':request.op==='rpc'?!readRpc.has(request.name):request.op==='storage'?['upload','remove'].includes(request.action):request.op==='admin'?request.action!=='list':['import','cleanup'].includes(request.op);
  if(writing&&modoVisualizacaoAtivo())return Promise.resolve({data:null,error:{message:'Modo de visualização: ações de escrita estão bloqueadas.'}});
- if(request.op==='session'||request.op==='query'&&request.query.action==='select'||request.op==='storage'&&request.action==='read'||request.op==='rpc'&&readRpc.has(request.name))return enqueue({...request,requestId:id});
+ if(request.op==='session'||request.op==='query'&&request.query.action==='select'||request.op==='storage'&&request.action==='read'||request.op==='rpc'&&readRpc.has(request.name))return read(request);
+ if(writing)clearReads();
  return new Promise((resolve,reject)=>{
   const run=window.google?.script?.run;
   if(!run){reject(new Error('Abra este sistema pelo endereço da implantação do Apps Script.'));return;}
-  run.withSuccessHandler((value:any)=>resolve(value)).withFailureHandler((e:any)=>reject(new Error(e?.message||String(e)))).laudoApi({...request,requestId:id});
+  run.withSuccessHandler((value:any)=>{if(writing){clearReads();if(request.op==='admin'||request.op==='query'&&request.query.table==='profiles'){sessionPromise=null;sessionAt=0;}}resolve(value);}).withFailureHandler((e:any)=>{if(writing)clearReads();reject(new Error(e?.message||String(e)));}).laudoApi({...request,requestId:id});
  });
 }
 class Query implements PromiseLike<Result>{
@@ -61,7 +91,8 @@ class Query implements PromiseLike<Result>{
 }
 async function session(){
  if(signedOut)return null;
- sessionPromise??=call({op:'session'}).then(r=>{if(r.error)throw new Error(r.error.message);sessionAt=Date.now();return r.data;}).catch(e=>{sessionPromise=null;throw e;});
+ const initial=bootSession;bootSession=null;
+ sessionPromise??=(initial?Promise.resolve(initial):call({op:'session'})).then(r=>{if(r.error)throw new Error(r.error.message);sessionAt=Date.now();return r.data;}).catch(e=>{sessionPromise=null;throw e;});
  return sessionPromise;
 }
 async function dataUrl(file:Blob){return new Promise<string>((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=reject;reader.readAsDataURL(file);});}
@@ -88,12 +119,12 @@ export const supabase:any={
  storage:{from:(bucket:string)=>new Storage(bucket)},
  auth:{
   getSession:async()=>({data:{session:await session()},error:null}),
-  getCurrentProfile:async()=>{if(Date.now()-sessionAt>5*60_000&&sessionAt)sessionPromise=null;return {data:(await session())?.profile||null,error:null};},
+  getCurrentProfile:async()=>{if(Date.now()-sessionAt>5*60_000&&sessionAt){sessionPromise=null;clearReads();}return {data:(await session())?.profile||null,error:null};},
   getUser:async()=>({data:{user:(await session())?.user||null},error:null}),
-  refreshSession:async()=>{sessionPromise=null;return {data:{session:await session()},error:null};},
+  refreshSession:async()=>{sessionPromise=null;clearReads();return {data:{session:await session()},error:null};},
   onAuthStateChange:(fn:any)=>{listeners.add(fn);return {data:{subscription:{unsubscribe:()=>listeners.delete(fn)}}};},
   signInWithPassword:async()=>{signedOut=false;sessionPromise=null;const s=await session();listeners.forEach(fn=>fn('SIGNED_IN',s));return {data:{session:s},error:null};},
-  signOut:async()=>{signedOut=true;sessionPromise=null;listeners.forEach(fn=>fn('SIGNED_OUT',null));return {error:null};},
+  signOut:async()=>{signedOut=true;sessionPromise=null;bootSession=null;clearReads();listeners.forEach(fn=>fn('SIGNED_OUT',null));return {error:null};},
   updateUser:async({email}:any)=>{const s=await session();return {data:{user:s?.user},error:email&&email!==s?.user?.email?{message:'O e-mail de acesso é o da conta Google. Troque de conta no Google para usar outro endereço.'}:null};},
   resetPasswordForEmail:async()=>({error:{message:'A senha é gerenciada pela sua conta Google.'}}),
  },

@@ -71,12 +71,34 @@ As verificações de papéis exercitam as regras do servidor com atores em memó
 
 A distribuição Google agrupa consultas, RPCs de leitura explicitamente permitidas e fotos solicitadas juntas. O perfil retornado pela sessão evita uma segunda consulta na abertura. O perfil é renovado no cliente após cinco minutos, e cada operação no servidor continua verificando o perfil ativo diretamente na planilha.
 
-Consultas usam cache privado por usuário por até 30 segundos; as gravações sempre leem as planilhas. Antes de aplicar uma transação, as versões das tabelas alteradas são invalidadas. A versão do runtime também compõe a chave, e falha, expulsão ou excesso de tamanho do cache apenas provocam uma leitura normal. Edições diretas em Sheets podem levar até 30 segundos para aparecer nas consultas.
+Consultas usam cache privado por usuário por até 30 segundos; as gravações sempre leem as planilhas. Antes de aplicar uma transação, as versões das tabelas alteradas são invalidadas. A versão do runtime também compõe a chave, e falha, expulsão ou excesso de tamanho do cache apenas provocam uma leitura normal. Esse prazo refere-se ao cache do servidor. A interface pode manter a última leitura enquanto refaz a consulta; alterações diretas em Sheets exigem conferir a atualização da tela.
 
 Leitores podem executar em paralelo. A versão global e o indicador de transação são conferidos antes e depois da consulta: se houver mudança concorrente, a leitura é repetida sob o bloqueio que protege as gravações e a recuperação do diário. Nenhuma gravação foi colocada na fila de leitura. O conjunto de RPCs permitido é compartilhado pelo cliente e pelo servidor em `apps-script/read-operations.json`.
 
-`apps-script/Desempenho.gs` permite ativar uma versão candidata e registrar uma comparação no próprio Google. Configure as propriedades `RB_NEXT_RUNTIME_FILE`, `RB_NEXT_RUNTIME_SHA256` e `RB_NEXT_HTML_FILE` antes da execução pelo proprietário. A rotina confere a assinatura, mantém a versão anterior para recuperação e valida uma gravação com o mesmo nome do administrador, sem criar novos registros de demonstração. Não integra a implantação web nem o acionador.
+`apps-script/Desempenho.gs` permite ativar uma versão candidata e registrar uma comparação no próprio Google. Configure as propriedades `RB_NEXT_RUNTIME_FILE`, `RB_NEXT_RUNTIME_SHA256` e `RB_NEXT_HTML_FILE` antes da execução pelo proprietário. A rotina confere a assinatura, mantém a versão anterior para recuperação e valida uma gravação com o mesmo nome do administrador, sem criar novos registros de demonstração. Não é chamada pela interface nem pelo acionador; exige a conta proprietária.
 
 Além das 40 verificações de regras e do diário, os testes cobrem cache e invalidação, leitores concorrentes, autorização fresca, recuperação de cache indisponível, agrupamento de fotos e RPCs e renovação de perfil. O relatório de tempos do ambiente fica privado no Drive.
 
 Medição no Google em 01/12/2026, no mesmo lote de sete consultas e com os mesmos totais de registros: 4.513 ms antes, 3.543 ms na primeira leitura otimizada e 388 ms na repetição com cache. É uma amostra de processamento no servidor, sem o tempo de carregamento do código, rede, transferência da interface e renderização; não representa todas as operações. A gravação e releitura também foram conferidas no Google.
+
+## Abertura e navegação da interface
+
+A interface é empacotada com GZIP no build e descompactada no navegador. O carregador incorpora um caminho alternativo para navegadores sem `DecompressionStream`. O JavaScript e o CSS descompactados são idênticos ao pacote integral; PDFs, importação e gráficos continuam incluídos. O arquivo HTML caiu de aproximadamente 2,92 MB para 1,12 MB.
+
+O `doGet` armazena somente arquivos estáticos em partes no cache privado do usuário, por até dez minutos. A sessão é validada para a conta atual a cada abertura e inserida **depois** do cache, com escape de JSON. Nenhuma sessão ou resposta personalizada entra no cache do HTML. O runtime continua conferido por SHA-256 em cada execução.
+
+O cliente aproveita essa sessão inicial e o encaminhamento da raiz usa a consulta de perfil já existente. A verificação de Prontidão envia suas consultas independentes no mesmo lote. Leituras repetidas compartilham a chamada em voo e usam cópias isoladas de resultados recentes. Gravações descartam esse cache antes e depois da operação; uma resposta anterior em voo não pode repovoá-lo.
+
+Após o primeiro render, o aplicativo antecipa as listas padrão de Clientes e Veículos permitidas ao perfil e repete a antecipação por intenção de navegação. As listas alimentam o cache normal do React Query. Quando ficam antigas, aparecem enquanto uma consulta em segundo plano as atualiza. Uma antecipação tardia não sobrescreve uma alteração nem dados mais novos. Todas as gravações continuam validadas pelo servidor com a base atual.
+
+`apps-script/Interface.gs` confere e ativa uma interface candidata usando `RB_NEXT_HTML_FILE` e `RB_NEXT_HTML_SHA256`. Atualizações do carregador `Entrada.gs` exigem uma nova versão da implantação existente, mantendo a execução e a audiência anteriores. Trocar apenas o arquivo compilado do Drive não atualiza esse carregador.
+
+Validação em 02/12/2026, na base pessoal vazia após a limpeza: abertura anterior 15,974 s; versão final 9,721 s na primeira amostra e 3,700 s na repetição com recursos em cache. A lista de Clientes passou de 8,424 s para 0,293 s com antecipação; Veículos apareceu em 1,111 s mesmo após expirar o cache curto. São amostras de navegador, incluindo a automação e a rede, não garantias para bases maiores, outras contas ou horários.
+
+Verificação adicional depois do build:
+
+```sh
+npm run test:interface
+```
+
+Esse teste confere os dois descompactadores, cache estático, escape do bootstrap, isolamento entre sessões, integridade do runtime e recuperação de itens expulsos do cache. Os testes de navegação também conferem a proteção contra resposta antiga após uma gravação.

@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import path from 'node:path';
+import {randomUUID} from 'node:crypto';
+import {rolldown} from 'rolldown';
+const bundle=await rolldown({input:'scripts/test-navigation-exports.ts',plugins:[{name:'aliases',resolveId(id){if(id==='@/lib/modo-visualizacao')return '\0mode';if(id.startsWith('@/'))return path.resolve('src',id.slice(2)+'.ts');},load(id){if(id==='\0mode')return 'export const modoVisualizacaoAtivo=()=>false;';}}]});
+const {output}=await bundle.generate({format:'iife',name:'Navigation'});
+let held=false,release;const seeds=new Map();
+const runner=(success,failure)=>({withSuccessHandler(fn){return runner(fn,failure);},withFailureHandler(fn){return runner(success,fn);},laudoConsultas(reqs){const respond=()=>success(reqs.map(()=>({data:[],count:0,error:null})));if(held)release=respond;else queueMicrotask(respond);},laudoApi(){queueMicrotask(()=>success({data:null,error:null}));}});
+const ctx=vm.createContext({console,crypto:{randomUUID},Date,URL,window:{google:{script:{run:runner()}},location:{href:'https://example.com/'}},document:{getElementById:()=>null,addEventListener(){},removeEventListener(){}},setTimeout:(fn,ms)=>setTimeout(fn,ms===300?0:ms),clearTimeout});
+vm.runInContext(output[0].code,ctx);
+const qc={getQueryState:()=>undefined,setQueryData:(key,value,options)=>seeds.set(JSON.stringify(key),{value,options})};
+const stop=ctx.Navigation.installNavigationWarmup('administrador',qc);await new Promise(r=>setTimeout(r,40));assert.equal(seeds.size,3);assert.ok([...seeds.keys()].some(k=>k.includes('buscaDeb')));stop();
+seeds.clear();await ctx.Navigation.call({op:'rpc',name:'avaliar_gate_liberacao',args:{}});held=true;const stop2=ctx.Navigation.installNavigationWarmup('administrador',qc);await new Promise(r=>setTimeout(r,40));assert.ok(release);await ctx.Navigation.call({op:'rpc',name:'avaliar_gate_liberacao',args:{}});release();await new Promise(r=>setTimeout(r,5));assert.equal(seeds.size,0);stop2();
+console.log('PASS: listas antecipadas alimentam o cache de navegação; uma gravação impede a resposta antiga de sobrescrever as listas.');

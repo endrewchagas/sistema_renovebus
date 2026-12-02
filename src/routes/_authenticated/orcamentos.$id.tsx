@@ -326,7 +326,7 @@ function OrcamentoEditor() {
         lista = editandoId ? lista.map(i => i.id === editandoId ? item : i) : [...lista, item];
       }
       const normalizados = lista.map(i => ({...i, id:i.id.replace(/^novo-/, ''), valor:parseValor(i.valor)}));
-      const {data, error} = await supabase.rpc('salvar_rascunho_orcamento', {
+      const {data, error} = await (supabase as any).rpc('salvar_rascunho_orcamento', {
         id, updated_at:orcQ.data?.updated_at, cab, itens:normalizados,
       });
       if (error) throw new Error(error.message);

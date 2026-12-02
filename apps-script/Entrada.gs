@@ -4,7 +4,14 @@ function doGet() {
   if (!p.getProperty('RB_INSTALLED_AT')) {
     return HtmlService.createHtmlOutput('<p>Ambiente aguardando inicialização pelo administrador.</p>');
   }
-  return HtmlService.createHtmlOutput(DriveApp.getFileById(p.getProperty('RB_HTML_FILE')).getBlob().getDataAsString())
+  let html = carregarTextoPrivadoRenoveBus_(p.getProperty('RB_HTML_FILE'), p.getProperty('RB_HTML_SHA256'));
+  // Only the current Google identity is embedded, never a cached user's HTML.
+  if (html.includes('<!--RB_BOOTSTRAP-->')) {
+    const session = carregarSistemaRenoveBus_().readBatch([{op:'session'}])[0];
+    const data = JSON.stringify({session:session}).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+    html = html.replace('<!--RB_BOOTSTRAP-->', () => '<script id="rb-bootstrap" type="application/json">' + data + '</script>');
+  }
+  return HtmlService.createHtmlOutput(html)
     .setTitle('Workflow de Venda de Veículos Desmobilizados')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
@@ -31,11 +38,35 @@ function processarRotinasRenoveBus() {
 
 function carregarSistemaRenoveBus_() {
   const p = PropertiesService.getScriptProperties();
-  const fonte = DriveApp.getFileById(p.getProperty('RB_RUNTIME_FILE')).getBlob().getDataAsString();
+  const fonte = carregarTextoPrivadoRenoveBus_(p.getProperty('RB_RUNTIME_FILE'), p.getProperty('RB_RUNTIME_SHA256'));
   const digest = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, fonte, Utilities.Charset.UTF_8)
     .map(b => (b + 256).toString(16).slice(-2)).join('');
   if (digest !== p.getProperty('RB_RUNTIME_SHA256')) throw new Error('A integridade do código não corresponde à versão instalada.');
   return eval(fonte + '\n;RenoveBus;');
+}
+
+/** Caches only immutable application code, before adding any user's session. */
+function carregarTextoPrivadoRenoveBus_(id, assinatura) {
+  if (!id) throw new Error('Arquivo da aplicação não configurado.');
+  const key = 'rb-asset-v1:' + id + ':' + (assinatura || 'file');
+  let cache;
+  try {
+    cache = CacheService.getUserCache();
+    const n = Number(cache.get(key));
+    if (n > 0 && n <= 200) {
+      const keys = Array.from({length:n}, (_,i) => key + ':' + i), parts = cache.getAll(keys);
+      if (keys.every(k => typeof parts[k] === 'string')) return keys.map(k => parts[k]).join('');
+    }
+  } catch (_) { /* An evicted cache falls back to the private Drive file. */ }
+  const text = DriveApp.getFileById(id).getBlob().getDataAsString();
+  try {
+    const chunks = {}, n = Math.ceil(text.length / 20000);
+    if (cache && n > 0 && n <= 200) {
+      for (let i=0; i<n; i++) chunks[key + ':' + i] = text.slice(i*20000,(i+1)*20000);
+      cache.putAll(chunks,600); cache.put(key,String(n),600);
+    }
+  } catch (_) { /* Caching is optional and never prevents opening the system. */ }
+  return text;
 }
 
 /** Mantém os serviços declarados para a revisão das permissões pelo Google. */

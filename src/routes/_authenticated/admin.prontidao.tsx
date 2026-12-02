@@ -52,15 +52,15 @@ function ProntidaoPage() {
   const q = useQuery({
     queryKey: ["prontidao"],
     queryFn: async (): Promise<Item[]> => {
-      const [perfis, alcadas, slas, demo] = await Promise.all([
+      const [perfis, alcadas, slas, demo, emUso] = await Promise.all([
         supabase.from("profiles").select("perfil").eq("ativo", true),
         supabase.from("config_alcadas").select("nivel, desconto_maximo_percentual"),
         supabase.from("config_sla").select("tipo_chamado, prazo_horas"),
         supabase.from("veiculos").select("id", { count: "exact", head: true }).eq("demonstracao", true),
+        supabase.from("chamados").select("tipo"),
       ]);
 
       // Tipos de chamado realmente em uso na base, para apontar SLA não parametrizado.
-      const emUso = await supabase.from("chamados").select("tipo");
       if (emUso.error) throw emUso.error;
 
       if (perfis.error) throw perfis.error;

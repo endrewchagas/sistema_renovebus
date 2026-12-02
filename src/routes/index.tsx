@@ -2,6 +2,7 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { rotaInicial } from "@/lib/acessos";
 import type { Perfil } from "@/lib/perfis";
+import {profileQueryOptions} from "@/hooks/use-profile";
 
 export const Route = createFileRoute("/")({
   ssr: false,
@@ -17,16 +18,12 @@ export const Route = createFileRoute("/")({
 
   }),
   // A entrada do sistema é única: "/" apenas encaminha.
-  beforeLoad: async () => {
+  beforeLoad: async ({context}) => {
     const { data } = await supabase.auth.getSession();
     if (!data.session) {
       throw redirect({ to: "/auth", search: {} });
     }
-    const { data: perfilRow } = await supabase
-      .from("profiles")
-      .select("perfil")
-      .eq("id", data.session.user.id)
-      .maybeSingle();
+    const perfilRow = await context.queryClient.ensureQueryData(profileQueryOptions());
     throw redirect({ to: rotaInicial(perfilRow?.perfil as Perfil | undefined) as never });
   },
   component: () => null,
