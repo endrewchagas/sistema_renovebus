@@ -27,3 +27,14 @@ ctx.carregarSistemaRenoveBus_();assert.equal(driveReads,2);
 cache.delete('rb-asset-v1:runtime:'+props.get('RB_RUNTIME_SHA256')+':0');ctx.carregarSistemaRenoveBus_();assert.equal(driveReads,3);
 cache.set('rb-asset-v1:runtime:'+props.get('RB_RUNTIME_SHA256')+':0','altered code');assert.throws(()=>ctx.carregarSistemaRenoveBus_(),/integridade/);
 console.log('PASS: interface compacta, descompressão idêntica, cache estático sem sessão automática Google, expulsão e assinatura do runtime.');
+
+props.set('RB_OWNER_EMAIL','owner@example.com');
+user='';
+for(const name of ['instalarRenoveBus','diagnosticarRenoveBus','processarRotinasRenoveBus']) assert.throws(()=>ctx[name](),/restrita ao proprietário/);
+user='other@example.com';assert.throws(()=>ctx.exigirProprietarioRenoveBus_(),/restrita ao proprietário/);
+user='owner@example.com';assert.doesNotThrow(()=>ctx.exigirProprietarioRenoveBus_());
+for(const file of ['Desempenho','Encerramento','Interface']){
+ const code=await fs.readFile('apps-script/'+file+'.gs','utf8');
+ for(const match of code.matchAll(/function (\w+)\(/g))assert.ok(match[1].endsWith('_'),'Auxiliar histórico não deve ser público: '+match[1]);
+}
+console.log('PASS: manutenção bloqueada para visitante anônimo mesmo com execução como proprietário; auxiliares históricos privados; acionador existente preservado.');

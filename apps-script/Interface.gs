@@ -1,5 +1,5 @@
 /** Ativação e conferência da interface; executar apenas pelo proprietário. */
-function ativarInterfaceCompactaRenoveBus() {
+function ativarInterfaceCompactaRenoveBus_() {
   const p=PropertiesService.getScriptProperties();
   if(String(Session.getActiveUser().getEmail()||'').toLowerCase()!==p.getProperty('RB_OWNER_EMAIL'))throw new Error('Somente o proprietário pode atualizar a interface.');
   const id=p.getProperty('RB_NEXT_HTML_FILE'),expected=p.getProperty('RB_NEXT_HTML_SHA256');

@@ -1,5 +1,5 @@
 /** Ativação verificável e medição; executar apenas no editor, pelo proprietário. */
-function ativarMelhoriasDesempenhoRenoveBus() {
+function ativarMelhoriasDesempenhoRenoveBus_() {
   const p=PropertiesService.getScriptProperties();
   if(String(Session.getActiveUser().getEmail()||'').toLowerCase()!==p.getProperty('RB_OWNER_EMAIL'))throw new Error('Somente o proprietário pode atualizar este ambiente.');
   const next={RB_RUNTIME_FILE:p.getProperty('RB_NEXT_RUNTIME_FILE'),RB_RUNTIME_SHA256:p.getProperty('RB_NEXT_RUNTIME_SHA256'),RB_HTML_FILE:p.getProperty('RB_NEXT_HTML_FILE')};

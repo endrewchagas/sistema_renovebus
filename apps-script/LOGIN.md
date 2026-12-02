@@ -15,3 +15,5 @@ A implantação “Somente eu” serve para a configuração e teste pelo propri
 Antes de restaurar versões antigas do código, considerar que elas usam identidade Google e podem ignorar o login novo. Não reativar automaticamente helpers antigos de homologação, nem publicar funções de configuração sem o bloqueio do proprietário.
 
 Verificação: npm run test:apps-script; npx tsc --noEmit; npm run build:apps-script; npm run test:interface; npm run audit:release. Testes de autenticação usam apenas credenciais fictícias locais.
+
+As funções públicas de manutenção exigem a identidade Google da conta proprietária. Os auxiliares históricos terminam em sublinhado e não são expostos por google.script.run. O acionador horário existente é mantido. Ao publicar como proprietário, a audiência da página de login pode ser ampliada somente após autorização explícita; as permissões dos arquivos Drive permanecem privadas.

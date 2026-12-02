@@ -20,14 +20,17 @@ function laudoConsultas(requisicoes) {
 }
 
 function instalarRenoveBus() {
+  exigirProprietarioRenoveBus_();
   return carregarSistemaRenoveBus_().install();
 }
 
 function diagnosticarRenoveBus() {
+  exigirProprietarioRenoveBus_();
   return carregarSistemaRenoveBus_().diagnose();
 }
 
 function processarRotinasRenoveBus() {
+  exigirProprietarioRenoveBus_();
   return carregarSistemaRenoveBus_().scheduled();
 }
 
@@ -70,4 +73,11 @@ function servicosUtilizadosRenoveBus_() {
   DriveApp.getRootFolder();
   ScriptApp.getProjectTriggers();
   Session.getActiveUser().getEmail();
+}
+
+/** A execução como proprietário nunca substitui a identidade de manutenção. */
+function exigirProprietarioRenoveBus_() {
+  const owner = PropertiesService.getScriptProperties().getProperty('RB_OWNER_EMAIL');
+  const active = String(Session.getActiveUser().getEmail() || '').toLowerCase();
+  if (!owner || active !== owner) throw new Error('Operação de manutenção restrita ao proprietário.');
 }

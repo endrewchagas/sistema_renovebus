@@ -1,5 +1,5 @@
 /** Backup privado e prévia; esta função não apaga registros. */
-function prepararEncerramentoRenoveBus() {
+function prepararEncerramentoRenoveBus_() {
   const p = PropertiesService.getScriptProperties();
   if (String(Session.getActiveUser().getEmail() || '').toLowerCase() !== p.getProperty('RB_OWNER_EMAIL')) throw new Error('Somente o proprietário pode preparar o encerramento.');
   const lock = LockService.getScriptLock();
